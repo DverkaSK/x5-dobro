@@ -7,7 +7,10 @@
     "storage": "shelf",
     "longLife": true,
     "protein": false,
-    "substitutes": ["ris", "makarony"],
+    "substitutes": [
+      "ris",
+      "makarony"
+    ],
     "img": "grechka.svg",
     "rosstat": {
       "code": 2307,
@@ -22,7 +25,10 @@
     "storage": "shelf",
     "longLife": true,
     "protein": false,
-    "substitutes": ["grechka", "makarony"],
+    "substitutes": [
+      "grechka",
+      "makarony"
+    ],
     "img": "ris.svg",
     "rosstat": {
       "code": 2301,
@@ -37,7 +43,10 @@
     "storage": "shelf",
     "longLife": true,
     "protein": false,
-    "substitutes": ["vermishel", "grechka"],
+    "substitutes": [
+      "vermishel",
+      "grechka"
+    ],
     "img": "makarony.svg",
     "rosstat": {
       "code": 2403,
@@ -52,7 +61,9 @@
     "storage": "shelf",
     "longLife": true,
     "protein": false,
-    "substitutes": ["makarony"],
+    "substitutes": [
+      "makarony"
+    ],
     "img": "vermishel.svg",
     "rosstat": {
       "code": 2401,
@@ -67,7 +78,9 @@
     "storage": "shelf",
     "longLife": true,
     "protein": false,
-    "substitutes": ["granola"],
+    "substitutes": [
+      "granola"
+    ],
     "img": "ovsyanka.svg",
     "rosstat": {
       "code": 2309,
@@ -82,7 +95,9 @@
     "storage": "shelf",
     "longLife": true,
     "protein": false,
-    "substitutes": ["ovsyanka"],
+    "substitutes": [
+      "ovsyanka"
+    ],
     "img": "granola.svg",
     "rosstat": {
       "code": 2206,
@@ -97,7 +112,9 @@
     "storage": "shelf",
     "longLife": true,
     "protein": true,
-    "substitutes": ["konservy-ryba"],
+    "substitutes": [
+      "konservy-ryba"
+    ],
     "img": "fasol.svg",
     "rosstat": {
       "code": 2306,
@@ -127,7 +144,9 @@
     "storage": "shelf",
     "longLife": true,
     "protein": false,
-    "substitutes": ["myod"],
+    "substitutes": [
+      "myod"
+    ],
     "img": "sahar.svg",
     "rosstat": {
       "code": 1601,
@@ -198,7 +217,9 @@
     "storage": "shelf",
     "longLife": true,
     "protein": false,
-    "substitutes": ["muka"],
+    "substitutes": [
+      "muka"
+    ],
     "img": "sukhari.svg"
   },
   {
@@ -209,7 +230,9 @@
     "storage": "shelf",
     "longLife": true,
     "protein": false,
-    "substitutes": ["sol"],
+    "substitutes": [
+      "sol"
+    ],
     "img": "soevyy-sous.svg"
   },
   {
@@ -231,7 +254,9 @@
     "storage": "shelf",
     "longLife": false,
     "protein": false,
-    "substitutes": ["hleb-tost"],
+    "substitutes": [
+      "hleb-tost"
+    ],
     "img": "hleb.svg",
     "rosstat": {
       "code": 2207,
@@ -246,7 +271,9 @@
     "storage": "shelf",
     "longLife": false,
     "protein": false,
-    "substitutes": ["hleb"],
+    "substitutes": [
+      "hleb"
+    ],
     "img": "hleb-tost.svg",
     "rosstat": {
       "code": 2207,
@@ -262,7 +289,9 @@
     "storage": "shelf",
     "longLife": true,
     "protein": true,
-    "substitutes": ["tushenka"],
+    "substitutes": [
+      "tushenka"
+    ],
     "img": "konservy-ryba.svg",
     "rosstat": {
       "code": 604,
@@ -277,7 +306,9 @@
     "storage": "shelf",
     "longLife": true,
     "protein": true,
-    "substitutes": ["konservy-ryba"],
+    "substitutes": [
+      "konservy-ryba"
+    ],
     "img": "tushenka.svg",
     "rosstat": {
       "code": 303,
@@ -292,7 +323,9 @@
     "storage": "shelf",
     "longLife": true,
     "protein": false,
-    "substitutes": ["ovoshchi-zam"],
+    "substitutes": [
+      "ovoshchi-zam"
+    ],
     "img": "goroshek.svg",
     "rosstat": {
       "code": 1306,
@@ -307,7 +340,9 @@
     "storage": "shelf",
     "longLife": true,
     "protein": false,
-    "substitutes": ["pomidory"],
+    "substitutes": [
+      "pomidory"
+    ],
     "img": "tomat.svg",
     "rosstat": {
       "code": 1304,
@@ -352,7 +387,9 @@
     "storage": "shelf",
     "longLife": true,
     "protein": false,
-    "substitutes": ["sahar"],
+    "substitutes": [
+      "sahar"
+    ],
     "img": "myod.svg",
     "rosstat": {
       "code": 1802,
@@ -382,7 +419,9 @@
     "storage": "shelf",
     "longLife": true,
     "protein": false,
-    "substitutes": ["yabloki"],
+    "substitutes": [
+      "yabloki"
+    ],
     "img": "sukhofrukty.svg",
     "rosstat": {
       "code": 2706,
@@ -397,7 +436,9 @@
     "storage": "shelf",
     "longLife": false,
     "protein": false,
-    "substitutes": ["makarony"],
+    "substitutes": [
+      "makarony"
+    ],
     "img": "kartofel.svg",
     "rosstat": {
       "code": 2501,
@@ -442,7 +483,10 @@
     "storage": "shelf",
     "longLife": false,
     "protein": false,
-    "substitutes": ["tomat", "ogurtsy"],
+    "substitutes": [
+      "tomat",
+      "ogurtsy"
+    ],
     "img": "pomidory.svg",
     "rosstat": {
       "code": 2623,
@@ -457,7 +501,9 @@
     "storage": "shelf",
     "longLife": false,
     "protein": false,
-    "substitutes": ["pomidory"],
+    "substitutes": [
+      "pomidory"
+    ],
     "img": "ogurtsy.svg",
     "rosstat": {
       "code": 2621,
@@ -472,7 +518,9 @@
     "storage": "shelf",
     "longLife": false,
     "protein": false,
-    "substitutes": ["ovoshchi-zam"],
+    "substitutes": [
+      "ovoshchi-zam"
+    ],
     "img": "perets.svg",
     "rosstat": {
       "code": 2632,
@@ -502,7 +550,9 @@
     "storage": "shelf",
     "longLife": false,
     "protein": false,
-    "substitutes": ["banany"],
+    "substitutes": [
+      "banany"
+    ],
     "img": "yabloki.svg",
     "rosstat": {
       "code": 2701,
@@ -517,7 +567,9 @@
     "storage": "shelf",
     "longLife": false,
     "protein": false,
-    "substitutes": ["yabloki"],
+    "substitutes": [
+      "yabloki"
+    ],
     "img": "banany.svg",
     "rosstat": {
       "code": 2711,
@@ -547,7 +599,9 @@
     "storage": "fridge",
     "longLife": false,
     "protein": true,
-    "substitutes": ["kefir"],
+    "substitutes": [
+      "kefir"
+    ],
     "img": "moloko.svg",
     "rosstat": {
       "code": 1111,
@@ -562,7 +616,10 @@
     "storage": "fridge",
     "longLife": false,
     "protein": true,
-    "substitutes": ["yogurt", "moloko"],
+    "substitutes": [
+      "yogurt",
+      "moloko"
+    ],
     "img": "kefir.svg",
     "rosstat": {
       "code": 1132,
@@ -577,7 +634,9 @@
     "storage": "fridge",
     "longLife": false,
     "protein": true,
-    "substitutes": ["kefir"],
+    "substitutes": [
+      "kefir"
+    ],
     "img": "yogurt.svg",
     "rosstat": {
       "code": 1125,
@@ -592,7 +651,9 @@
     "storage": "fridge",
     "longLife": false,
     "protein": false,
-    "substitutes": ["moloko"],
+    "substitutes": [
+      "moloko"
+    ],
     "img": "slivki.svg",
     "rosstat": {
       "code": 1116,
@@ -607,7 +668,9 @@
     "storage": "fridge",
     "longLife": false,
     "protein": false,
-    "substitutes": ["maslo-rast"],
+    "substitutes": [
+      "maslo-rast"
+    ],
     "img": "maslo-sliv.svg",
     "rosstat": {
       "code": 701,
@@ -622,7 +685,9 @@
     "storage": "fridge",
     "longLife": false,
     "protein": true,
-    "substitutes": ["tvorog"],
+    "substitutes": [
+      "tvorog"
+    ],
     "img": "syr.svg",
     "rosstat": {
       "code": 1204,
@@ -637,7 +702,9 @@
     "storage": "fridge",
     "longLife": false,
     "protein": true,
-    "substitutes": ["syr"],
+    "substitutes": [
+      "syr"
+    ],
     "img": "tvorog.svg",
     "rosstat": {
       "code": 1124,
@@ -667,7 +734,9 @@
     "storage": "fridge",
     "longLife": false,
     "protein": true,
-    "substitutes": ["kurinoe-file"],
+    "substitutes": [
+      "kurinoe-file"
+    ],
     "img": "farsh.svg",
     "rosstat": {
       "code": 105,
@@ -682,7 +751,9 @@
     "storage": "fridge",
     "longLife": false,
     "protein": true,
-    "substitutes": ["kurinoe-file"],
+    "substitutes": [
+      "kurinoe-file"
+    ],
     "img": "kurinye-goleni.svg",
     "rosstat": {
       "code": 115,
@@ -697,7 +768,9 @@
     "storage": "fridge",
     "longLife": false,
     "protein": true,
-    "substitutes": ["kurinye-goleni"],
+    "substitutes": [
+      "kurinye-goleni"
+    ],
     "img": "kurinoe-file.svg",
     "rosstat": {
       "code": 114,
@@ -713,7 +786,9 @@
     "storage": "fridge",
     "longLife": false,
     "protein": true,
-    "substitutes": ["bekon"],
+    "substitutes": [
+      "bekon"
+    ],
     "img": "vetchina.svg",
     "rosstat": {
       "code": 201,
@@ -728,7 +803,9 @@
     "storage": "fridge",
     "longLife": false,
     "protein": true,
-    "substitutes": ["vetchina"],
+    "substitutes": [
+      "vetchina"
+    ],
     "img": "bekon.svg",
     "rosstat": {
       "code": 208,
@@ -743,7 +820,9 @@
     "storage": "freezer",
     "longLife": false,
     "protein": true,
-    "substitutes": ["konservy-ryba"],
+    "substitutes": [
+      "konservy-ryba"
+    ],
     "img": "ryba-file.svg",
     "rosstat": {
       "code": 404,
@@ -758,11 +837,385 @@
     "storage": "freezer",
     "longLife": false,
     "protein": false,
-    "substitutes": ["goroshek"],
+    "substitutes": [
+      "goroshek"
+    ],
     "img": "ovoshchi-zam.svg",
     "rosstat": {
       "code": 2631,
       "qty": 0.4
+    }
+  },
+  {
+    "id": "chesnok",
+    "name": "Чеснок",
+    "pack": "головка 50 г",
+    "dept": "ovoshchi",
+    "storage": "shelf",
+    "longLife": true,
+    "protein": false,
+    "substitutes": [],
+    "img": "chesnok.svg",
+    "rosstat": {
+      "code": 2611,
+      "qty": 0.05
+    }
+  },
+  {
+    "id": "imbir",
+    "name": "Имбирь",
+    "pack": "корень 100 г",
+    "dept": "ovoshchi",
+    "storage": "shelf",
+    "longLife": false,
+    "protein": false,
+    "substitutes": [
+      "limon"
+    ],
+    "img": "imbir.svg"
+  },
+  {
+    "id": "grusha",
+    "name": "Груши",
+    "pack": "пакет 1 кг",
+    "dept": "ovoshchi",
+    "storage": "shelf",
+    "longLife": false,
+    "protein": false,
+    "substitutes": [
+      "yabloki"
+    ],
+    "img": "grusha.svg",
+    "rosstat": {
+      "code": 2702,
+      "qty": 1
+    }
+  },
+  {
+    "id": "vinograd",
+    "name": "Виноград",
+    "pack": "лоток 500 г",
+    "dept": "ovoshchi",
+    "storage": "shelf",
+    "longLife": false,
+    "protein": false,
+    "substitutes": [
+      "grusha",
+      "yabloki"
+    ],
+    "img": "vinograd.svg",
+    "rosstat": {
+      "code": 2704,
+      "qty": 0.5
+    }
+  },
+  {
+    "id": "kivi",
+    "name": "Киви",
+    "pack": "4 штуки",
+    "dept": "ovoshchi",
+    "storage": "shelf",
+    "longLife": false,
+    "protein": false,
+    "substitutes": [
+      "banany",
+      "yabloki"
+    ],
+    "img": "kivi.svg"
+  },
+  {
+    "id": "baklazhan",
+    "name": "Баклажан",
+    "pack": "1 штука",
+    "dept": "ovoshchi",
+    "storage": "shelf",
+    "longLife": false,
+    "protein": false,
+    "substitutes": [
+      "kabachok"
+    ],
+    "img": "baklazhan.svg"
+  },
+  {
+    "id": "kabachok",
+    "name": "Кабачок",
+    "pack": "1 штука",
+    "dept": "ovoshchi",
+    "storage": "shelf",
+    "longLife": false,
+    "protein": false,
+    "substitutes": [
+      "baklazhan"
+    ],
+    "img": "kabachok.svg"
+  },
+  {
+    "id": "tykva",
+    "name": "Тыква",
+    "pack": "половинка, около 1,5 кг",
+    "dept": "ovoshchi",
+    "storage": "shelf",
+    "longLife": false,
+    "protein": false,
+    "substitutes": [
+      "morkov"
+    ],
+    "img": "tykva.svg"
+  },
+  {
+    "id": "salat-aysberg",
+    "name": "Салат айсберг",
+    "pack": "1 кочан",
+    "dept": "ovoshchi",
+    "storage": "fridge",
+    "longLife": false,
+    "protein": false,
+    "substitutes": [
+      "ogurtsy"
+    ],
+    "img": "salat-aysberg.svg"
+  },
+  {
+    "id": "shampinony",
+    "name": "Шампиньоны",
+    "pack": "лоток 400 г",
+    "dept": "ovoshchi",
+    "storage": "fridge",
+    "longLife": false,
+    "protein": false,
+    "substitutes": [],
+    "img": "shampinony.svg",
+    "rosstat": {
+      "code": 2624,
+      "qty": 0.4
+    }
+  },
+  {
+    "id": "orekhi",
+    "name": "Орехи",
+    "pack": "пачка 150 г",
+    "dept": "chay",
+    "storage": "shelf",
+    "longLife": true,
+    "protein": true,
+    "substitutes": [
+      "sukhofrukty"
+    ],
+    "img": "orekhi.svg",
+    "rosstat": {
+      "code": 2712,
+      "qty": 0.15
+    }
+  },
+  {
+    "id": "sakharnaya-pudra",
+    "name": "Сахарная пудра",
+    "pack": "пачка 200 г",
+    "dept": "bakaleya",
+    "storage": "shelf",
+    "longLife": true,
+    "protein": false,
+    "substitutes": [
+      "sahar"
+    ],
+    "img": "sakharnaya-pudra.svg"
+  },
+  {
+    "id": "zhelatin",
+    "name": "Желатин",
+    "pack": "пакетик 10 г",
+    "dept": "bakaleya",
+    "storage": "shelf",
+    "longLife": true,
+    "protein": false,
+    "substitutes": [],
+    "img": "zhelatin.svg"
+  },
+  {
+    "id": "drozhzhi",
+    "name": "Сухие дрожжи",
+    "pack": "пакетик 11 г",
+    "dept": "bakaleya",
+    "storage": "shelf",
+    "longLife": true,
+    "protein": false,
+    "substitutes": [],
+    "img": "drozhzhi.svg"
+  },
+  {
+    "id": "maslo-oliv",
+    "name": "Оливковое масло",
+    "pack": "бутылка 500 мл",
+    "dept": "bakaleya",
+    "storage": "shelf",
+    "longLife": true,
+    "protein": false,
+    "substitutes": [
+      "maslo-rast"
+    ],
+    "img": "maslo-oliv.svg",
+    "rosstat": {
+      "code": 802,
+      "qty": 0.5
+    }
+  },
+  {
+    "id": "balzamik",
+    "name": "Бальзамический уксус",
+    "pack": "бутылка 250 мл",
+    "dept": "bakaleya",
+    "storage": "shelf",
+    "longLife": true,
+    "protein": false,
+    "substitutes": [
+      "limon"
+    ],
+    "img": "balzamik.svg"
+  },
+  {
+    "id": "mayonez",
+    "name": "Майонез",
+    "pack": "пачка 400 г",
+    "dept": "konservy",
+    "storage": "shelf",
+    "longLife": true,
+    "protein": false,
+    "substitutes": [],
+    "img": "mayonez.svg",
+    "rosstat": {
+      "code": 2001,
+      "qty": 0.4
+    }
+  },
+  {
+    "id": "ketchup",
+    "name": "Кетчуп",
+    "pack": "бутылка 350 г",
+    "dept": "konservy",
+    "storage": "shelf",
+    "longLife": true,
+    "protein": false,
+    "substitutes": [
+      "tomat"
+    ],
+    "img": "ketchup.svg",
+    "rosstat": {
+      "code": 1305,
+      "qty": 0.35
+    }
+  },
+  {
+    "id": "sukhariki",
+    "name": "Сухарики",
+    "pack": "пачка 80 г",
+    "dept": "khleb",
+    "storage": "shelf",
+    "longLife": true,
+    "protein": false,
+    "substitutes": [
+      "hleb"
+    ],
+    "img": "sukhariki.svg"
+  },
+  {
+    "id": "gazirovka",
+    "name": "Газированная вода",
+    "pack": "бутылка 1,5 л",
+    "dept": "chay",
+    "storage": "shelf",
+    "longLife": true,
+    "protein": false,
+    "substitutes": [],
+    "img": "gazirovka.svg",
+    "rosstat": {
+      "code": 3307,
+      "qty": 1.5
+    }
+  },
+  {
+    "id": "yogurt-grech",
+    "name": "Натуральный йогурт",
+    "pack": "стаканчик 300 г",
+    "dept": "moloko",
+    "storage": "fridge",
+    "longLife": false,
+    "protein": true,
+    "substitutes": [
+      "yogurt",
+      "tvorog"
+    ],
+    "img": "yogurt-grech.svg",
+    "rosstat": {
+      "code": 1125,
+      "qty": 0.3,
+      "factor": 1.2
+    }
+  },
+  {
+    "id": "mozzarella",
+    "name": "Моцарелла",
+    "pack": "упаковка 125 г",
+    "dept": "moloko",
+    "storage": "fridge",
+    "longLife": false,
+    "protein": true,
+    "substitutes": [
+      "syr"
+    ],
+    "img": "mozzarella.svg",
+    "rosstat": {
+      "code": 1204,
+      "qty": 0.125,
+      "factor": 1.2
+    }
+  },
+  {
+    "id": "perepelinye-yaytsa",
+    "name": "Перепелиные яйца",
+    "pack": "20 штук",
+    "dept": "moloko",
+    "storage": "fridge",
+    "longLife": false,
+    "protein": true,
+    "substitutes": [
+      "yaytsa"
+    ],
+    "img": "perepelinye-yaytsa.svg"
+  },
+  {
+    "id": "govyadina",
+    "name": "Говядина",
+    "pack": "лоток 500 г",
+    "dept": "myaso",
+    "storage": "fridge",
+    "longLife": false,
+    "protein": true,
+    "substitutes": [
+      "farsh",
+      "kurinoe-file"
+    ],
+    "img": "govyadina.svg",
+    "rosstat": {
+      "code": 112,
+      "qty": 0.5
+    }
+  },
+  {
+    "id": "brokkoli",
+    "name": "Брокколи",
+    "pack": "пачка 400 г",
+    "dept": "zamorozka",
+    "storage": "freezer",
+    "longLife": false,
+    "protein": false,
+    "substitutes": [
+      "ovoshchi-zam"
+    ],
+    "img": "brokkoli.svg",
+    "rosstat": {
+      "code": 2631,
+      "qty": 0.4,
+      "factor": 1.4
     }
   }
 ]

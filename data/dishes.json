@@ -631,5 +631,621 @@
         "packs": 0.01
       }
     ]
+  },
+  {
+    "id": "chay-s-imbiryom-i-myodom",
+    "name": "Чай с имбирём и мёдом",
+    "servings": 2,
+    "difficulty": "easy",
+    "equipment": [
+      "stove"
+    ],
+    "img": "chay-s-imbiryom-i-myodom.svg",
+    "prostoSlug": "chay-s-imbiryom-i-myodom",
+    "items": [
+      {
+        "product": "chay",
+        "packs": 0.1
+      },
+      {
+        "product": "imbir",
+        "packs": 0.2
+      },
+      {
+        "product": "limon",
+        "packs": 0.5
+      },
+      {
+        "product": "myod",
+        "packs": 0.1
+      },
+      {
+        "product": "specii",
+        "packs": 0.05
+      }
+    ]
+  },
+  {
+    "id": "desert-iz-pechenya-yogurta-i-fruktov",
+    "name": "Десерт из печенья, йогурта и фруктов",
+    "servings": 2,
+    "difficulty": "easy",
+    "equipment": [],
+    "img": "desert-iz-pechenya-yogurta-i-fruktov.svg",
+    "prostoSlug": "desert-iz-pechenya-yogurta-i-fruktov",
+    "items": [
+      {
+        "product": "yogurt-grech",
+        "packs": 0.55
+      },
+      {
+        "product": "myod",
+        "packs": 0.2
+      },
+      {
+        "product": "grusha",
+        "packs": 0.2
+      },
+      {
+        "product": "vinograd",
+        "packs": 0.2
+      },
+      {
+        "product": "pechenye",
+        "packs": 0.25
+      }
+    ]
+  },
+  {
+    "id": "fruktovyy-salat-s-yogurtom",
+    "name": "Фруктовый салат с йогуртом",
+    "servings": 2,
+    "difficulty": "easy",
+    "equipment": [],
+    "img": "fruktovyy-salat-s-yogurtom.svg",
+    "prostoSlug": "fruktovyy-salat-s-yogurtom",
+    "items": [
+      {
+        "product": "yabloki",
+        "packs": 0.2
+      },
+      {
+        "product": "grusha",
+        "packs": 0.2
+      },
+      {
+        "product": "banany",
+        "packs": 0.2
+      },
+      {
+        "product": "kivi",
+        "packs": 0.5
+      },
+      {
+        "product": "zelen",
+        "packs": 0.3
+      },
+      {
+        "product": "orekhi",
+        "packs": 0.2
+      },
+      {
+        "product": "myod",
+        "packs": 0.12
+      },
+      {
+        "product": "yogurt-grech",
+        "packs": 0.25
+      }
+    ]
+  },
+  {
+    "id": "limonad-iz-limona-i-myaty",
+    "name": "Лимонад из лимона и мяты",
+    "servings": 5,
+    "difficulty": "easy",
+    "equipment": [],
+    "img": "limonad-iz-limona-i-myaty.svg",
+    "prostoSlug": "limonad-iz-limona-i-myaty",
+    "items": [
+      {
+        "product": "limon",
+        "packs": 2
+      },
+      {
+        "product": "zelen",
+        "packs": 0.5
+      },
+      {
+        "product": "sahar",
+        "packs": 0.05
+      },
+      {
+        "product": "gazirovka",
+        "packs": 1
+      }
+    ]
+  },
+  {
+    "id": "gulyash-iz-govyadiny-s-podlivoy",
+    "name": "Гуляш из говядины",
+    "servings": 4,
+    "difficulty": "medium",
+    "equipment": [
+      "stove"
+    ],
+    "img": "gulyash-iz-govyadiny-s-podlivoy.svg",
+    "prostoSlug": "gulyash-iz-govyadiny-s-podlivoy",
+    "items": [
+      {
+        "product": "govyadina",
+        "packs": 0.8
+      },
+      {
+        "product": "luk",
+        "packs": 0.1
+      },
+      {
+        "product": "tomat",
+        "packs": 0.07
+      },
+      {
+        "product": "muka",
+        "packs": 0.02
+      },
+      {
+        "product": "maslo-rast",
+        "packs": 0.03
+      },
+      {
+        "product": "specii",
+        "packs": 0.15
+      },
+      {
+        "product": "sol",
+        "packs": 0.01
+      }
+    ]
+  },
+  {
+    "id": "zapechennoe-rybnoe-file-s-pomidorami-i-syrom",
+    "name": "Рыба, запечённая с помидорами и сыром",
+    "servings": 2,
+    "difficulty": "easy",
+    "equipment": [
+      "oven"
+    ],
+    "img": "zapechennoe-rybnoe-file-s-pomidorami-i-syrom.svg",
+    "prostoSlug": "zapechennoe-rybnoe-file-s-pomidorami-i-syrom",
+    "items": [
+      {
+        "product": "ryba-file",
+        "packs": 1
+      },
+      {
+        "product": "pomidory",
+        "packs": 0.4
+      },
+      {
+        "product": "luk",
+        "packs": 0.1
+      },
+      {
+        "product": "syr",
+        "packs": 0.15
+      },
+      {
+        "product": "mayonez",
+        "packs": 0.03
+      },
+      {
+        "product": "specii",
+        "packs": 0.1
+      },
+      {
+        "product": "sol",
+        "packs": 0.01
+      }
+    ]
+  },
+  {
+    "id": "rybnaya-zapekanka-s-syrom-i-slivkami",
+    "name": "Рыбная запеканка с сыром",
+    "servings": 4,
+    "difficulty": "medium",
+    "equipment": [
+      "oven"
+    ],
+    "img": "rybnaya-zapekanka-s-syrom-i-slivkami.svg",
+    "prostoSlug": "rybnaya-zapekanka-s-syrom-i-slivkami",
+    "items": [
+      {
+        "product": "kartofel",
+        "packs": 0.3
+      },
+      {
+        "product": "ryba-file",
+        "packs": 1.25
+      },
+      {
+        "product": "luk",
+        "packs": 0.1
+      },
+      {
+        "product": "slivki",
+        "packs": 1
+      },
+      {
+        "product": "syr",
+        "packs": 0.5
+      },
+      {
+        "product": "yaytsa",
+        "packs": 0.2
+      },
+      {
+        "product": "maslo-sliv",
+        "packs": 0.05
+      },
+      {
+        "product": "specii",
+        "packs": 0.05
+      },
+      {
+        "product": "sol",
+        "packs": 0.01
+      }
+    ]
+  },
+  {
+    "id": "salat-s-kuritsey",
+    "name": "Салат с курицей",
+    "servings": 2,
+    "difficulty": "medium",
+    "equipment": [
+      "stove"
+    ],
+    "img": "salat-s-kuritsey.svg",
+    "prostoSlug": "salat-s-kuritsey",
+    "items": [
+      {
+        "product": "kurinoe-file",
+        "packs": 0.6
+      },
+      {
+        "product": "salat-aysberg",
+        "packs": 0.3
+      },
+      {
+        "product": "sukhariki",
+        "packs": 0.5
+      },
+      {
+        "product": "pomidory",
+        "packs": 0.2
+      },
+      {
+        "product": "syr",
+        "packs": 0.15
+      },
+      {
+        "product": "perepelinye-yaytsa",
+        "packs": 0.25
+      },
+      {
+        "product": "chesnok",
+        "packs": 0.1
+      },
+      {
+        "product": "limon",
+        "packs": 0.2
+      },
+      {
+        "product": "maslo-rast",
+        "packs": 0.01
+      },
+      {
+        "product": "mayonez",
+        "packs": 0.08
+      },
+      {
+        "product": "gorchitsa",
+        "packs": 0.05
+      },
+      {
+        "product": "sol",
+        "packs": 0.01
+      }
+    ]
+  },
+  {
+    "id": "salat-s-zapechyonnymi-ovoschami",
+    "name": "Салат из запечённых овощей",
+    "servings": 4,
+    "difficulty": "medium",
+    "equipment": [
+      "oven"
+    ],
+    "img": "salat-s-zapechyonnymi-ovoschami.svg",
+    "prostoSlug": "salat-s-zapechyonnymi-ovoschami",
+    "items": [
+      {
+        "product": "baklazhan",
+        "packs": 1
+      },
+      {
+        "product": "kabachok",
+        "packs": 1
+      },
+      {
+        "product": "pomidory",
+        "packs": 0.4
+      },
+      {
+        "product": "perets",
+        "packs": 2
+      },
+      {
+        "product": "chesnok",
+        "packs": 0.2
+      },
+      {
+        "product": "zelen",
+        "packs": 0.4
+      },
+      {
+        "product": "maslo-oliv",
+        "packs": 0.12
+      },
+      {
+        "product": "balzamik",
+        "packs": 0.06
+      },
+      {
+        "product": "sahar",
+        "packs": 0.01
+      },
+      {
+        "product": "sol",
+        "packs": 0.01
+      }
+    ]
+  },
+  {
+    "id": "pitstsa-s-vetchinoy-i-gribami",
+    "name": "Пицца с ветчиной и грибами",
+    "servings": 4,
+    "difficulty": "hard",
+    "equipment": [
+      "oven",
+      "microwave"
+    ],
+    "img": "pitstsa-s-vetchinoy-i-gribami.svg",
+    "prostoSlug": "pitstsa-s-vetchinoy-i-gribami",
+    "items": [
+      {
+        "product": "vetchina",
+        "packs": 0.35
+      },
+      {
+        "product": "muka",
+        "packs": 0.2
+      },
+      {
+        "product": "shampinony",
+        "packs": 0.2
+      },
+      {
+        "product": "maslo-rast",
+        "packs": 0.03
+      },
+      {
+        "product": "drozhzhi",
+        "packs": 0.2
+      },
+      {
+        "product": "sahar",
+        "packs": 0.01
+      },
+      {
+        "product": "sol",
+        "packs": 0.01
+      },
+      {
+        "product": "mozzarella",
+        "packs": 1
+      },
+      {
+        "product": "pomidory",
+        "packs": 0.2
+      },
+      {
+        "product": "ketchup",
+        "packs": 0.15
+      }
+    ]
+  },
+  {
+    "id": "tykvennyy-krem-sup",
+    "name": "Тыквенный крем-суп",
+    "servings": 6,
+    "difficulty": "medium",
+    "equipment": [
+      "oven",
+      "stove"
+    ],
+    "img": "tykvennyy-krem-sup.svg",
+    "prostoSlug": "tykvennyy-krem-sup",
+    "items": [
+      {
+        "product": "tykva",
+        "packs": 1
+      },
+      {
+        "product": "luk",
+        "packs": 0.2
+      },
+      {
+        "product": "chesnok",
+        "packs": 0.5
+      },
+      {
+        "product": "maslo-rast",
+        "packs": 0.03
+      },
+      {
+        "product": "slivki",
+        "packs": 1
+      },
+      {
+        "product": "specii",
+        "packs": 0.1
+      },
+      {
+        "product": "sol",
+        "packs": 0.01
+      }
+    ]
+  },
+  {
+    "id": "plov-v-multivarke",
+    "name": "Плов в мультиварке",
+    "servings": 4,
+    "difficulty": "medium",
+    "equipment": [
+      "multicooker"
+    ],
+    "img": "plov-v-multivarke.svg",
+    "prostoSlug": "plov-v-multivarke",
+    "items": [
+      {
+        "product": "ris",
+        "packs": 0.2
+      },
+      {
+        "product": "govyadina",
+        "packs": 1
+      },
+      {
+        "product": "morkov",
+        "packs": 0.1
+      },
+      {
+        "product": "luk",
+        "packs": 0.1
+      },
+      {
+        "product": "chesnok",
+        "packs": 1
+      },
+      {
+        "product": "maslo-rast",
+        "packs": 0.02
+      },
+      {
+        "product": "specii",
+        "packs": 0.2
+      },
+      {
+        "product": "sol",
+        "packs": 0.01
+      }
+    ]
+  },
+  {
+    "id": "pirog-s-kuritsey-i-brokkoli",
+    "name": "Пирог с курицей и брокколи",
+    "servings": 6,
+    "difficulty": "hard",
+    "equipment": [
+      "stove",
+      "oven"
+    ],
+    "img": "pirog-s-kuritsey-i-brokkoli.svg",
+    "prostoSlug": "pirog-s-kuritsey-i-brokkoli",
+    "items": [
+      {
+        "product": "muka",
+        "packs": 0.2
+      },
+      {
+        "product": "maslo-sliv",
+        "packs": 0.5
+      },
+      {
+        "product": "yaytsa",
+        "packs": 0.3
+      },
+      {
+        "product": "brokkoli",
+        "packs": 0.5
+      },
+      {
+        "product": "pomidory",
+        "packs": 0.2
+      },
+      {
+        "product": "syr",
+        "packs": 0.15
+      },
+      {
+        "product": "kurinoe-file",
+        "packs": 0.6
+      },
+      {
+        "product": "slivki",
+        "packs": 1
+      },
+      {
+        "product": "specii",
+        "packs": 0.05
+      },
+      {
+        "product": "sol",
+        "packs": 0.02
+      }
+    ]
+  },
+  {
+    "id": "sladkiy-pirog-s-myagkoy-kremovoy-nachinkoy",
+    "name": "Сладкий пирог с кремом",
+    "servings": 8,
+    "difficulty": "hard",
+    "equipment": [
+      "microwave",
+      "fridge"
+    ],
+    "img": "sladkiy-pirog-s-myagkoy-kremovoy-nachinkoy.svg",
+    "prostoSlug": "sladkiy-pirog-s-myagkoy-kremovoy-nachinkoy",
+    "items": [
+      {
+        "product": "pechenye",
+        "packs": 2
+      },
+      {
+        "product": "tvorog",
+        "packs": 2.5
+      },
+      {
+        "product": "maslo-sliv",
+        "packs": 0.5
+      },
+      {
+        "product": "sgushenka",
+        "packs": 0.2
+      },
+      {
+        "product": "sakharnaya-pudra",
+        "packs": 1
+      },
+      {
+        "product": "slivki",
+        "packs": 2.5
+      },
+      {
+        "product": "zhelatin",
+        "packs": 2
+      }
+    ]
   }
 ]

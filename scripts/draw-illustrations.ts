@@ -7,6 +7,7 @@
 import { writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { recipeDishes, recipeProducts, type Kit } from './illustrations-recipes'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const O = '#14231c' // контур
@@ -349,6 +350,23 @@ const dishes: Record<string, string> = {
     120,
   ),
 }
+
+const kit: Kit = {
+  O,
+  svg,
+  bag,
+  bottle,
+  sachet,
+  box,
+  tray,
+  plate,
+  mound,
+  dots,
+  tomato: g.tomato,
+  milkDrop: g.milkDrop,
+}
+Object.assign(products, recipeProducts(kit))
+Object.assign(dishes, recipeDishes(kit))
 
 for (const [id, inner] of Object.entries(products)) {
   writeFileSync(join(ROOT, 'public/img/products', `${id}.svg`), svg(inner))
