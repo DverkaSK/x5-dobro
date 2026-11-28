@@ -1,0 +1,47 @@
+[
+  {
+    "id": "ovoshchi",
+    "name": "Овощи и фрукты",
+    "order": 1
+  },
+  {
+    "id": "khleb",
+    "name": "Хлеб",
+    "order": 2
+  },
+  {
+    "id": "krupy",
+    "name": "Крупы и макароны",
+    "order": 3
+  },
+  {
+    "id": "bakaleya",
+    "name": "Масло, мука, сахар, соль",
+    "order": 4
+  },
+  {
+    "id": "konservy",
+    "name": "Консервы",
+    "order": 5
+  },
+  {
+    "id": "chay",
+    "name": "Чай и сладкое",
+    "order": 6
+  },
+  {
+    "id": "moloko",
+    "name": "Молоко, сыр, яйца",
+    "order": 7
+  },
+  {
+    "id": "myaso",
+    "name": "Мясо, курица и рыба",
+    "order": 8
+  },
+  {
+    "id": "zamorozka",
+    "name": "Заморозка",
+    "order": 9
+  }
+]

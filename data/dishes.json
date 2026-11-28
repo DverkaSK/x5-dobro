@@ -1,0 +1,579 @@
+[
+  {
+    "id": "otvarnaya-grechka",
+    "name": "Гречка с маслом",
+    "servings": 2,
+    "difficulty": "easy",
+    "equipment": [
+      "stove"
+    ],
+    "img": "otvarnaya-grechka.svg",
+    "prostoSlug": "otvarnaya-grechka",
+    "items": [
+      {
+        "product": "grechka",
+        "packs": 0.17
+      },
+      {
+        "product": "maslo-sliv",
+        "packs": 0.08
+      },
+      {
+        "product": "sol",
+        "packs": 0.01
+      }
+    ]
+  },
+  {
+    "id": "yaichnitsa-s-pomidorami-i-zelenyu",
+    "name": "Яичница с помидорами",
+    "servings": 2,
+    "difficulty": "easy",
+    "equipment": [
+      "stove"
+    ],
+    "img": "yaichnitsa-s-pomidorami-i-zelenyu.svg",
+    "prostoSlug": "yaichnitsa-s-pomidorami-i-zelenyu",
+    "items": [
+      {
+        "product": "yaytsa",
+        "packs": 0.4
+      },
+      {
+        "product": "pomidory",
+        "packs": 0.4
+      },
+      {
+        "product": "luk",
+        "packs": 0.1
+      },
+      {
+        "product": "zelen",
+        "packs": 0.3
+      },
+      {
+        "product": "maslo-rast",
+        "packs": 0.02
+      },
+      {
+        "product": "sol",
+        "packs": 0.01
+      }
+    ]
+  },
+  {
+    "id": "kartofelnoe-pyure",
+    "name": "Картофельное пюре",
+    "servings": 2,
+    "difficulty": "easy",
+    "equipment": [
+      "stove"
+    ],
+    "img": "kartofelnoe-pyure.svg",
+    "prostoSlug": "kartofelnoe-pyure",
+    "items": [
+      {
+        "product": "kartofel",
+        "packs": 0.3
+      },
+      {
+        "product": "maslo-sliv",
+        "packs": 0.5
+      },
+      {
+        "product": "moloko",
+        "packs": 0.1
+      },
+      {
+        "product": "sol",
+        "packs": 0.01
+      }
+    ]
+  },
+  {
+    "id": "salat-iz-pomidorov-ogurtsov-i-zeleni",
+    "name": "Салат из помидоров и огурцов",
+    "servings": 2,
+    "difficulty": "easy",
+    "equipment": [],
+    "img": "salat-iz-pomidorov-ogurtsov-i-zeleni.svg",
+    "prostoSlug": "salat-iz-pomidorov-ogurtsov-i-zeleni",
+    "items": [
+      {
+        "product": "pomidory",
+        "packs": 0.4
+      },
+      {
+        "product": "ogurtsy",
+        "packs": 0.4
+      },
+      {
+        "product": "zelen",
+        "packs": 0.5
+      },
+      {
+        "product": "maslo-rast",
+        "packs": 0.03
+      },
+      {
+        "product": "sol",
+        "packs": 0.01
+      }
+    ]
+  },
+  {
+    "id": "goryachie-buterbrody-s-syrom-i-vetchinoy",
+    "name": "Горячие бутерброды с сыром",
+    "servings": 1,
+    "difficulty": "easy",
+    "equipment": [
+      "stove"
+    ],
+    "img": "goryachie-buterbrody-s-syrom-i-vetchinoy.svg",
+    "prostoSlug": "goryachie-buterbrody-s-syrom-i-vetchinoy",
+    "items": [
+      {
+        "product": "hleb-tost",
+        "packs": 0.1
+      },
+      {
+        "product": "vetchina",
+        "packs": 0.27
+      },
+      {
+        "product": "syr",
+        "packs": 0.15
+      },
+      {
+        "product": "pomidory",
+        "packs": 0.2
+      }
+    ]
+  },
+  {
+    "id": "zapechyonnye-ovsyanye-hlopya-granola-s-yogurtom-i-bananom",
+    "name": "Гранола с йогуртом и бананом",
+    "servings": 1,
+    "difficulty": "easy",
+    "equipment": [],
+    "img": "zapechyonnye-ovsyanye-hlopya-granola-s-yogurtom-i-bananom.svg",
+    "prostoSlug": "zapechyonnye-ovsyanye-hlopya-granola-s-yogurtom-i-bananom",
+    "items": [
+      {
+        "product": "granola",
+        "packs": 0.3
+      },
+      {
+        "product": "yogurt",
+        "packs": 0.4
+      },
+      {
+        "product": "banany",
+        "packs": 0.1
+      }
+    ]
+  },
+  {
+    "id": "kompot-iz-yablok-izyuma-i-kuragi",
+    "name": "Компот из яблок и сухофруктов",
+    "servings": 10,
+    "difficulty": "easy",
+    "equipment": [
+      "stove"
+    ],
+    "img": "kompot-iz-yablok-izyuma-i-kuragi.svg",
+    "prostoSlug": "kompot-iz-yablok-izyuma-i-kuragi",
+    "items": [
+      {
+        "product": "yabloki",
+        "packs": 0.3
+      },
+      {
+        "product": "sukhofrukty",
+        "packs": 0.5
+      },
+      {
+        "product": "sahar",
+        "packs": 0.02
+      }
+    ]
+  },
+  {
+    "id": "oladi",
+    "name": "Оладьи",
+    "servings": 4,
+    "difficulty": "medium",
+    "equipment": [
+      "stove"
+    ],
+    "img": "oladi.svg",
+    "prostoSlug": "oladi",
+    "items": [
+      {
+        "product": "moloko",
+        "packs": 0.2
+      },
+      {
+        "product": "muka",
+        "packs": 0.18
+      },
+      {
+        "product": "yaytsa",
+        "packs": 0.1
+      },
+      {
+        "product": "sahar",
+        "packs": 0.02
+      },
+      {
+        "product": "razryhlitel",
+        "packs": 0.5
+      },
+      {
+        "product": "maslo-rast",
+        "packs": 0.05
+      },
+      {
+        "product": "sol",
+        "packs": 0.01
+      }
+    ]
+  },
+  {
+    "id": "kurinyy-bulon-s-yaytsom",
+    "name": "Куриный бульон с яйцом",
+    "servings": 4,
+    "difficulty": "medium",
+    "equipment": [
+      "stove"
+    ],
+    "img": "kurinyy-bulon-s-yaytsom.svg",
+    "prostoSlug": "kurinyy-bulon-s-yaytsom",
+    "items": [
+      {
+        "product": "kurinye-goleni",
+        "packs": 0.4
+      },
+      {
+        "product": "yaytsa",
+        "packs": 0.2
+      },
+      {
+        "product": "luk",
+        "packs": 0.1
+      },
+      {
+        "product": "morkov",
+        "packs": 0.1
+      },
+      {
+        "product": "zelen",
+        "packs": 0.3
+      },
+      {
+        "product": "sol",
+        "packs": 0.01
+      }
+    ]
+  },
+  {
+    "id": "kurinyy-sup-s-lapshoy",
+    "name": "Куриный суп с лапшой",
+    "servings": 6,
+    "difficulty": "medium",
+    "equipment": [
+      "stove"
+    ],
+    "img": "kurinyy-sup-s-lapshoy.svg",
+    "prostoSlug": "kurinyy-sup-s-lapshoy",
+    "items": [
+      {
+        "product": "kurinoe-file",
+        "packs": 1
+      },
+      {
+        "product": "kartofel",
+        "packs": 0.15
+      },
+      {
+        "product": "vermishel",
+        "packs": 0.2
+      },
+      {
+        "product": "luk",
+        "packs": 0.1
+      },
+      {
+        "product": "morkov",
+        "packs": 0.1
+      },
+      {
+        "product": "zelen",
+        "packs": 0.5
+      },
+      {
+        "product": "maslo-rast",
+        "packs": 0.03
+      },
+      {
+        "product": "specii",
+        "packs": 0.1
+      },
+      {
+        "product": "sol",
+        "packs": 0.02
+      }
+    ]
+  },
+  {
+    "id": "makarony-na-slivkah",
+    "name": "Макароны со сливками и беконом",
+    "servings": 2,
+    "difficulty": "medium",
+    "equipment": [
+      "stove"
+    ],
+    "img": "makarony-na-slivkah.svg",
+    "prostoSlug": "makarony-na-slivkah",
+    "items": [
+      {
+        "product": "makarony",
+        "packs": 0.33
+      },
+      {
+        "product": "bekon",
+        "packs": 0.8
+      },
+      {
+        "product": "slivki",
+        "packs": 0.45
+      },
+      {
+        "product": "luk",
+        "packs": 0.1
+      },
+      {
+        "product": "syr",
+        "packs": 0.15
+      },
+      {
+        "product": "maslo-rast",
+        "packs": 0.02
+      },
+      {
+        "product": "specii",
+        "packs": 0.1
+      },
+      {
+        "product": "sol",
+        "packs": 0.01
+      }
+    ]
+  },
+  {
+    "id": "kotlety",
+    "name": "Котлеты",
+    "servings": 3,
+    "difficulty": "medium",
+    "equipment": [
+      "stove",
+      "fridge"
+    ],
+    "img": "kotlety.svg",
+    "prostoSlug": "kotlety",
+    "items": [
+      {
+        "product": "farsh",
+        "packs": 1
+      },
+      {
+        "product": "hleb",
+        "packs": 0.1
+      },
+      {
+        "product": "moloko",
+        "packs": 0.06
+      },
+      {
+        "product": "luk",
+        "packs": 0.05
+      },
+      {
+        "product": "maslo-sliv",
+        "packs": 0.15
+      },
+      {
+        "product": "maslo-rast",
+        "packs": 0.02
+      },
+      {
+        "product": "muka",
+        "packs": 0.02
+      },
+      {
+        "product": "specii",
+        "packs": 0.05
+      },
+      {
+        "product": "sol",
+        "packs": 0.01
+      }
+    ]
+  },
+  {
+    "id": "ris-s-ovoschami-i-soevym-sousom",
+    "name": "Рис с овощами",
+    "servings": 3,
+    "difficulty": "easy",
+    "equipment": [
+      "stove"
+    ],
+    "img": "ris-s-ovoschami-i-soevym-sousom.svg",
+    "prostoSlug": "ris-s-ovoschami-i-soevym-sousom",
+    "items": [
+      {
+        "product": "ris",
+        "packs": 0.2
+      },
+      {
+        "product": "ovoshchi-zam",
+        "packs": 0.15
+      },
+      {
+        "product": "perets",
+        "packs": 1
+      },
+      {
+        "product": "luk",
+        "packs": 0.1
+      },
+      {
+        "product": "maslo-rast",
+        "packs": 0.02
+      },
+      {
+        "product": "soevyy-sous",
+        "packs": 0.2
+      }
+    ]
+  },
+  {
+    "id": "rybnye-palochki",
+    "name": "Рыбные палочки",
+    "servings": 2,
+    "difficulty": "medium",
+    "equipment": [
+      "oven"
+    ],
+    "img": "rybnye-palochki.svg",
+    "prostoSlug": "rybnye-palochki",
+    "items": [
+      {
+        "product": "ryba-file",
+        "packs": 1
+      },
+      {
+        "product": "yaytsa",
+        "packs": 0.2
+      },
+      {
+        "product": "muka",
+        "packs": 0.15
+      },
+      {
+        "product": "sukhari",
+        "packs": 0.6
+      },
+      {
+        "product": "ogurtsy",
+        "packs": 0.2
+      },
+      {
+        "product": "morkov",
+        "packs": 0.1
+      },
+      {
+        "product": "specii",
+        "packs": 0.05
+      },
+      {
+        "product": "sol",
+        "packs": 0.01
+      }
+    ]
+  },
+  {
+    "id": "zapechyonnye-kurinye-nozhki-v-spetsiyah",
+    "name": "Запечённые куриные ножки",
+    "servings": 4,
+    "difficulty": "medium",
+    "equipment": [
+      "oven"
+    ],
+    "img": "zapechyonnye-kurinye-nozhki-v-spetsiyah.svg",
+    "prostoSlug": "zapechyonnye-kurinye-nozhki-v-spetsiyah",
+    "items": [
+      {
+        "product": "kurinye-goleni",
+        "packs": 1
+      },
+      {
+        "product": "myod",
+        "packs": 0.25
+      },
+      {
+        "product": "gorchitsa",
+        "packs": 0.5
+      },
+      {
+        "product": "limon",
+        "packs": 0.5
+      },
+      {
+        "product": "maslo-rast",
+        "packs": 0.05
+      },
+      {
+        "product": "specii",
+        "packs": 0.2
+      },
+      {
+        "product": "sol",
+        "packs": 0.01
+      }
+    ]
+  },
+  {
+    "id": "sharlotka-s-yablokami",
+    "name": "Шарлотка с яблоками",
+    "servings": 8,
+    "difficulty": "medium",
+    "equipment": [
+      "oven"
+    ],
+    "img": "sharlotka-s-yablokami.svg",
+    "prostoSlug": "sharlotka-s-yablokami",
+    "items": [
+      {
+        "product": "yabloki",
+        "packs": 0.6
+      },
+      {
+        "product": "yaytsa",
+        "packs": 0.3
+      },
+      {
+        "product": "muka",
+        "packs": 0.15
+      },
+      {
+        "product": "sahar",
+        "packs": 0.2
+      },
+      {
+        "product": "razryhlitel",
+        "packs": 0.2
+      }
+    ]
+  }
+]
