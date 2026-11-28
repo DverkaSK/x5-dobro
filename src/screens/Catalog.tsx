@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { catalog, imgUrl, t } from '../data'
-import { equipmentIds, type Dish } from '../data/schema'
+import { equipmentIds } from '../data/constants'
+import type { Dish } from '../data/schema'
 import { href } from '../router'
 import { useStore } from '../state'
 import { Screen } from '../ui/Screen'

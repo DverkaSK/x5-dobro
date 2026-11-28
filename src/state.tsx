@@ -3,6 +3,7 @@ import { catalog } from './data'
 import type { Equipment } from './data/schema'
 import type { DiaryEntry } from './domain/diary'
 import { emptyPlan, type ChainId, type Plan } from './domain/types'
+import { buildLines } from './domain/plan'
 import { load, save } from './storage'
 
 export type FontSize = 'normal' | 'large' | 'xlarge'
@@ -62,6 +63,7 @@ export type Action =
   | { type: 'walkTrip'; trip: number }
   | { type: 'storeChecked' }
   | { type: 'resetWalk' }
+  | { type: 'demoTakeAll' }
   | { type: 'addDiary'; entry: DiaryEntry }
   | { type: 'removeDiary'; index: number }
 
@@ -163,6 +165,11 @@ export function reducer(state: State, action: Action): State {
       return { ...state, walk: { ...state.walk, storeChecked: true } }
     case 'resetWalk':
       return { ...state, walk: emptyWalk() }
+    case 'demoTakeAll': {
+      const marks: Record<string, Mark> = {}
+      for (const l of buildLines(plan, catalog)) marks[l.product] = 'taken'
+      return { ...state, walk: { ...state.walk, marks, storeChecked: true } }
+    }
     case 'addDiary':
       return { ...state, diary: [...state.diary, action.entry] }
     case 'removeDiary':

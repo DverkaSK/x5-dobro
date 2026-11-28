@@ -50,8 +50,13 @@ export function Home() {
           </span>
         </a>
       </nav>
-      <p>
-        <a href={href('about')}>{t('home.about')}</a>
+      <p className="btn-row">
+        <a className="btn btn-quiet" href={href('about')}>
+          {t('home.about')}
+        </a>
+        <a className="btn btn-quiet" href={href('fund')}>
+          {t('home.fund')}
+        </a>
       </p>
       <p className="footer-note">{t('app.unofficial')}</p>
     </Screen>

@@ -1,1 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect x="10" y="10" width="100" height="100" rx="22" fill="#a2553a"/><text x="60" y="78" font-size="52" text-anchor="middle" fill="#fff" font-family="sans-serif">Ч</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" stroke="#14231c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M22 38 L40 22 H98 L98 88 L80 104 H22 Z" fill="#1f6f43"/>
+  <path d="M22 38 H80 V104 M80 38 L98 22" />
+  <rect x="30" y="50" width="42" height="42" rx="4" fill="#fff"/>
+  <g transform="translate(51 71)"><path d="M-12 -6 H8 V6 a8 8 0 0 1 -8 8 H-4 a8 8 0 0 1 -8 -8 Z" fill="#fff" stroke-width="2.5"/><path d="M8 -2 h4 a4 4 0 0 1 0 8 h-4" stroke-width="2.5"/></g></svg>

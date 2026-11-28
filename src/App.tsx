@@ -13,6 +13,8 @@ import { About } from './screens/About'
 import { NotFound } from './screens/NotFound'
 import { PlanImport } from './screens/PlanImport'
 import { Print } from './screens/Print'
+import { Demo } from './screens/Demo'
+import { FundPage } from './screens/FundPage'
 import { UpdatePrompt } from './ui/UpdatePrompt'
 
 const screens: Record<string, (route: Route) => ReactNode> = {
@@ -28,6 +30,8 @@ const screens: Record<string, (route: Route) => ReactNode> = {
   about: () => <About />,
   p: (r) => <PlanImport code={r.param ?? ''} />,
   print: () => <Print />,
+  demo: (r) => <Demo target={r.param} />,
+  fund: () => <FundPage />,
 }
 
 export default function App() {

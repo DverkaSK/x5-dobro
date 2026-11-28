@@ -5,7 +5,9 @@ const id = z
   .string()
   .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'латиница, цифры и дефис, например "grechka"')
 
-export const equipmentIds = ['stove', 'oven', 'microwave', 'multicooker', 'fridge'] as const
+import { equipmentIds } from './constants'
+
+export { equipmentIds }
 export const Equipment = z.enum(equipmentIds)
 export type Equipment = z.infer<typeof Equipment>
 

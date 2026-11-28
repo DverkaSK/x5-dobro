@@ -1,1 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect x="10" y="10" width="100" height="100" rx="22" fill="#7a8691"/><text x="60" y="78" font-size="52" text-anchor="middle" fill="#fff" font-family="sans-serif">С</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" stroke="#14231c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M28 30 V94 a32 10 0 0 0 64 0 V30" fill="#3a7bc8"/>
+  <ellipse cx="60" cy="30" rx="32" ry="10" fill="#d8dde0"/>
+  <ellipse cx="60" cy="30" rx="22" ry="6" stroke-width="2.5"/>
+  <path d="M28 50 a32 10 0 0 0 64 0 M28 78 a32 10 0 0 0 64 0" stroke-width="3"/>
+  <g transform="translate(60 66)"><path d="M0 -12 C7 -2 9 3 9 6 a9 9 0 0 1 -18 0 c0 -3 2 -8 9 -18 Z" fill="#fff" stroke-width="2.5"/></g></svg>

@@ -1,1 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect x="10" y="10" width="100" height="100" rx="22" fill="#d9a400"/><text x="60" y="78" font-size="52" text-anchor="middle" fill="#fff" font-family="sans-serif">Г</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" stroke="#14231c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M34 34 H86 V100 a8 8 0 0 1 -8 8 H42 a8 8 0 0 1 -8 -8 Z" fill="#f0d060"/>
+  <path d="M30 18 H90 V34 H30 Z" fill="#3a7bc8"/>
+  <path d="M42 56 H78 V86 H42 Z" fill="#fff"/>
+  <g transform="translate(60 71)"><path d="M-10 6 C-10 -6 10 -6 10 6 Z" fill="#e0b400" stroke-width="2.5"/></g></svg>
