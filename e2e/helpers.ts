@@ -16,13 +16,17 @@ export async function preparePlan(
     await expect(page.getByRole('link', { name: 'Перейти к списку' })).toBeVisible()
   }
   await page.goto('#/plan')
+  const change = page.getByRole('button', { name: 'Изменить' })
+  if (await change.isVisible()) await change.click()
   await page.getByRole('radio', { name: chain }).click()
   await page.getByRole('radio', { name: budget }).click()
 }
 
 export async function startShop(page: Page) {
   await page.goto('#/shop')
-  await page.getByRole('button', { name: 'Да, магазин подходит' }).click()
+  const ok = page.getByRole('button', { name: 'Да, магазин подходит' })
+  await ok.or(page.locator('#item-name')).first().waitFor()
+  if (await ok.isVisible()) await ok.click()
 }
 
 /** Проверка доступности WCAG 2.1 A и AA. */

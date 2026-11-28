@@ -100,6 +100,8 @@ export function Checkout() {
   const [refused, setRefused] = useState(false)
   const [short, setShort] = useState(false)
   const [stage, setStage] = useState<'steps' | 'diary' | 'saved'>('steps')
+  // Номер следующего похода фиксируем при нажатии «Покупка готова»: после последнего похода ход сбрасывается.
+  const [nextTrip, setNextTrip] = useState<number | null>(null)
 
   const tripIndex = Math.min(walk.trip, Math.max(0, trips.length - 1))
   const taken = (trips[tripIndex] ?? []).filter((l) => walk.marks[l.product] === 'taken')
@@ -113,16 +115,16 @@ export function Checkout() {
         title={t('checkout.done')}
         back=""
         action={
-          hasNextTrip ? (
+          nextTrip !== null ? (
             <button
               type="button"
               className="btn btn-primary btn-big"
               onClick={() => {
-                dispatch({ type: 'walkTrip', trip: tripIndex + 1 })
+                dispatch({ type: 'walkTrip', trip: nextTrip })
                 window.location.hash = href('shop')
               }}
             >
-              {t('trips.trip', { n: tripIndex + 2 })}
+              {t('trips.trip', { n: nextTrip + 1 })}
             </button>
           ) : (
             <a className="btn btn-primary btn-big" href="#/">
@@ -180,7 +182,16 @@ export function Checkout() {
       back="#/shop"
       speech={`${t('checkout.speak')} ${stepsText.join(' ')}`}
       action={
-        <button type="button" className="btn btn-primary btn-big" onClick={() => setStage('diary')}>
+        <button
+          type="button"
+          className="btn btn-primary btn-big"
+          onClick={() => {
+            if (hasNextTrip) setNextTrip(tripIndex + 1)
+            // Последний поход закончен: отметки «Взял» не должны перейти в следующую покупку.
+            else dispatch({ type: 'resetWalk' })
+            setStage('diary')
+          }}
+        >
           {t('checkout.done')}
         </button>
       }

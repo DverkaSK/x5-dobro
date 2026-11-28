@@ -169,10 +169,10 @@ function LineRow({ line, simple }: { line: Line; simple: boolean }) {
       <button
         type="button"
         className="btn btn-quiet"
+        aria-label={`${t('plan.remove')}: ${p?.name}`}
         onClick={() => dispatch({ type: 'remove', product: line.replaces ?? line.product })}
       >
         {t('plan.remove')}
-        <span className="visually-hidden">: {p?.name}</span>
       </button>
     </ProductRow>
   )
@@ -351,12 +351,10 @@ export function Plan() {
                     <button
                       type="button"
                       className="btn"
+                      aria-label={`${t('plan.add')}: ${catalog.productById.get(a.product)?.name}`}
                       onClick={() => dispatch({ type: 'addExtra', product: a.product })}
                     >
                       {t('plan.add')}
-                      <span className="visually-hidden">
-                        : {catalog.productById.get(a.product)?.name}
-                      </span>
                     </button>
                   </ProductRow>
                 ))}
