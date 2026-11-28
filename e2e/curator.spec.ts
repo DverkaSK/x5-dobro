@@ -22,10 +22,7 @@ test('куратор собирает план, покупатель откры�
   await expect(p2.getByRole('heading', { level: 1 })).toHaveText('Список от куратора')
   await expect(p2.getByText('Сертификат: 5 000 ₽')).toBeVisible()
   await p2.getByRole('button', { name: 'Посмотреть список' }).click()
-  await expect(p2.getByRole('radio', { name: 'Перекрёсток' })).toHaveAttribute(
-    'aria-checked',
-    'true',
-  )
+  await expect(p2.getByText('Перекрёсток, 5 000 ₽')).toBeVisible()
   await expect(p2.locator('.money .numbers span').first()).toHaveText(planTotal ?? '')
   await other.close()
 })

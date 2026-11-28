@@ -776,3 +776,10 @@ h1[tabindex='-1']:focus {
   min-width: 0;
   line-height: 1.2;
 }
+.setup-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}

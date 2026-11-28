@@ -16,6 +16,26 @@ export function PlanSetup() {
   const nominals = catalog.chains.nominals
   const own = plan.budget !== null && !nominals.includes(plan.budget)
   const [showOwn, setShowOwn] = useState(own)
+  const configured = plan.chain !== null && plan.budget !== null && plan.budget > 0
+  const [editing, setEditing] = useState(!configured)
+  if (configured && !editing) {
+    const chain = catalog.chains.chains.find((c) => c.id === plan.chain)
+    const region = catalog.regions.find((r) => r.id === plan.region)
+    return (
+      <section className="card setup-summary" aria-label={t('plan.setup')}>
+        <p style={{ margin: 0 }}>
+          <strong>
+            {chain?.name}, {formatRub(plan.budget ?? 0)}
+          </strong>
+          <br />
+          <span className="note">{region?.name}</span>
+        </p>
+        <button type="button" className="btn" onClick={() => setEditing(true)}>
+          {t('plan.change')}
+        </button>
+      </section>
+    )
+  }
   return (
     <section className="card" aria-labelledby="setup">
       <h2 id="setup">{t('plan.setup')}</h2>

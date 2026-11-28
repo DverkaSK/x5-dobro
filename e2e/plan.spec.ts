@@ -10,6 +10,8 @@ test('выбор сети и номинала сохраняется и влия
   await page.getByRole('radio', { name: '5 000 ₽' }).click()
   await expect(headline(page)).not.toHaveText(before ?? '')
   await page.reload()
+  await expect(page.getByText('Пятёрочка, 5 000 ₽')).toBeVisible()
+  await page.getByRole('button', { name: 'Изменить' }).click()
   await expect(page.getByRole('radio', { name: '5 000 ₽' })).toHaveAttribute('aria-checked', 'true')
   await expect(page.getByRole('radio', { name: 'Пятёрочка' })).toHaveAttribute(
     'aria-checked',

@@ -16,6 +16,15 @@
   [режим куратора](https://dverkask.github.io/x5-dobro/#/demo/curator) ·
   [отчёт дневника](https://dverkask.github.io/x5-dobro/#/demo/report)
 
+<p>
+  <img src="docs/media/03-bludo.png" width="200" alt="Блюдо и продукты в упаковках">
+  <img src="docs/media/04-spisok-pod-sertifikat.png" width="200" alt="Список под сертификат">
+  <img src="docs/media/05-v-magazine.png" width="200" alt="Режим «В магазине»">
+  <img src="docs/media/08-kartochka-kassira.png" width="200" alt="Карточка для кассира">
+</p>
+
+Видео сценария «блюдо → магазин → касса → дневник»: [docs/media/demo.webm](docs/media/demo.webm).
+
 ## Какую задачу решает
 
 Фонд передаёт продуктовые сертификаты «Пятёрочки» и «Перекрёстка» на 2 000 и 5 000 ₽ — пожилым, семьям,

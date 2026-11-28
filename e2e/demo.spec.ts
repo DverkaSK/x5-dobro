@@ -20,6 +20,8 @@ for (const [hash, title] of cases) {
 test('демо: список готов, деньги посчитаны, отчёт показывает рост', async ({ page }) => {
   await page.goto('#/demo')
   await expect(page.locator('.money .headline')).toHaveText(/Хватает/)
+  await expect(page.getByText('Нижегородская область')).toBeVisible()
+  await page.getByRole('button', { name: 'Изменить' }).click()
   await expect(page.getByLabel('Регион')).toHaveValue('22000000000')
   await page.goto('#/demo/report')
   await expect(page.getByTestId('report')).toContainText('Походов в магазин: 5')
