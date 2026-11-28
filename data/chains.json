@@ -13,9 +13,6 @@
       "hotline": "8 800 200-95-55"
     }
   ],
-  "nominals": [
-    2000,
-    5000
-  ],
+  "nominals": [2000, 5000],
   "exceptionsUrl": "https://5d.5ka.ru/discovery-core/documents/ts5/certificate_restrictions.pdf"
 }

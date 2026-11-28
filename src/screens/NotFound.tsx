@@ -1,3 +1,12 @@
+import { t } from '../data'
+import { Screen } from '../ui/Screen'
+
 export function NotFound() {
-  return <h1>Такой страницы нет</h1>
+  return (
+    <Screen title={t('notFound.title')} back="">
+      <a className="btn btn-primary" href="#/">
+        {t('nav.home')}
+      </a>
+    </Screen>
+  )
 }

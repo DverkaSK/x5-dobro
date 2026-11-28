@@ -1,3 +1,10 @@
+import { t } from '../data'
+import { Screen } from '../ui/Screen'
+
 export function Diary() {
-  return <h1>Дневник</h1>
+  return (
+    <Screen title={t('diary.title')} back="">
+      {null}
+    </Screen>
+  )
 }

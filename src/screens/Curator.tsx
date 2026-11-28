@@ -1,3 +1,10 @@
+import { t } from '../data'
+import { Screen } from '../ui/Screen'
+
 export function Curator() {
-  return <h1>Режим куратора</h1>
+  return (
+    <Screen title={t('curator.title')} back="" curator>
+      {null}
+    </Screen>
+  )
 }

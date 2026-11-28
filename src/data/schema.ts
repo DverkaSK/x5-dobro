@@ -1,7 +1,9 @@
 import { z } from 'zod'
 
 /** Идентификатор: латиница в нижнем регистре, цифры и дефис. */
-const id = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'латиница, цифры и дефис, например "grechka"')
+const id = z
+  .string()
+  .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'латиница, цифры и дефис, например "grechka"')
 
 export const equipmentIds = ['stove', 'oven', 'microwave', 'multicooker', 'fridge'] as const
 export const Equipment = z.enum(equipmentIds)

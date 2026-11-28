@@ -1,3 +1,10 @@
+import { t } from '../data'
+import { Screen } from '../ui/Screen'
+
 export function About() {
-  return <h1>О проекте</h1>
+  return (
+    <Screen title={t('about.title')} back="">
+      {null}
+    </Screen>
+  )
 }

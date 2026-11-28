@@ -11,6 +11,7 @@ import { Diary } from './screens/Diary'
 import { Settings } from './screens/Settings'
 import { About } from './screens/About'
 import { NotFound } from './screens/NotFound'
+import { UpdatePrompt } from './ui/UpdatePrompt'
 
 const screens: Record<string, (route: Route) => ReactNode> = {
   '': () => <Home />,
@@ -28,5 +29,10 @@ const screens: Record<string, (route: Route) => ReactNode> = {
 export default function App() {
   const route = useRoute()
   const render = screens[route.name]
-  return <main id="main">{render ? render(route) : <NotFound />}</main>
+  return (
+    <main id="main">
+      <UpdatePrompt />
+      {render ? render(route) : <NotFound />}
+    </main>
+  )
 }

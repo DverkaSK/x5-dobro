@@ -1,0 +1,774 @@
+/*
+ * Ясная покупка — визуальная система.
+ * Идея: навигация в магазине. Цвет отдела — как указатель в зале, повторяется в списке,
+ * в режиме «В магазине» и на печати. Один шрифт, крупный кегль, одна главная кнопка на экране.
+ * Контраст текста не ниже 4.5:1 (WCAG 2.1 AA), цели касания от 48 px.
+ */
+
+:root {
+  --bg: #f2f5f3;
+  --surface: #ffffff;
+  --ink: #14231c;
+  --ink-soft: #3d4f46;
+  --line: #c9d3cd;
+  --primary: #1f6f43;
+  --primary-ink: #ffffff;
+  --primary-soft: #e3f1e8;
+  --warn: #b45309;
+  --warn-soft: #fdf0e1;
+  --danger: #b42318;
+  --danger-soft: #fdecea;
+  --focus: #1d4ed8;
+  --curator: #3b3f8f;
+  --curator-soft: #ebecf8;
+
+  /* Цвета отделов: тёмные, белый текст на них читается (контраст ≥ 4.5:1). */
+  --dept-ovoshchi: #3f7d20;
+  --dept-khleb: #8a5a1f;
+  --dept-krupy: #7a5c14;
+  --dept-bakaleya: #866300;
+  --dept-konservy: #4f5b66;
+  --dept-chay: #8b3f26;
+  --dept-moloko: #2361a8;
+  --dept-myaso: #a12a1f;
+  --dept-zamorozka: #1d6c8c;
+
+  --radius-s: 10px;
+  --radius-m: 16px;
+  --radius-l: 24px;
+  --tap: 3rem; /* 48 px при базовом размере 16 px; при 20 px — 60 px */
+  --gap: 1rem;
+  --font: 'Golos Text', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  color-scheme: light;
+  font-family: var(--font);
+  font-size: 125%; /* 20 px */
+  line-height: 1.45;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+}
+
+:root[data-font='large'] {
+  font-size: 143.75%; /* 23 px */
+}
+:root[data-font='xlarge'] {
+  font-size: 168.75%; /* 27 px */
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+}
+
+body {
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  margin: 0 0 0.5em;
+  font-weight: 700;
+  text-wrap: balance;
+}
+h1 {
+  font-size: 1.6rem;
+}
+h2 {
+  font-size: 1.25rem;
+}
+h3 {
+  font-size: 1.05rem;
+}
+p {
+  margin: 0 0 0.75em;
+  max-width: 34em;
+}
+
+a {
+  color: var(--primary);
+  text-underline-offset: 0.15em;
+}
+
+:focus-visible {
+  outline: 4px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Каркас экрана ---------- */
+
+.screen {
+  max-width: 40rem;
+  margin: 0 auto;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  min-height: calc(var(--tap) + 1rem);
+}
+.topbar .spacer {
+  flex: 1;
+}
+
+.screen-body {
+  flex: 1;
+  padding: 0.5rem 1rem 1.5rem;
+}
+
+.actionbar {
+  position: sticky;
+  bottom: 0;
+  padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom));
+  background: linear-gradient(to top, var(--bg) 75%, transparent);
+  display: grid;
+  gap: 0.5rem;
+}
+
+.curator-mode .topbar {
+  background: var(--curator-soft);
+  border-bottom: 3px solid var(--curator);
+}
+.mode-badge {
+  font-weight: 700;
+  color: var(--curator);
+  font-size: 0.9rem;
+}
+
+/* ---------- Кнопки ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: var(--tap);
+  min-width: var(--tap);
+  padding: 0.6rem 1.1rem;
+  border-radius: var(--radius-s);
+  border: 2px solid var(--ink);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  text-align: center;
+}
+.btn:hover {
+  background: var(--primary-soft);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-ink);
+  font-size: 1.1rem;
+  min-height: calc(var(--tap) + 0.5rem);
+}
+.btn-primary:hover {
+  background: #185a36;
+}
+.btn-big {
+  width: 100%;
+}
+.btn-quiet {
+  border-color: transparent;
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.btn-danger {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+.btn-curator {
+  background: var(--curator);
+  border-color: var(--curator);
+  color: #fff;
+}
+.btn svg {
+  width: 1.4em;
+  height: 1.4em;
+  flex: none;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Переключатели-«чипы» для фильтров и выбора */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 0;
+}
+.chip {
+  min-height: var(--tap);
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: 2px solid var(--line);
+  background: var(--surface);
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+}
+.chip[aria-pressed='true'],
+.chip[aria-checked='true'] {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* ---------- Карточки и списки ---------- */
+
+.card {
+  background: var(--surface);
+  border-radius: var(--radius-m);
+  border: 2px solid var(--line);
+  padding: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.dish-grid {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.dish-card {
+  display: grid;
+  gap: 0.25rem;
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: var(--radius-m);
+  padding: 0.75rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+.dish-card:hover {
+  border-color: var(--primary);
+}
+.dish-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: var(--bg);
+  border-radius: var(--radius-s);
+}
+.dish-card .name {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+.dish-card .meta {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+.dish-card.selected {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 2px var(--primary);
+}
+.badge {
+  display: inline-block;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.product-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+.product-row {
+  display: grid;
+  grid-template-columns: 3.5rem 1fr auto;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.6rem 0.75rem;
+  background: var(--surface);
+  border-left: 8px solid var(--dept, var(--line));
+  border-radius: var(--radius-s);
+  margin-bottom: 0.5rem;
+}
+.product-row img {
+  width: 3.5rem;
+  height: 3.5rem;
+}
+.product-row .name {
+  font-weight: 600;
+}
+.product-row .pack {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+.product-row .price {
+  font-weight: 700;
+  white-space: nowrap;
+}
+.product-row.muted {
+  opacity: 0.6;
+}
+.product-row .controls {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.qty {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.qty output {
+  min-width: 2.5rem;
+  text-align: center;
+  font-weight: 700;
+}
+
+/* ---------- Деньги ---------- */
+
+.money {
+  background: var(--surface);
+  border: 3px solid var(--primary);
+  border-radius: var(--radius-m);
+  padding: 0.9rem 1rem;
+  margin-bottom: 1rem;
+}
+.money.warn {
+  border-color: var(--warn);
+  background: var(--warn-soft);
+}
+.money.over {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+.money .headline {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem;
+}
+.meter {
+  position: relative;
+  height: 1.4rem;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 2px solid var(--ink);
+  overflow: hidden;
+}
+.meter > span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--primary);
+  transition: width 0.3s ease;
+}
+.money.warn .meter > span {
+  background: var(--warn);
+}
+.money.over .meter > span {
+  background: var(--danger);
+}
+.money .numbers {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.4rem;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+.note {
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+}
+
+/* ---------- Режим «В магазине»: указатель отдела ---------- */
+
+.aisle-sign {
+  background: var(--dept, var(--ink));
+  color: #fff;
+  border-radius: var(--radius-l) var(--radius-l) 0 0;
+  padding: 0.75rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+.aisle-sign .step {
+  font-weight: 600;
+  font-size: 0.95rem;
+  opacity: 0.95;
+  white-space: nowrap;
+}
+.aisle-card {
+  background: var(--surface);
+  border: 3px solid var(--dept, var(--ink));
+  border-top: 0;
+  border-radius: 0 0 var(--radius-l) var(--radius-l);
+  padding: 1rem;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+.aisle-card img {
+  width: min(60vw, 13rem);
+  height: auto;
+  margin: 0 auto 0.75rem;
+}
+.aisle-card .product-name {
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0 0 0.25rem;
+}
+.aisle-card .take {
+  font-size: 1.3rem;
+  margin: 0.5rem 0;
+}
+.aisle-card .take strong {
+  font-size: 1.6rem;
+}
+
+.progress-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  justify-content: center;
+  margin-bottom: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+.progress-dots li {
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  border: 2px solid var(--ink-soft);
+}
+.progress-dots li.done {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+.progress-dots li.skipped {
+  background: var(--line);
+}
+.progress-dots li.current {
+  border-color: var(--ink);
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+
+/* ---------- Шаги (касса) ---------- */
+
+.steps {
+  list-style: none;
+  counter-reset: step;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+.steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 2.6rem 1fr;
+  gap: 0.75rem;
+  align-items: start;
+  padding: 0.75rem 0;
+  border-bottom: 2px solid var(--line);
+}
+.steps li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 700;
+}
+
+.cashier-card {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: #fff;
+  color: #000;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.5rem;
+  gap: 1rem;
+}
+.cashier-card .big {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.callout {
+  border-left: 8px solid var(--warn);
+  background: var(--warn-soft);
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-s);
+  margin-bottom: 1rem;
+}
+.callout.info {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+.callout.danger {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+
+/* ---------- Формы ---------- */
+
+label.field {
+  display: grid;
+  gap: 0.3rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+input[type='number'],
+input[type='text'],
+input[type='date'],
+select {
+  font: inherit;
+  min-height: var(--tap);
+  padding: 0.4rem 0.75rem;
+  border: 2px solid var(--ink-soft);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+  color: var(--ink);
+  width: 100%;
+  max-width: 24rem;
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: var(--tap);
+  cursor: pointer;
+}
+.check input {
+  width: 1.6rem;
+  height: 1.6rem;
+  accent-color: var(--primary);
+}
+
+.home-tiles {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+.home-tile {
+  display: grid;
+  grid-template-columns: 4rem 1fr;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem;
+  border-radius: var(--radius-m);
+  border: 2px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.home-tile small {
+  display: block;
+  font-weight: 400;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+.home-tile:hover {
+  border-color: var(--primary);
+}
+.home-tile.main {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+.home-tile.main small {
+  color: #e3f1e8;
+}
+.home-tile svg {
+  width: 4rem;
+  height: 4rem;
+}
+
+.footer-note {
+  padding: 1rem;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+/* ---------- Печать ---------- */
+
+.print-only {
+  display: none;
+}
+@media print {
+  :root {
+    font-size: 12pt;
+    background: #fff;
+  }
+  body {
+    background: #fff;
+  }
+  .no-print,
+  .topbar,
+  .actionbar {
+    display: none !important;
+  }
+  .print-only {
+    display: block;
+  }
+  .screen {
+    max-width: none;
+  }
+  .print-sheet {
+    break-after: page;
+  }
+  .product-row {
+    border: 1px solid #000;
+    border-left: 8px solid #000;
+    break-inside: avoid;
+  }
+  .print-box {
+    width: 1.2em;
+    height: 1.2em;
+    border: 2px solid #000;
+    display: inline-block;
+  }
+}
+
+/* Заголовок получает фокус программно при смене экрана — рамка не нужна. */
+h1[tabindex='-1']:focus {
+  outline: none;
+}
+
+.topbar .btn {
+  padding: 0.4rem 0.6rem;
+  font-size: 0.85rem;
+}
+@media (max-width: 380px) {
+  .topbar .btn .label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+}
+
+.product-row .controls .btn {
+  min-width: 2.6rem;
+  padding: 0.3rem 0.6rem;
+}
+.product-row .controls .btn-quiet {
+  margin-left: auto;
+}
+.product-row .pack {
+  line-height: 1.3;
+}
+
+/* Узкий экран и крупный шрифт: ничего не должно выходить за край. */
+.product-row {
+  grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+}
+.product-row .name,
+.product-row .pack {
+  overflow-wrap: anywhere;
+}
+.money .numbers {
+  flex-wrap: wrap;
+}
+.visually-hidden {
+  margin: -1px;
+  padding: 0;
+  border: 0;
+}
+@media (max-width: 480px) {
+  .product-row {
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+  }
+  .product-row img {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  .product-row .price {
+    grid-column: 2;
+  }
+}
+:root[data-font='xlarge'] .chip,
+:root[data-font='large'] .chip {
+  padding: 0.4rem 0.8rem;
+}
+.topbar {
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.topbar .btn svg {
+  width: 1.2em;
+  height: 1.2em;
+}
+.btn {
+  max-width: 100%;
+}
+.aisle-card .product-name {
+  overflow-wrap: anywhere;
+}

@@ -30,25 +30,38 @@ import {
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const DATA = join(ROOT, 'data')
 const PAGE = 'https://rosstat.gov.ru/statistics/price'
-const ca = [...rootCertificates, readFileSync(join(ROOT, 'scripts/certs/russian_trusted_root_ca.pem'), 'utf8')]
+const ca = [
+  ...rootCertificates,
+  readFileSync(join(ROOT, 'scripts/certs/russian_trusted_root_ca.pem'), 'utf8'),
+]
 
 function download(url: string, redirects = 3): Promise<Buffer> {
   return new Promise((resolve, reject) => {
-    get(url, { ca, headers: { 'User-Agent': 'yasnaya-pokupka-prices/1.0' }, timeout: 60_000 }, (res) => {
-      if (res.statusCode && res.statusCode >= 300 && res.statusCode < 400 && res.headers.location && redirects > 0) {
-        res.resume()
-        resolve(download(new URL(res.headers.location, url).toString(), redirects - 1))
-        return
-      }
-      if (res.statusCode !== 200) {
-        res.resume()
-        reject(new Error(`${url}: ответ ${res.statusCode}`))
-        return
-      }
-      const chunks: Buffer[] = []
-      res.on('data', (c: Buffer) => chunks.push(c))
-      res.on('end', () => resolve(Buffer.concat(chunks)))
-    })
+    get(
+      url,
+      { ca, headers: { 'User-Agent': 'yasnaya-pokupka-prices/1.0' }, timeout: 60_000 },
+      (res) => {
+        if (
+          res.statusCode &&
+          res.statusCode >= 300 &&
+          res.statusCode < 400 &&
+          res.headers.location &&
+          redirects > 0
+        ) {
+          res.resume()
+          resolve(download(new URL(res.headers.location, url).toString(), redirects - 1))
+          return
+        }
+        if (res.statusCode !== 200) {
+          res.resume()
+          reject(new Error(`${url}: ответ ${res.statusCode}`))
+          return
+        }
+        const chunks: Buffer[] = []
+        res.on('data', (c: Buffer) => chunks.push(c))
+        res.on('end', () => resolve(Buffer.concat(chunks)))
+      },
+    )
       .on('timeout', function (this: { destroy(e: Error): void }) {
         this.destroy(new Error(`${url}: превышено время ожидания`))
       })
@@ -58,11 +71,14 @@ function download(url: string, redirects = 3): Promise<Buffer> {
 
 async function findLatestFileUrl(): Promise<string> {
   const html = (await download(PAGE)).toString('utf8')
-  const files = [...html.matchAll(/href="([^"]*sred_potreb_cen_(\d{2})-(\d{4})\.xlsx)"/g)].map((m) => ({
-    url: new URL(m[1] ?? '', PAGE).toString(),
-    key: Number(m[3]) * 100 + Number(m[2]),
-  }))
-  if (!files.length) throw new Error('На странице Росстата не найден файл sred_potreb_cen_MM-YYYY.xlsx')
+  const files = [...html.matchAll(/href="([^"]*sred_potreb_cen_(\d{2})-(\d{4})\.xlsx)"/g)].map(
+    (m) => ({
+      url: new URL(m[1] ?? '', PAGE).toString(),
+      key: Number(m[3]) * 100 + Number(m[2]),
+    }),
+  )
+  if (!files.length)
+    throw new Error('На странице Росстата не найден файл sred_potreb_cen_MM-YYYY.xlsx')
   files.sort((a, b) => b.key - a.key)
   return (files[0] as { url: string }).url
 }
@@ -88,7 +104,9 @@ async function main() {
   const book = readXlsx(data)
   const sheets = book.sheetNames
     .map((name) => ({ name, period: parseSheetName(name) }))
-    .filter((s): s is { name: string; period: { month: number; year: number } } => s.period !== null)
+    .filter(
+      (s): s is { name: string; period: { month: number; year: number } } => s.period !== null,
+    )
     .sort((a, b) => b.period.year * 100 + b.period.month - (a.period.year * 100 + a.period.month))
   const latest = sheets[0]
   if (!latest) throw new Error('В файле нет листов вида «10(2026)»')
@@ -116,8 +134,13 @@ async function main() {
     ) + '\n',
   )
   const filled = new Set(built.warnings).size
-  console.log(`Готово: ${built.regions.length} регионов, ${products.length} товаров, цены за ${month}.`)
-  if (filled) console.log(`Цен не хватило в ${filled} случаях — подставлена цена по России с поправкой на регион.`)
+  console.log(
+    `Готово: ${built.regions.length} регионов, ${products.length} товаров, цены за ${month}.`,
+  )
+  if (filled)
+    console.log(
+      `Цен не хватило в ${filled} случаях — подставлена цена по России с поправкой на регион.`,
+    )
 }
 
 main().catch((e: Error) => {

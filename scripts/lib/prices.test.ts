@@ -1,7 +1,14 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { buildPrices, cleanRegionName, isRegionCode, parseRosstatSheet, parseSheetName, toCsv } from './prices'
+import {
+  buildPrices,
+  cleanRegionName,
+  isRegionCode,
+  parseRosstatSheet,
+  parseSheetName,
+  toCsv,
+} from './prices'
 
 const fragment = JSON.parse(
   readFileSync(join(import.meta.dirname, '../fixtures/rosstat-fragment.json'), 'utf8'),
@@ -25,7 +32,11 @@ describe('разбор файла Росстата', () => {
 
   it('оставляет только Россию и субъекты, без городов', () => {
     const built = buildPrices(table, products, manual)
-    expect(built.regions.map((r) => r.name)).toEqual(['Россия в среднем', 'Белгородская область', 'Москва'])
+    expect(built.regions.map((r) => r.name)).toEqual([
+      'Россия в среднем',
+      'Белгородская область',
+      'Москва',
+    ])
   })
 
   it('считает цену упаковки: цена за кг × вес × поправка, в целых рублях', () => {
@@ -40,13 +51,17 @@ describe('разбор файла Росстата', () => {
   it('ручная цена масштабируется индексом цен региона', () => {
     const built = buildPrices(table, products, manual)
     const rf = built.rows.find((r) => r.region === '643' && r.product === 'razryhlitel')?.price
-    const msk = built.rows.find((r) => r.region === '45000000000' && r.product === 'razryhlitel')?.price
+    const msk = built.rows.find(
+      (r) => r.region === '45000000000' && r.product === 'razryhlitel',
+    )?.price
     expect(rf).toBe(25)
     expect(msk).toBeGreaterThan(25)
   })
 
   it('понятная ошибка, если позиции нет в файле', () => {
-    expect(() => buildPrices(table, [{ id: 'x', rosstat: { code: 9999, qty: 1 } }], [])).toThrow(/9999/)
+    expect(() => buildPrices(table, [{ id: 'x', rosstat: { code: 9999, qty: 1 } }], [])).toThrow(
+      /9999/,
+    )
   })
 
   it('понятная ошибка, если формат листа изменился', () => {
@@ -54,7 +69,9 @@ describe('разбор файла Росстата', () => {
   })
 
   it('CSV начинается с заголовка', () => {
-    expect(toCsv([{ region: '643', product: 'a', price: 1 }])).toBe('region,product,price\n643,a,1\n')
+    expect(toCsv([{ region: '643', product: 'a', price: 1 }])).toBe(
+      'region,product,price\n643,a,1\n',
+    )
   })
 })
 
@@ -67,7 +84,9 @@ describe('вспомогательные функции', () => {
   })
   it('названия регионов', () => {
     expect(cleanRegionName('Республика Татарстан (Татарстан)')).toBe('Республика Татарстан')
-    expect(cleanRegionName('Город Санкт-Петербург город федерального значения')).toBe('Санкт-Петербург')
+    expect(cleanRegionName('Город Санкт-Петербург город федерального значения')).toBe(
+      'Санкт-Петербург',
+    )
   })
   it('имя листа', () => {
     expect(parseSheetName('10(2026)')).toEqual({ month: 10, year: 2026 })

@@ -1,0 +1,42 @@
+import { expect, type Page } from '@playwright/test'
+import AxeBuilder from '@axe-core/playwright'
+
+/** Выбрать блюда через каталог и настроить сертификат. */
+export async function preparePlan(
+  page: Page,
+  {
+    dishes = ['otvarnaya-grechka', 'yaichnitsa-s-pomidorami-i-zelenyu'],
+    chain = 'Пятёрочка',
+    budget = '2 000 ₽',
+  } = {},
+) {
+  for (const id of dishes) {
+    await page.goto(`#/dish/${id}`)
+    await page.getByRole('button', { name: 'Добавить в список' }).click()
+    await expect(page.getByRole('link', { name: 'Перейти к списку' })).toBeVisible()
+  }
+  await page.goto('#/plan')
+  await page.getByRole('radio', { name: chain }).click()
+  await page.getByRole('radio', { name: budget }).click()
+}
+
+export async function startShop(page: Page) {
+  await page.goto('#/shop')
+  await page.getByRole('button', { name: 'Да, магазин подходит' }).click()
+}
+
+/** Проверка доступности WCAG 2.1 A и AA. */
+export async function expectAccessible(page: Page) {
+  const results = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+    .analyze()
+  const summary = results.violations.map((v) => `${v.id}: ${v.help} (${v.nodes.length})`)
+  expect(summary).toEqual([])
+}
+
+export async function expectNoHorizontalScroll(page: Page) {
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  )
+  expect(overflow).toBeLessThanOrEqual(0)
+}

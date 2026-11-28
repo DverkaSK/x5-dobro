@@ -83,7 +83,11 @@ function median(xs: number[]): number {
  * Товары без позиции Росстата: ручная цена по России × индекс цен региона.
  * Индекс региона — медиана отношений «цена в регионе / цена по России» по нашим товарам.
  */
-export function buildPrices(table: PriceTable, products: ProductRef[], manual: ManualPrice[]): BuiltPrices {
+export function buildPrices(
+  table: PriceTable,
+  products: ProductRef[],
+  manual: ManualPrice[],
+): BuiltPrices {
   const warnings: string[] = []
   const col = new Map<number, number>()
   table.codes.forEach((c, i) => {
@@ -121,11 +125,17 @@ export function buildPrices(table: PriceTable, products: ProductRef[], manual: M
         const { code, qty, factor = 1 } = p.rosstat
         const v = unitPrice(t, code)
         const unit = v ?? (unitPrice(rf, code) as number) * index
-        if (v === null) warnings.push(`${cleanRegionName(t.name)}: нет цены позиции ${code}, взята цена по России × индекс региона`)
+        if (v === null)
+          warnings.push(
+            `${cleanRegionName(t.name)}: нет цены позиции ${code}, взята цена по России × индекс региона`,
+          )
         price = unit * qty * factor
       } else {
         const m = manual.find((x) => x.product === p.id)
-        if (!m) throw new Error(`Для товара «${p.id}» нет ни позиции Росстата, ни ручной цены в prices-manual.csv`)
+        if (!m)
+          throw new Error(
+            `Для товара «${p.id}» нет ни позиции Росстата, ни ручной цены в prices-manual.csv`,
+          )
         price = m.price * index
       }
       out.rows.push({ region: id, product: p.id, price: Math.max(1, Math.round(price)) })
@@ -140,14 +150,30 @@ export function parseSheetName(name: string): { month: number; year: number } | 
   return m ? { month: Number(m[1]), year: Number(m[2]) } : null
 }
 
-const MONTHS = ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь']
+const MONTHS = [
+  'январь',
+  'февраль',
+  'март',
+  'апрель',
+  'май',
+  'июнь',
+  'июль',
+  'август',
+  'сентябрь',
+  'октябрь',
+  'ноябрь',
+  'декабрь',
+]
 
 export function monthLabel(month: number, year: number): string {
   return `${MONTHS[month - 1] ?? month} ${year}`
 }
 
 export function toCsv(rows: BuiltPrices['rows']): string {
-  return ['region,product,price', ...rows.map((r) => `${r.region},${r.product},${r.price}`)].join('\n') + '\n'
+  return (
+    ['region,product,price', ...rows.map((r) => `${r.region},${r.product},${r.price}`)].join('\n') +
+    '\n'
+  )
 }
 
 export function parseManualCsv(csv: string): ManualPrice[] {

@@ -21,7 +21,9 @@ export function parsePricesCsv(csv: string): { rows: unknown[]; errors: string[]
   const header = lines.shift()?.trim()
   const errors: string[] = []
   if (header !== 'region,product,price') {
-    errors.push(`prices.csv: первая строка должна быть "region,product,price", а сейчас "${header}"`)
+    errors.push(
+      `prices.csv: первая строка должна быть "region,product,price", а сейчас "${header}"`,
+    )
     return { rows: [], errors }
   }
   const rows = lines
@@ -91,9 +93,11 @@ export function validateBundle(raw: RawBundle): string[] {
   const dishImages = raw.dishImages ? new Set(raw.dishImages) : undefined
 
   for (const p of products) {
-    if (!deptIds.has(p.dept)) errors.push(`products.json: у товара «${p.id}» нет отдела «${p.dept}» в departments.json`)
+    if (!deptIds.has(p.dept))
+      errors.push(`products.json: у товара «${p.id}» нет отдела «${p.dept}» в departments.json`)
     for (const s of p.substitutes) {
-      if (!productIds.has(s)) errors.push(`products.json: у товара «${p.id}» замена «${s}» не найдена среди товаров`)
+      if (!productIds.has(s))
+        errors.push(`products.json: у товара «${p.id}» замена «${s}» не найдена среди товаров`)
       if (s === p.id) errors.push(`products.json: товар «${p.id}» не может заменять сам себя`)
     }
     if (productImages && !productImages.has(p.img))
@@ -103,7 +107,9 @@ export function validateBundle(raw: RawBundle): string[] {
   for (const d of dishes) {
     for (const item of d.items) {
       if (!productIds.has(item.product))
-        errors.push(`dishes.json: в блюде «${d.id}» товар «${item.product}» не найден в products.json`)
+        errors.push(
+          `dishes.json: в блюде «${d.id}» товар «${item.product}» не найден в products.json`,
+        )
     }
     if (dishImages && !dishImages.has(d.img))
       errors.push(`dishes.json: у блюда «${d.id}» нет картинки public/img/dishes/${d.img}`)
@@ -111,10 +117,13 @@ export function validateBundle(raw: RawBundle): string[] {
 
   const regionIds = new Set(regions.map((r) => r.id))
   if (!regionIds.has(meta.defaultRegion))
-    errors.push(`prices-meta.json: регион по умолчанию «${meta.defaultRegion}» не найден в regions.json`)
+    errors.push(
+      `prices-meta.json: регион по умолчанию «${meta.defaultRegion}» не найден в regions.json`,
+    )
   const priced = new Set(prices.map((p) => `${p.region}|${p.product}`))
   for (const row of prices) {
-    if (!regionIds.has(row.region)) errors.push(`prices.csv: регион «${row.region}» не найден в regions.json`)
+    if (!regionIds.has(row.region))
+      errors.push(`prices.csv: регион «${row.region}» не найден в regions.json`)
   }
   for (const r of regions) {
     for (const p of products) {

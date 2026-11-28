@@ -46,7 +46,9 @@ export function readXlsx(data: Uint8Array): Workbook {
     rels.set(m[1] ?? '', (m[2] ?? '').replace(/^\/?(xl\/)?/, 'xl/'))
   }
   const sheets = new Map<string, string>()
-  for (const m of text('xl/workbook.xml').matchAll(/<sheet [^>]*name="([^"]+)"[^>]*r:id="([^"]+)"/g)) {
+  for (const m of text('xl/workbook.xml').matchAll(
+    /<sheet [^>]*name="([^"]+)"[^>]*r:id="([^"]+)"/g,
+  )) {
     const target = rels.get(m[2] ?? '')
     if (target) sheets.set(decodeXml(m[1] ?? ''), target)
   }
@@ -68,7 +70,8 @@ export function readXlsx(data: Uint8Array): Workbook {
           const v = /<v>([\s\S]*?)<\/v>/.exec(body)?.[1]
           let value: string | number | null = null
           if (type === 's' && v !== undefined) value = shared[Number(v)] ?? null
-          else if (type === 'inlineStr') value = decodeXml(/<t[^>]*>([\s\S]*?)<\/t>/.exec(body)?.[1] ?? '')
+          else if (type === 'inlineStr')
+            value = decodeXml(/<t[^>]*>([\s\S]*?)<\/t>/.exec(body)?.[1] ?? '')
           else if (type === 'str' && v !== undefined) value = decodeXml(v)
           else if (v !== undefined) value = Number(v)
           const idx = ref ? colIndex(ref) : cells.length
