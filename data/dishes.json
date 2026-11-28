@@ -4,7 +4,9 @@
     "name": "Гречка с маслом",
     "servings": 2,
     "difficulty": "easy",
-    "equipment": ["stove"],
+    "equipment": [
+      "stove"
+    ],
     "img": "otvarnaya-grechka.svg",
     "prostoSlug": "otvarnaya-grechka",
     "items": [
@@ -27,7 +29,9 @@
     "name": "Гречка с тушёнкой",
     "servings": 3,
     "difficulty": "easy",
-    "equipment": ["stove"],
+    "equipment": [
+      "stove"
+    ],
     "img": "grechka-s-tushenkoy.svg",
     "items": [
       {
@@ -53,7 +57,9 @@
     "name": "Яичница с помидорами",
     "servings": 2,
     "difficulty": "easy",
-    "equipment": ["stove"],
+    "equipment": [
+      "stove"
+    ],
     "img": "yaichnitsa-s-pomidorami-i-zelenyu.svg",
     "prostoSlug": "yaichnitsa-s-pomidorami-i-zelenyu",
     "items": [
@@ -88,7 +94,9 @@
     "name": "Картофельное пюре",
     "servings": 2,
     "difficulty": "easy",
-    "equipment": ["stove"],
+    "equipment": [
+      "stove"
+    ],
     "img": "kartofelnoe-pyure.svg",
     "prostoSlug": "kartofelnoe-pyure",
     "items": [
@@ -146,7 +154,9 @@
     "name": "Горячие бутерброды с сыром",
     "servings": 1,
     "difficulty": "easy",
-    "equipment": ["stove"],
+    "equipment": [
+      "stove"
+    ],
     "img": "goryachie-buterbrody-s-syrom-i-vetchinoy.svg",
     "prostoSlug": "goryachie-buterbrody-s-syrom-i-vetchinoy",
     "items": [
@@ -196,7 +206,9 @@
     "name": "Компот из яблок и сухофруктов",
     "servings": 10,
     "difficulty": "easy",
-    "equipment": ["stove"],
+    "equipment": [
+      "stove"
+    ],
     "img": "kompot-iz-yablok-izyuma-i-kuragi.svg",
     "prostoSlug": "kompot-iz-yablok-izyuma-i-kuragi",
     "items": [
@@ -219,7 +231,9 @@
     "name": "Оладьи",
     "servings": 4,
     "difficulty": "medium",
-    "equipment": ["stove"],
+    "equipment": [
+      "stove"
+    ],
     "img": "oladi.svg",
     "prostoSlug": "oladi",
     "items": [
@@ -258,7 +272,9 @@
     "name": "Куриный бульон с яйцом",
     "servings": 4,
     "difficulty": "medium",
-    "equipment": ["stove"],
+    "equipment": [
+      "stove"
+    ],
     "img": "kurinyy-bulon-s-yaytsom.svg",
     "prostoSlug": "kurinyy-bulon-s-yaytsom",
     "items": [
@@ -293,7 +309,9 @@
     "name": "Куриный суп с лапшой",
     "servings": 6,
     "difficulty": "medium",
-    "equipment": ["stove"],
+    "equipment": [
+      "stove"
+    ],
     "img": "kurinyy-sup-s-lapshoy.svg",
     "prostoSlug": "kurinyy-sup-s-lapshoy",
     "items": [
@@ -340,7 +358,9 @@
     "name": "Макароны со сливками и беконом",
     "servings": 2,
     "difficulty": "medium",
-    "equipment": ["stove"],
+    "equipment": [
+      "stove"
+    ],
     "img": "makarony-na-slivkah.svg",
     "prostoSlug": "makarony-na-slivkah",
     "items": [
@@ -383,7 +403,10 @@
     "name": "Котлеты",
     "servings": 3,
     "difficulty": "medium",
-    "equipment": ["stove", "fridge"],
+    "equipment": [
+      "stove",
+      "fridge"
+    ],
     "img": "kotlety.svg",
     "prostoSlug": "kotlety",
     "items": [
@@ -430,7 +453,9 @@
     "name": "Рис с овощами",
     "servings": 3,
     "difficulty": "easy",
-    "equipment": ["stove"],
+    "equipment": [
+      "stove"
+    ],
     "img": "ris-s-ovoschami-i-soevym-sousom.svg",
     "prostoSlug": "ris-s-ovoschami-i-soevym-sousom",
     "items": [
@@ -465,7 +490,9 @@
     "name": "Рыбные палочки",
     "servings": 2,
     "difficulty": "medium",
-    "equipment": ["oven"],
+    "equipment": [
+      "oven"
+    ],
     "img": "rybnye-palochki.svg",
     "prostoSlug": "rybnye-palochki",
     "items": [
@@ -508,7 +535,9 @@
     "name": "Запечённые куриные ножки",
     "servings": 4,
     "difficulty": "medium",
-    "equipment": ["oven"],
+    "equipment": [
+      "oven"
+    ],
     "img": "zapechyonnye-kurinye-nozhki-v-spetsiyah.svg",
     "prostoSlug": "zapechyonnye-kurinye-nozhki-v-spetsiyah",
     "items": [
@@ -547,7 +576,9 @@
     "name": "Шарлотка с яблоками",
     "servings": 8,
     "difficulty": "medium",
-    "equipment": ["oven"],
+    "equipment": [
+      "oven"
+    ],
     "img": "sharlotka-s-yablokami.svg",
     "prostoSlug": "sharlotka-s-yablokami",
     "items": [
@@ -570,6 +601,34 @@
       {
         "product": "razryhlitel",
         "packs": 0.2
+      }
+    ]
+  },
+  {
+    "id": "makarony-s-tushenkoy",
+    "name": "Макароны с тушёнкой",
+    "servings": 3,
+    "difficulty": "easy",
+    "equipment": [
+      "stove"
+    ],
+    "img": "makarony-s-tushenkoy.svg",
+    "items": [
+      {
+        "product": "makarony",
+        "packs": 0.6
+      },
+      {
+        "product": "tushenka",
+        "packs": 1
+      },
+      {
+        "product": "luk",
+        "packs": 0.1
+      },
+      {
+        "product": "sol",
+        "packs": 0.01
       }
     ]
   }
