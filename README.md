@@ -8,9 +8,13 @@
 
 Проект для конкурса X5 Tech «Вайбкодинг добрых дел». Неофициальный: сделан в помощь фонду «Выручаем».
 
-- **Демо:** _ссылка появится после публикации_
-- **Сразу на нужный экран:** `#/demo` (список), `#/demo/shop` (магазин), `#/demo/checkout` (касса),
-  `#/demo/curator` (режим куратора), `#/demo/report` (отчёт дневника), `#/fund` (страница для фонда)
+- **Демо:** https://dverkask.github.io/x5-dobro/
+- **Для фонда и жюри:** https://dverkask.github.io/x5-dobro/#/fund
+- **Сразу на нужный экран:** [готовый список](https://dverkask.github.io/x5-dobro/#/demo) ·
+  [в магазине](https://dverkask.github.io/x5-dobro/#/demo/shop) ·
+  [касса](https://dverkask.github.io/x5-dobro/#/demo/checkout) ·
+  [режим куратора](https://dverkask.github.io/x5-dobro/#/demo/curator) ·
+  [отчёт дневника](https://dverkask.github.io/x5-dobro/#/demo/report)
 
 ## Какую задачу решает
 
