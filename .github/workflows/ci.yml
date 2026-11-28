@@ -29,6 +29,8 @@ jobs:
         run: npm run check:data
       - name: Ясный язык
         run: npm run lint:text
+      - name: Лицензии зависимостей
+        run: npm run check:licenses
       - name: Линтер и формат
         run: npm run lint
       - name: Типы
