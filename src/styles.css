@@ -772,3 +772,7 @@ h1[tabindex='-1']:focus {
 .aisle-card .product-name {
   overflow-wrap: anywhere;
 }
+.mode-badge {
+  min-width: 0;
+  line-height: 1.2;
+}

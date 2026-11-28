@@ -11,6 +11,8 @@ import { Diary } from './screens/Diary'
 import { Settings } from './screens/Settings'
 import { About } from './screens/About'
 import { NotFound } from './screens/NotFound'
+import { PlanImport } from './screens/PlanImport'
+import { Print } from './screens/Print'
 import { UpdatePrompt } from './ui/UpdatePrompt'
 
 const screens: Record<string, (route: Route) => ReactNode> = {
@@ -24,6 +26,8 @@ const screens: Record<string, (route: Route) => ReactNode> = {
   diary: () => <Diary />,
   settings: () => <Settings />,
   about: () => <About />,
+  p: (r) => <PlanImport code={r.param ?? ''} />,
+  print: () => <Print />,
 }
 
 export default function App() {

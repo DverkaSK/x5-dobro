@@ -35,8 +35,11 @@ export function Screen({ title, speech, back, action, curator, children }: Props
             <span className="label">{t('nav.back')}</span>
           </a>
         )}
-        {curator && <span className="mode-badge">{t('curator.badge')}</span>}
-        <span className="spacer" />
+        {curator ? (
+          <span className="mode-badge spacer">{t('curator.badge')}</span>
+        ) : (
+          <span className="spacer" />
+        )}
         <ListenButton text={speech ?? title} auto={state.settings.autoSpeak} />
         <a
           className="btn"
