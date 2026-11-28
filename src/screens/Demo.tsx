@@ -91,6 +91,7 @@ export function Demo({ target = '' }: { target?: string }) {
     }
     window.location.replace(href(TARGETS[target] ?? 'plan'))
     // Только при открытии ссылки.
+    // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [])
   return (
     <Screen title={t('app.title')} back="">

@@ -13,6 +13,7 @@ export default defineConfig({
   },
   projects: [
     { name: 'phone-320', use: { viewport: { width: 320, height: 640 }, hasTouch: true } },
+    { name: 'tablet-768', use: { viewport: { width: 768, height: 1024 }, hasTouch: true } },
     { name: 'desktop-1280', use: { viewport: { width: 1280, height: 800 } } },
   ],
   webServer: {
