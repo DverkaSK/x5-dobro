@@ -41,6 +41,11 @@ for (const [width, font] of SIZES) {
     for (const route of ROUTES) {
       await page.goto(`./${route}`)
       await page.locator('main h1').first().waitFor()
+      // Меряем, когда шрифт загружен и анимации появления закончились: всё стоит на своих местах.
+      await page.evaluate(async () => {
+        await document.fonts.ready
+        await Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {})))
+      })
       const found = await page.evaluate(() => {
         const out: string[] = []
         const walker = document.createTreeWalker(

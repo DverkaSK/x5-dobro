@@ -341,7 +341,7 @@ h1[tabindex='-1']:focus {
 }
 .action-pair {
   display: grid;
-  grid-template-columns: 1fr 1.35fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
   gap: 0.6rem;
 }
 .action-pair .btn {
@@ -357,7 +357,7 @@ h1[tabindex='-1']:focus {
   bottom: 0;
   z-index: 30;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   height: calc(var(--tabbar-h) + env(safe-area-inset-bottom));
   padding-bottom: env(safe-area-inset-bottom);
   background: var(--sheet);
@@ -833,7 +833,7 @@ h1[tabindex='-1']:focus {
 .station {
   position: relative;
   display: grid;
-  grid-template-columns: 3.25rem 1fr;
+  grid-template-columns: 3.25rem minmax(0, 1fr);
 }
 /* Рельс: сплошной там, где путь пройден, серый — впереди. */
 .station::before {
@@ -926,7 +926,7 @@ h1[tabindex='-1']:focus {
 }
 .station-photos {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.4rem;
   margin-top: 0.75rem;
 }
@@ -1594,7 +1594,7 @@ h1[tabindex='-1']:focus {
 /* Где купить: строка выбранного магазина в списке. */
 .store-pick {
   display: grid;
-  grid-template-columns: 2.75rem 1fr auto;
+  grid-template-columns: 2.75rem minmax(0, 1fr) auto;
   align-items: center;
   gap: 0.75rem;
   min-height: 4rem;
@@ -1633,7 +1633,7 @@ h1[tabindex='-1']:focus {
 
 .store-search {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: 0.5rem;
   margin-bottom: 0.75rem;
 }
@@ -1729,7 +1729,7 @@ h1[tabindex='-1']:focus {
 }
 .store-row {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 0.2rem 0.75rem;
   width: 100%;
@@ -1937,7 +1937,7 @@ h1[tabindex='-1']:focus {
 }
 .walk-money {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   gap: 0.75rem;
   padding: 0.8rem 1rem;
@@ -2372,7 +2372,7 @@ section > h2:not(:first-child) {
 .curator-steps a,
 .curator-steps .cs-static {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   gap: 0.8rem;
   align-items: center;
   min-height: 3.5rem;
@@ -2393,7 +2393,7 @@ section > h2:not(:first-child) {
   color: var(--on-solid);
 }
 .curator-steps .cs-static {
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto minmax(0, 1fr);
   color: var(--ink-2);
 }
 .curator-steps svg {
@@ -2527,7 +2527,7 @@ figure.qr {
 }
 .switch {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: 1rem;
   align-items: center;
   min-height: var(--tap);
@@ -2759,12 +2759,12 @@ ol.prose-block li + li {
     --gutter: max(0.75rem, env(safe-area-inset-left), env(safe-area-inset-right));
   }
   .action-pair {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 }
 /* Две кнопки в магазине — рядом и без иконок, чтобы товар был виден на первом экране. */
 :root[data-font='xlarge'] .action-pair {
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 0.5rem;
 }
 :root[data-font='xlarge'] .action-pair .btn {
@@ -2790,10 +2790,10 @@ ol.prose-block li + li {
   display: none;
 }
 :root[data-font='xlarge'] .dish-grid {
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
 }
 :root[data-font='xlarge'] .station-photos {
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 :root[data-font='xlarge'] .actionbar .callout {
   font-size: 0.8rem;
@@ -2888,7 +2888,7 @@ ol.prose-block li + li {
   color: var(--ink-2);
 }
 :root[data-font='xlarge'] .quick-tiles {
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 /* Боковая панель — только на широком экране. */
@@ -2971,7 +2971,7 @@ ol.prose-block li + li {
   }
   .siderail nav a {
     display: grid;
-    grid-template-columns: 1.5rem 1fr auto;
+    grid-template-columns: 1.5rem minmax(0, 1fr) auto;
     align-items: center;
     gap: 0.75rem;
     min-height: 3rem;
@@ -3131,7 +3131,7 @@ ol.prose-block li + li {
   }
   .dish-grid,
   :root[data-font='xlarge'] .dish-grid {
-    grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(11rem, 100%), 1fr));
     gap: 1.5rem 1.25rem;
   }
 
@@ -3264,7 +3264,7 @@ ol.prose-block li + li {
   }
   .siderail nav a {
     position: relative;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     justify-items: center;
     gap: 0.25rem;
     padding: 0.6rem 0.25rem;
@@ -3668,7 +3668,7 @@ ol.prose-block li + li {
   margin-top: 0.25rem;
 }
 :root[data-font='xlarge'] .walk-money-compact {
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   padding-block: 0.35rem;
 }
 :root[data-font='xlarge'] .walk-money-compact .walk-money-icon,
@@ -4680,5 +4680,32 @@ ol.prose-block li + li {
 @media (max-width: 480px) {
   :root[data-font='xlarge'] .money-top .money-icon {
     display: none;
+  }
+}
+/* Очень крупный шрифт на телефоне: шаги куратора без стрелки, переключатели — под подписью. Слова целиком. */
+@media (max-width: 430px) {
+  :root[data-font='xlarge'] .curator-steps a,
+  :root[data-font='xlarge'] .curator-steps .cs-static {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.6rem;
+    padding-inline: 0.75rem;
+  }
+  :root[data-font='xlarge'] .curator-steps a > svg {
+    display: none;
+  }
+  :root[data-font='xlarge'] .switch {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+  :root[data-font='xlarge'] .switch > :last-child {
+    justify-self: start;
+  }
+}
+/* Очень крупный шрифт на 320 px: кнопки в ряду — во всю ширину, с меньшими полями, чтобы «Скопировать ссылку» помещалась. */
+@media (max-width: 380px) {
+  :root[data-font='xlarge'] .btn-row .btn {
+    flex: 1 1 100%;
+    padding-inline: 0.75rem;
+    gap: 0.4rem;
   }
 }
