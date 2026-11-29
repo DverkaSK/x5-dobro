@@ -1,0 +1,185 @@
+<!doctype html>
+<!--
+  Баннер бота: картинка в окне «Что умеет этот бот?» (до «Запустить») и в приветствии после /start.
+  Рисуется скриптом scripts/telegram/render-assets.ts в 640×360 (требование Telegram) и 1280×720.
+  Мир «Маршрут»: покупка — путь со станциями «Блюдо → Список → Магазин → Касса», жёлтая конечная — касса.
+-->
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: Golos;
+        font-weight: 400;
+        src: url('../../node_modules/@fontsource/golos-text/files/golos-text-cyrillic-400-normal.woff2');
+      }
+      @font-face {
+        font-family: Golos;
+        font-weight: 700;
+        src: url('../../node_modules/@fontsource/golos-text/files/golos-text-cyrillic-700-normal.woff2');
+      }
+      html,
+      body {
+        margin: 0;
+      }
+      .banner {
+        position: relative;
+        width: 640px;
+        height: 360px;
+        overflow: hidden;
+        background: #1f4fd6;
+        color: #fff;
+        font-family: Golos, sans-serif;
+        transform-origin: 0 0;
+      }
+      .brand {
+        position: absolute;
+        left: 40px;
+        top: 36px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-weight: 700;
+        font-size: 24px;
+        letter-spacing: -0.01em;
+      }
+      .brand svg {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        box-shadow: 0 0 0 2px rgb(255 255 255 / 0.35);
+      }
+      h1 {
+        position: absolute;
+        left: 40px;
+        top: 108px;
+        width: 290px;
+        margin: 0;
+        font-size: 38px;
+        line-height: 1.08;
+        letter-spacing: -0.02em;
+        font-weight: 700;
+      }
+      .sub {
+        position: absolute;
+        left: 40px;
+        top: 246px;
+        width: 300px;
+        margin: 0;
+        font-size: 17px;
+        line-height: 1.35;
+        color: #dbe4ff;
+      }
+      /* Маршрут: вертикальная линия со станциями справа. */
+      .route {
+        position: absolute;
+        right: 44px;
+        top: 40px;
+        width: 210px;
+        height: 280px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .route::before {
+        content: '';
+        position: absolute;
+        left: 15px;
+        top: 18px;
+        bottom: 18px;
+        width: 6px;
+        border-radius: 3px;
+        background: #fff;
+      }
+      .route li {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        height: 70px;
+        font-size: 21px;
+        font-weight: 700;
+      }
+      .route .dot {
+        position: relative;
+        z-index: 1;
+        flex: none;
+        box-sizing: border-box;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: #1f4fd6;
+        border: 6px solid #fff;
+      }
+      .route .done .dot {
+        background: #fff;
+      }
+      .route .done .dot::after {
+        content: '';
+        position: absolute;
+        left: 7px;
+        top: 4px;
+        width: 7px;
+        height: 12px;
+        border: solid #1f4fd6;
+        border-width: 0 4px 4px 0;
+        transform: rotate(45deg);
+      }
+      .route .end .dot {
+        width: 44px;
+        height: 44px;
+        margin-left: -4px;
+        background: #ffd84d;
+        border-color: #fff;
+      }
+      .route .end {
+        gap: 12px;
+      }
+      .tag {
+        padding: 4px 10px;
+        border-radius: 8px;
+        background: #ffd84d;
+        color: #161a22;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="banner" id="banner">
+      <div class="brand">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#1f4fd6" />
+          <path
+            d="M19 27l7-12M45 27l-7-12"
+            fill="none"
+            stroke="#fff"
+            stroke-width="5"
+            stroke-linecap="round"
+          />
+          <path
+            d="M9 25h46a2 2 0 0 1 2 2.4l-4.2 20.9A5 5 0 0 1 47.9 52H16.1a5 5 0 0 1-4.9-3.7L7 27.4A2 2 0 0 1 9 25z"
+            fill="#fff"
+          />
+          <path
+            d="M22.5 38.5l6.5 6.5L41.5 32.5"
+            fill="none"
+            stroke="#1f4fd6"
+            stroke-width="5.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        Ясная покупка
+      </div>
+      <h1>Сам куплю продукты по&nbsp;сертификату</h1>
+      <p class="sub">
+        Простыми словами, в&nbsp;картинках и&nbsp;с&nbsp;озвучкой. Для фонда «Выручаем».
+      </p>
+      <ol class="route">
+        <li class="done"><span class="dot"></span>Блюдо</li>
+        <li class="done"><span class="dot"></span>Список</li>
+        <li><span class="dot"></span>Магазин</li>
+        <li class="end"><span class="dot"></span><span class="tag">Касса</span></li>
+      </ol>
+    </div>
+  </body>
+</html>

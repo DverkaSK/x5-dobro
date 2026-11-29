@@ -20,7 +20,7 @@ export function Qr({ value, label }: { value: string; label: string }) {
   }, [value])
   if (!svg) return null
   return (
-    <figure style={{ margin: '1rem 0', maxWidth: '16rem' }}>
+    <figure className="qr">
       <div
         role="img"
         aria-label={label}

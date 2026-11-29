@@ -128,6 +128,14 @@ describe('магазин', () => {
     expect(order.at(-1)).toBe('ryba')
   })
 
+  it('свой порядок отделов: идём строго по нему, даже заморозка первой', () => {
+    const custom = ['zamorozka', 'moloko', 'ovoshchi', 'krupy']
+    const depts = walkOrder(lines, cat, custom).map((l) => cat.productById.get(l.product)!.dept)
+    const seen = depts.filter((d, i) => depts.indexOf(d) === i)
+    expect(seen).toEqual(custom.filter((d) => depts.includes(d)))
+    expect(depts[0]).toBe('zamorozka')
+  })
+
   it('деление на походы: долгое хранение раньше, скоропорт в последнем', () => {
     const trips = splitTrips(lines, 2, cat)
     expect(trips).toHaveLength(2)

@@ -12,7 +12,7 @@ export function UpdatePrompt() {
   } = useRegisterSW()
   if (!needRefresh) return null
   return (
-    <div className="callout info no-print" role="status" style={{ margin: '0.5rem 1rem' }}>
+    <div className="callout info no-print update-toast" role="status">
       <p>{t('update.text')}</p>
       <div className="btn-row">
         <button type="button" className="btn" onClick={() => void updateServiceWorker(true)}>

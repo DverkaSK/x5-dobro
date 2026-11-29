@@ -17,7 +17,7 @@ test('приложение не обращается к чужим сервер�
     await page.getByRole('button', { name: 'Взял' }).click()
   }
   await page.getByRole('link', { name: 'Идём на кассу' }).click()
-  await page.getByRole('button', { name: 'Покупка готова' }).click()
+  await page.getByRole('button', { name: 'Оплата прошла' }).click()
   await page.goto('#/curator')
   await page.goto('#/diary')
   expect(foreign).toEqual([])

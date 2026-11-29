@@ -1,31 +1,70 @@
-import { useEffect, useState } from 'react'
+import { useState, type ReactNode } from 'react'
+import { Button, Dialog, Modal, ModalOverlay } from 'react-aria-components'
 import { catalog, prostoUrl, t } from '../data'
 import { formatRub, setAsideOrder } from '../domain/budget'
 import { STEPS, type Help, type Step } from '../domain/diary'
 import { href } from '../router'
 import { useStore } from '../state'
 import { Screen } from '../ui/Screen'
-import { IconCard, IconPhone } from '../ui/Icons'
+import { ChoiceGroup } from '../ui/Controls'
+import { IconAlert, IconBook, IconCard, IconCheck, IconPhone, IconWallet, IconX } from '../ui/Icons'
 import { usePlan } from '../usePlan'
+import { ListenButton } from '../ui/ListenButton'
+import { haptic } from '../telegram'
 
+/**
+ * Карточка для кассира на весь экран. React Aria Modal: фокус внутри, фон недоступен,
+ * Escape закрывает, фокус возвращается на кнопку «Показать кассиру».
+ */
 function CashierCard({ partial, onClose }: { partial: boolean; onClose: () => void }) {
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [onClose])
   return (
-    <div className="cashier-card" role="dialog" aria-modal="true" aria-labelledby="cashier-text">
-      <p className="big" id="cashier-text">
-        {t('checkout.card')}
-      </p>
-      <p style={{ fontSize: '1.3rem' }}>
-        {partial ? t('checkout.card.partial') : t('checkout.card.whole')}
-      </p>
-      <button type="button" className="btn btn-big" onClick={onClose} autoFocus>
-        {t('checkout.closeCard')}
-      </button>
-    </div>
+    <ModalOverlay
+      isOpen
+      isDismissable
+      onOpenChange={(open) => {
+        if (!open) onClose()
+      }}
+      className="cashier-overlay"
+    >
+      <Modal className="cashier-card">
+        <Dialog className="cashier-dialog" aria-labelledby="cashier-text">
+          <div className="cashier-inner">
+            <span className="cashier-icon" aria-hidden="true">
+              <IconCard />
+            </span>
+            <p className="big" id="cashier-text">
+              {t('checkout.card')}
+            </p>
+            <p className="cashier-sub">
+              {partial ? t('checkout.card.partial') : t('checkout.card.whole')}
+            </p>
+            <ListenButton
+              text={`${t('checkout.card')} ${partial ? t('checkout.card.partial') : t('checkout.card.whole')}`}
+              label={t('checkout.sayCard')}
+              rate={1}
+              className="cashier-say"
+            />
+          </div>
+          <Button slot="close" className="btn btn-secondary btn-big" autoFocus>
+            <IconX />
+            {t('checkout.closeCard')}
+          </Button>
+        </Dialog>
+      </Modal>
+    </ModalOverlay>
+  )
+}
+
+/** Шаг оплаты. «Послушать» читает только этот шаг. */
+function Step({ n, text, children }: { n: number; text: string; children?: ReactNode }) {
+  return (
+    <li>
+      <div>
+        {text}
+        {children}
+      </div>
+      <ListenButton compact text={text} label={t('checkout.listenStep', { n })} />
+    </li>
   )
 }
 
@@ -33,41 +72,47 @@ export function DiaryForm({ onDone }: { onDone: () => void }) {
   const { dispatch } = useStore()
   const { lines, total } = usePlan()
   const [steps, setSteps] = useState<Partial<Record<Step, Help>>>({})
+  const [missing, setMissing] = useState(false)
   return (
-    <section className="card" aria-labelledby="diary-form">
+    <section className="card diary-form" aria-labelledby="diary-form">
       <h2 id="diary-form">{t('diaryForm.title')}</h2>
       {STEPS.map((step) => (
-        <fieldset key={step} className="chips" style={{ display: 'block' }}>
-          <legend style={{ fontWeight: 600, marginBottom: '0.4rem' }}>
-            {t(`diaryForm.${step}`)}
-          </legend>
-          <div
-            className="chips"
-            role="radiogroup"
-            aria-label={t(`diaryForm.${step}`)}
-            style={{ margin: 0 }}
-          >
-            {(['self', 'hint', 'help'] as const).map((h) => (
-              <button
-                key={h}
-                type="button"
-                role="radio"
-                className="chip"
-                aria-checked={steps[step] === h}
-                onClick={() => setSteps((s) => ({ ...s, [step]: h }))}
-              >
-                {t(`diaryForm.${h}`)}
-              </button>
-            ))}
-          </div>
+        <fieldset key={step} className="diary-step">
+          <legend>{t(`diaryForm.${step}`)}</legend>
+          <ChoiceGroup<Help>
+            label={t(`diaryForm.${step}`)}
+            className="segmented help-scale"
+            itemClassName="chip"
+            value={steps[step] ?? null}
+            options={(['self', 'hint', 'help'] as const).map((h) => ({
+              value: h,
+              label: t(`diaryForm.${h}`),
+              className: `help-${h}`,
+            }))}
+            onChange={(h) => {
+              setMissing(false)
+              setSteps((s) => ({ ...s, [step]: h }))
+            }}
+          />
         </fieldset>
       ))}
+      <p className="field-error" role="alert" id="diary-missing">
+        {missing ? t('diaryForm.missing') : ''}
+      </p>
       <div className="btn-row">
         <button
           type="button"
           className="btn btn-primary"
-          disabled={Object.keys(steps).length === 0}
+          aria-describedby={missing ? 'diary-missing' : undefined}
           onClick={() => {
+            // Проверяем при нажатии, а не выключаем кнопку: так понятно, что сделать.
+            if (Object.keys(steps).length === 0) {
+              setMissing(true)
+              document
+                .querySelector<HTMLElement>('.diary-step [role="radio"], .diary-step input')
+                ?.focus()
+              return
+            }
             dispatch({
               type: 'addDiary',
               entry: {
@@ -80,6 +125,7 @@ export function DiaryForm({ onDone }: { onDone: () => void }) {
             onDone()
           }}
         >
+          <IconCheck />
           {t('diaryForm.save')}
         </button>
         <button type="button" className="btn btn-quiet" onClick={onDone}>
@@ -112,10 +158,13 @@ export function Checkout() {
     const dishes = plan.dishes.map((d) => catalog.dishById.get(d.id)).filter((d) => d !== undefined)
     return (
       <Screen
+        narrow
         title={t('checkout.done')}
         back=""
+        tabs={false}
         action={
-          nextTrip !== null ? (
+          // Пока заполняют дневник, главная кнопка одна — «Сохранить в дневник».
+          stage === 'diary' ? undefined : nextTrip !== null ? (
             <button
               type="button"
               className="btn btn-primary btn-big"
@@ -133,9 +182,12 @@ export function Checkout() {
           )
         }
       >
+        <div className="celebrate" aria-hidden="true">
+          <IconCheck />
+        </div>
         {stage === 'diary' ? (
           <>
-            <p>{t('checkout.doneHint')}</p>
+            <p className="lead">{t('checkout.doneHint')}</p>
             <DiaryForm onDone={() => setStage('saved')} />
           </>
         ) : (
@@ -146,17 +198,18 @@ export function Checkout() {
         {dishes.some((d) => d.prostoSlug) && (
           <section className="card">
             <h2>{t('diaryForm.cookLater')}</h2>
-            <ul className="product-list">
+            <ul className="link-list">
               {dishes
                 .filter((d) => d.prostoSlug)
                 .map((d) => (
-                  <li key={d.id} style={{ marginBottom: '0.5rem' }}>
+                  <li key={d.id}>
                     <a
-                      className="btn btn-big"
+                      className="btn btn-secondary btn-big"
                       href={prostoUrl(d.prostoSlug!)}
                       target="_blank"
                       rel="noopener"
                     >
+                      <IconBook />
                       {d.name}
                     </a>
                   </li>
@@ -178,59 +231,63 @@ export function Checkout() {
 
   return (
     <Screen
+      narrow
       title={t('checkout.title')}
       back="#/shop"
-      speech={`${t('checkout.speak')} ${stepsText.join(' ')}`}
+      tabs={false}
       action={
         <button
           type="button"
           className="btn btn-primary btn-big"
           onClick={() => {
+            haptic('success')
             if (hasNextTrip) setNextTrip(tripIndex + 1)
             // Последний поход закончен: отметки «Взял» не должны перейти в следующую покупку.
             else dispatch({ type: 'resetWalk' })
             setStage('diary')
           }}
         >
-          {t('checkout.done')}
+          <IconCheck />
+          {t('checkout.paid')}
         </button>
       }
     >
-      <ol className="steps">
-        <li>{stepsText[0]}</li>
-        <li>
-          <div>
-            {stepsText[1]}
-            <br />
-            <span className="note">{t('checkout.step2.card')}</span>
-            <div style={{ marginTop: '0.5rem' }}>
-              <button type="button" className="btn" onClick={() => setCard(true)}>
-                <IconCard />
-                {t('checkout.showCard')}
-              </button>
-            </div>
-          </div>
-        </li>
-        <li>{stepsText[2]}</li>
-        <li>{stepsText[3]}</li>
-        <li>{stepsText[4]}</li>
+      <p className="lead">{t('checkout.intro')}</p>
+      <ol className="steps timeline">
+        <Step n={1} text={stepsText[0]!} />
+        <Step n={2} text={stepsText[1]!}>
+          <span className="step-note">{t('checkout.step2.card')}</span>
+          <button
+            type="button"
+            className="btn btn-secondary step-btn"
+            onClick={() => setCard(true)}
+          >
+            <IconCard />
+            {t('checkout.showCard')}
+          </button>
+        </Step>
+        <Step n={3} text={stepsText[2]!} />
+        <Step n={4} text={stepsText[3]!} />
+        <Step n={5} text={stepsText[4]!} />
       </ol>
 
-      <div className="btn-row" style={{ marginBottom: '1rem' }}>
+      <div className="trouble">
         <button
           type="button"
-          className="btn btn-danger"
+          className={`trouble-btn danger${refused ? ' open' : ''}`}
           aria-expanded={refused}
           onClick={() => setRefused((v) => !v)}
         >
+          <IconAlert />
           {t('checkout.refused')}
         </button>
         <button
           type="button"
-          className="btn"
+          className={`trouble-btn${short ? ' open' : ''}`}
           aria-expanded={short}
           onClick={() => setShort((v) => !v)}
         >
+          <IconWallet />
           {t('checkout.short')}
         </button>
       </div>
@@ -241,14 +298,11 @@ export function Checkout() {
           <ol>
             <li>{t('checkout.refused.1')}</li>
             <li>
-              {t('checkout.refused.2')}{' '}
-              <a href={catalog.chains.exceptionsUrl} target="_blank" rel="noopener">
-                {t('shop.checkLink')}
-              </a>
+              {t('checkout.refused.2')} <a href={href('stores')}>{t('stores.change')}</a>
             </li>
             <li>{t('checkout.refused.3')}</li>
           </ol>
-          <a className="btn btn-big" href={`tel:${tel}`} data-testid="hotline">
+          <a className="btn btn-danger-solid btn-big" href={`tel:${tel}`} data-testid="hotline">
             <IconPhone />
             {t('checkout.call', { phone: chain.hotline })}
           </a>

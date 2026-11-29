@@ -5,6 +5,7 @@ import type { Plan } from '../domain/types'
 import { href } from '../router'
 import { useStore } from '../state'
 import { Screen } from '../ui/Screen'
+import { startTour } from '../ui/Tour'
 
 /** Готовый пример для жюри и для показа на занятиях: три блюда, «Пятёрочка», 2 000 ₽. */
 export const demoPlan: Plan = {
@@ -72,7 +73,7 @@ const TARGETS: Record<string, string> = {
   catalog: 'catalog',
 }
 
-/** #/demo, #/demo/shop, #/demo/checkout, #/demo/curator, #/demo/report — сразу на нужный экран. */
+/** #/demo, #/demo/shop, #/demo/checkout, #/demo/curator, #/demo/report — сразу на нужный экран; #/demo/tour — тур для жюри. */
 export function Demo({ target = '' }: { target?: string }) {
   const { state, dispatch } = useStore()
   const done = useRef(false)
@@ -89,7 +90,8 @@ export function Demo({ target = '' }: { target?: string }) {
     if (state.diary.length === 0) {
       for (const entry of demoDiary()) dispatch({ type: 'addDiary', entry })
     }
-    window.location.replace(href(TARGETS[target] ?? 'plan'))
+    if (target === 'tour') startTour()
+    else window.location.replace(href(TARGETS[target] ?? 'plan'))
     // Только при открытии ссылки.
     // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [])

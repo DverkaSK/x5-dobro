@@ -17,7 +17,7 @@ test('после первого визита всё работает без ин
   for (const [hash, title] of [
     ['#/catalog', 'Что приготовить'],
     ['#/dish/oladi', 'Оладьи'],
-    ['#/shop', 'Проверили магазин?'],
+    ['#/shop', 'Где купить?'],
     ['#/checkout', 'Касса'],
   ] as const) {
     await page.goto(hash)

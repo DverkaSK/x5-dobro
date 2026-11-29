@@ -27,7 +27,10 @@ test.describe('доступность WCAG 2.1 AA', () => {
 
 test('очень крупный шрифт без горизонтальной прокрутки', async ({ page }) => {
   await page.goto('#/settings')
-  await page.getByRole('radio', { name: 'Очень крупный' }).click()
+  await page
+    .getByRole('radio', { name: 'Очень крупный' })
+    .locator('xpath=ancestor::label[1]')
+    .click()
   await expect(page.locator('html')).toHaveAttribute('data-font', 'xlarge')
   await preparePlan(page)
   await expectNoHorizontalScroll(page)
@@ -39,13 +42,48 @@ test('очень крупный шрифт без горизонтальной �
   await expect(page.locator('html')).toHaveAttribute('data-font', 'xlarge')
 })
 
+test('тема выбирается вручную и сохраняется: светлая при тёмном телефоне', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await page.goto('#/settings')
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+  await page.getByRole('radio', { name: 'Светлое' }).locator('xpath=ancestor::label[1]').click()
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
+  await page.reload()
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
+  await expectAccessible(page)
+})
+
 test('цели касания не меньше 48 px', async ({ page }) => {
   await preparePlan(page)
   const small = await page.evaluate(
     () =>
       [...document.querySelectorAll('button, a.btn, .chip, select, input')]
-        .map((el) => el.getBoundingClientRect())
-        .filter((r) => r.width > 0 && (r.height < 48 || r.width < 48)).length,
+        // У радиокнопки и переключателя цель касания — вся подпись, а не скрытый input.
+        .map((el) => (el.closest('label') ?? el).getBoundingClientRect())
+        .filter((r) => r.width > 1 && r.height > 1 && (r.height < 48 || r.width < 48)).length,
   )
   expect(small).toBe(0)
+})
+
+test('тёмная тема (как в Telegram): доступность AA на ключевых экранах', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await preparePlan(page)
+  for (const hash of ['#/', '#/catalog', '#/plan', '#/stores', '#/settings']) {
+    await page.goto(hash)
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+    await expectAccessible(page)
+  }
+  await startShop(page)
+  await expectAccessible(page)
+})
+
+test('тёмная тема: «Не хватает» и «ровно в сумму» читаются (AA)', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await preparePlan(page, { budget: 'Другая сумма' })
+  const amount = page.getByLabel('Сумма в рублях')
+  await amount.fill('100')
+  await expect(page.getByText(/^Не хватает/)).toBeVisible()
+  await expectAccessible(page)
+  await page.emulateMedia({ colorScheme: 'light' })
+  await expectAccessible(page)
 })

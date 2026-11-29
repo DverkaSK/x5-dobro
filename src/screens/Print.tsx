@@ -15,6 +15,7 @@ export function Print() {
 
   return (
     <Screen
+      tabs={false}
       title={t('print.title')}
       back="#/curator"
       curator
@@ -39,8 +40,10 @@ export function Print() {
                     className="product-row"
                     style={{ ['--dept' as string]: `var(--dept-${p.dept})` }}
                   >
-                    <img src={imgUrl.product(p)} alt="" width={56} height={56} />
-                    <div>
+                    <span className="thumb">
+                      <img src={imgUrl.product(p)} alt="" width={56} height={56} />
+                    </span>
+                    <div className="info">
                       <div className="name">{p.name}</div>
                       <div className="pack">
                         {l.qty} × {p.pack}. {catalog.deptById.get(p.dept)?.name}

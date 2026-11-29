@@ -83,5 +83,5 @@ export function suggestAdditions(
 }
 
 export function formatRub(n: number): string {
-  return `${Math.round(n).toLocaleString('ru-RU')} ₽`
+  return `${Math.round(n).toLocaleString('ru-RU')} ₽`
 }

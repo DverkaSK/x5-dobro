@@ -6,3 +6,8 @@ test-results/
 playwright-report/
 *.tsbuildinfo
 notes/
+
+# Секреты (токен Telegram-бота и т. п.) — никогда не в репозиторий
+.env
+.env.*
+!.env.example

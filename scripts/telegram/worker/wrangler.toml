@@ -1,0 +1,5 @@
+# Ответы Telegram-бота «Ясная покупка» на /start, /curator, /help. Секреты: BOT_TOKEN, WEBHOOK_SECRET
+# (задаются командой `npx wrangler secret put …`, в файлах их нет).
+name = "yasnaya-pokupka-bot"
+main = "index.ts"
+compatibility_date = "2026-11-01"

@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { t } from '../data'
-import { planLink } from '../domain/codec'
+import { encodePlan, planLink } from '../domain/codec'
+import { shareToTelegram, telegramPlanLink, tg } from '../telegram'
 import { href } from '../router'
 import { useStore } from '../state'
-import { IconBook, IconPrint, IconShare } from '../ui/Icons'
+import { IconBook, IconCheck, IconChevron, IconLink, IconPrint, IconShare } from '../ui/Icons'
 import { MoneyMeter } from '../ui/Money'
 import { Qr } from '../ui/Qr'
 import { Screen } from '../ui/Screen'
@@ -28,29 +29,25 @@ export function Curator() {
   }
 
   return (
-    <Screen title={t('curator.title')} back="" curator speech={t('curator.speak')}>
-      <p>{t('curator.intro')}</p>
-      <p className="note">{t('curator.who')}</p>
+    <Screen narrow title={t('curator.title')} back="" curator>
+      <p className="lead">{t('curator.intro')}</p>
+      <p className="hint">{t('curator.who')}</p>
 
-      <ol className="steps">
+      <ol className="curator-steps">
         <li>
-          <div>
-            <a className="btn" href={href('catalog')}>
-              {t('curator.step.dishes')}
-            </a>
-          </div>
+          <a href={href('catalog')}>
+            <span>{t('curator.step.dishes')}</span>
+            <IconChevron />
+          </a>
         </li>
         <li>
-          <div>
-            <a className="btn" href={href('plan')}>
-              {t('curator.step.list')}
-            </a>
-          </div>
+          <a href={href('plan')}>
+            <span>{t('curator.step.list')}</span>
+            <IconChevron />
+          </a>
         </li>
         <li>
-          <div>
-            <strong>{t('curator.share')}</strong>
-          </div>
+          <span className="cs-static">{t('curator.share')}</span>
         </li>
       </ol>
 
@@ -58,29 +55,46 @@ export function Curator() {
         <p className="callout">{t('curator.empty')}</p>
       ) : (
         <>
-          <p data-testid="curator-summary">
+          <p className="pill summary-pill" data-testid="curator-summary">
             {t('curator.summary', { dishes: plan.dishes.length, items: lines.length })}
           </p>
           {ready && <MoneyMeter total={total} budget={plan.budget ?? 0} />}
 
-          <section className="card" aria-labelledby="share">
+          <section className="card share-card" aria-labelledby="share">
             <h2 id="share">{t('curator.share')}</h2>
-            <p className="note">{t('curator.shareHint')}</p>
-            <label className="field">
-              <span className="visually-hidden">{t('curator.share')}</span>
+            <p className="hint">{t('curator.shareHint')}</p>
+            <div className="link-field">
+              <label className="visually-hidden" htmlFor="plan-link">
+                {t('curator.share')}
+              </label>
               <input
                 id="plan-link"
+                name="plan-link"
                 type="text"
+                autoComplete="off"
                 readOnly
                 value={link}
                 onFocus={(e) => e.target.select()}
               />
-            </label>
+            </div>
             <div className="btn-row">
               <button type="button" className="btn btn-curator" onClick={() => void copy()}>
+                {copied ? <IconCheck /> : <IconLink />}
                 {t('curator.copy')}
               </button>
-              {'share' in navigator && (
+              {tg() && (
+                <button
+                  type="button"
+                  className="btn"
+                  onClick={() =>
+                    shareToTelegram(telegramPlanLink(encodePlan(plan), link), t('curator.tgText'))
+                  }
+                >
+                  <IconShare />
+                  {t('curator.tgShare')}
+                </button>
+              )}
+              {!tg() && 'share' in navigator && (
                 <button
                   type="button"
                   className="btn"
@@ -93,18 +107,29 @@ export function Curator() {
                 </button>
               )}
             </div>
-            {copied && <p role="status">{t('curator.copied')}</p>}
-            <Qr value={link} label={t('curator.qr')} />
+            {copied && (
+              <p role="status" className="status-ok">
+                <IconCheck />
+                {t('curator.copied')}
+              </p>
+            )}
+            <div className="qr-wrap">
+              <Qr value={link} label={t('curator.qr')} />
+            </div>
           </section>
 
-          <div className="btn-row">
-            <a className="btn" href={href('print')}>
-              <IconPrint />
-              {t('curator.print')}
+          <div className="tile-pair">
+            <a className="tile tile-curator" href={href('print')}>
+              <span className="tile-icon" aria-hidden="true">
+                <IconPrint />
+              </span>
+              <span className="tile-title">{t('curator.print')}</span>
             </a>
-            <a className="btn" href={href('diary')}>
-              <IconBook />
-              {t('curator.diary')}
+            <a className="tile tile-curator" href={href('diary')}>
+              <span className="tile-icon" aria-hidden="true">
+                <IconBook />
+              </span>
+              <span className="tile-title">{t('curator.diary')}</span>
             </a>
           </div>
         </>

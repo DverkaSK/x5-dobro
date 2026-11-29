@@ -12,12 +12,12 @@ test('«Пятёрочка»: два похода подряд, касса по�
     dishes: ['grechka-s-tushenkoy', 'yaichnitsa-s-pomidorami-i-zelenyu', 'oladi'],
     budget: '5 000 ₽',
   })
-  await page.getByRole('radio', { name: 'Походов: 2' }).click()
+  await page.getByRole('radio', { name: '2 похода' }).locator('xpath=ancestor::label[1]').click()
   await startShop(page)
   await expect(page.getByText('Поход 1 из 2')).toBeVisible()
   await takeAll(page)
   await page.getByRole('link', { name: 'Идём на кассу' }).click()
-  await page.getByRole('button', { name: 'Покупка готова' }).click()
+  await page.getByRole('button', { name: 'Оплата прошла' }).click()
   await page.getByRole('button', { name: 'Не сейчас' }).click()
   await page.getByRole('button', { name: 'Поход 2' }).click()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('В магазине')
@@ -30,7 +30,7 @@ test('«Пятёрочка»: два похода подряд, касса по�
   }
   expect(names).toContain('Яйца')
   await page.getByRole('link', { name: 'Идём на кассу' }).click()
-  await page.getByRole('button', { name: 'Покупка готова' }).click()
+  await page.getByRole('button', { name: 'Оплата прошла' }).click()
   await page.getByRole('button', { name: 'Не сейчас' }).click()
   await expect(page.getByRole('link', { name: 'На главную' })).toBeVisible()
 })
@@ -79,11 +79,11 @@ test('после покупки новый поход начинается с ч
   await startShop(page)
   await takeAll(page)
   await page.getByRole('link', { name: 'Идём на кассу' }).click()
-  await page.getByRole('button', { name: 'Покупка готова' }).click()
+  await page.getByRole('button', { name: 'Оплата прошла' }).click()
   await page.getByRole('button', { name: 'Не сейчас' }).click()
   // Через неделю — снова гречка.
   await page.goto('#/shop')
-  await page.getByRole('button', { name: 'Да, магазин подходит' }).click()
+  await page.getByRole('button', { name: 'Я уже в магазине' }).click()
   await expect(page.locator('.aisle-sign .step')).toHaveText(/^1 из/)
   await expect(page.locator('.progress-dots li.done')).toHaveCount(0)
 })

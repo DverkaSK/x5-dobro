@@ -31,7 +31,7 @@ export const Product = z.object({
   protein: z.boolean(),
   /** Чем заменить, если нет в магазине (до трёх товаров). */
   substitutes: z.array(id).max(3),
-  img: z.string().regex(/^[a-z0-9-]+\.svg$/, 'имя файла картинки, например "grechka.svg"'),
+  img: z.string().regex(/^[a-z0-9-]+\.(webp|png|jpg|svg)$/, 'имя файла картинки, например "grechka.webp"'),
   /**
    * Позиция Росстата: код из файла средних цен и сколько единиц Росстата (кг, л, 10 шт.)
    * в одной упаковке. factor — поправка, если товар дороже средней позиции.
@@ -58,7 +58,7 @@ export const Dish = z.object({
   servings: z.number().int().positive(),
   difficulty: z.enum(['easy', 'medium', 'hard']),
   equipment: z.array(Equipment),
-  img: z.string().regex(/^[a-z0-9-]+\.svg$/),
+  img: z.string().regex(/^[a-z0-9-]+\.(webp|png|jpg|svg)$/),
   /** Адрес рецепта на prosto.food.ru без домена: часть после /recipes/. */
   prostoSlug: id.optional(),
   items: z.array(DishItem).min(1),

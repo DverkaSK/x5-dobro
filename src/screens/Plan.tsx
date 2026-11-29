@@ -1,14 +1,37 @@
-import { useState } from 'react'
+import { lazy, memo, Suspense, useEffect, useState } from 'react'
+import { Button, Disclosure, DisclosurePanel, Heading } from 'react-aria-components'
 import { catalog, t } from '../data'
 import { formatRub, perekrestokLeftover, suggestAdditions, suggestRemovals } from '../domain/budget'
 import { total } from '../domain/plan'
 import type { Line } from '../domain/types'
 import { href } from '../router'
-import { useStore } from '../state'
-import { moneyHeadline, MoneyMeter } from '../ui/Money'
+import { useDispatch, useStore } from '../state'
+import { MoneyMeter } from '../ui/Money'
 import { ProductRow } from '../ui/ProductRow'
+import { AddProducts } from '../ui/AddProducts'
 import { Screen } from '../ui/Screen'
+import { Stepper } from '../ui/Stepper'
+import { ChoiceGroup } from '../ui/Controls'
+import {
+  IconAlert,
+  IconChevron,
+  IconStore,
+  IconCart,
+  IconCheck,
+  IconList,
+  IconMove,
+  IconPlus,
+  IconUndo,
+  IconWallet,
+  IconTrash,
+} from '../ui/Icons'
 import { usePlan } from '../usePlan'
+
+/** Сколько держится «Убрали: … Вернуть». */
+const UNDO_MS = 8000
+
+/** Дерево «поход → продукты» нужно только при нескольких походах — грузим отдельно. */
+const TripTree = lazy(() => import('../ui/TripTree'))
 
 export function PlanSetup() {
   const { state, dispatch } = useStore()
@@ -22,78 +45,71 @@ export function PlanSetup() {
     const chain = catalog.chains.chains.find((c) => c.id === plan.chain)
     const region = catalog.regions.find((r) => r.id === plan.region)
     return (
-      <section className="card setup-summary" aria-label={t('plan.setup')}>
-        <p style={{ margin: 0 }}>
+      <section className="cert-card" aria-label={t('plan.setup')}>
+        <span className="cert-icon" aria-hidden="true">
+          <IconWallet />
+        </span>
+        <p className="cert-text">
+          <span className="cert-label">{t('plan.cert')}</span>
           <strong>
             {chain?.name}, {formatRub(plan.budget ?? 0)}
           </strong>
-          <br />
-          <span className="note">{region?.name}</span>
+          <span className="cert-region">{region?.name}</span>
         </p>
-        <button type="button" className="btn" onClick={() => setEditing(true)}>
+        <button type="button" className="btn btn-on-dark" onClick={() => setEditing(true)}>
           {t('plan.change')}
         </button>
       </section>
     )
   }
   return (
-    <section className="card" aria-labelledby="setup">
+    <section className="card setup-card" aria-labelledby="setup">
       <h2 id="setup">{t('plan.setup')}</h2>
 
       <h3 id="chain">{t('plan.chain')}</h3>
-      <div className="chips" role="radiogroup" aria-labelledby="chain">
-        {catalog.chains.chains.map((c) => (
-          <button
-            key={c.id}
-            type="button"
-            role="radio"
-            className="chip"
-            aria-checked={plan.chain === c.id}
-            onClick={() => dispatch({ type: 'setChain', chain: c.id })}
-          >
-            {c.name}
-          </button>
-        ))}
-      </div>
+      <ChoiceGroup
+        labelledBy="chain"
+        value={plan.chain}
+        options={catalog.chains.chains.map((c) => ({ value: c.id, label: c.name }))}
+        onChange={(chain) => dispatch({ type: 'setChain', chain })}
+      />
       {plan.chain && (
-        <p className="note">
+        <p className="hint">
           {plan.chain === '5ka' ? t('plan.chain.partial') : t('plan.chain.whole')}
         </p>
       )}
 
       <h3 id="budget">{t('plan.budget')}</h3>
-      <div className="chips" role="radiogroup" aria-labelledby="budget">
-        {nominals.map((n) => (
-          <button
-            key={n}
-            type="button"
-            role="radio"
-            className="chip"
-            aria-checked={plan.budget === n && !showOwn}
-            onClick={() => {
-              setShowOwn(false)
-              dispatch({ type: 'setBudget', budget: n })
-            }}
-          >
-            {formatRub(n)}
-          </button>
-        ))}
-        <button
-          type="button"
-          role="radio"
-          className="chip"
-          aria-checked={showOwn}
-          onClick={() => setShowOwn(true)}
-        >
-          {t('plan.budget.own')}
-        </button>
-      </div>
+      <ChoiceGroup<string>
+        labelledBy="budget"
+        value={
+          showOwn
+            ? 'own'
+            : plan.budget !== null && nominals.includes(plan.budget)
+              ? String(plan.budget)
+              : null
+        }
+        options={[
+          ...nominals.map((n) => ({ value: String(n), label: formatRub(n) })),
+          { value: 'own', label: t('plan.budget.own') },
+        ]}
+        onChange={(v) => {
+          if (v === 'own') {
+            setShowOwn(true)
+            return
+          }
+          setShowOwn(false)
+          dispatch({ type: 'setBudget', budget: Number(v) })
+        }}
+      />
       {showOwn && (
         <label className="field">
           {t('plan.budget.ownLabel')}
           <input
             type="number"
             inputMode="numeric"
+            name="certificate-amount"
+            autoComplete="off"
             min={1}
             max={100000}
             step={1}
@@ -119,6 +135,12 @@ export function PlanSetup() {
           ))}
         </select>
       </label>
+      {configured && (
+        <button type="button" className="btn btn-secondary" onClick={() => setEditing(false)}>
+          <IconCheck />
+          {t('plan.setupDone')}
+        </button>
+      )}
     </section>
   )
 }
@@ -127,93 +149,83 @@ function dishNames(ids: string[]): string {
   return ids.map((id) => catalog.dishById.get(id)?.name ?? id).join(', ')
 }
 
-function LineRow({ line, simple }: { line: Line; simple: boolean }) {
-  const { dispatch } = useStore()
-  const original = line.replaces ? catalog.productById.get(line.replaces) : undefined
-  const p = catalog.productById.get(line.product)
-  return (
-    <ProductRow
-      productId={line.product}
-      sub={
-        <>
-          {line.qty} × {p?.pack}
-          <br />
-          {original
+const LineRow = memo(
+  function LineRow({ line, simple }: { line: Line; simple: boolean }) {
+    const dispatch = useDispatch()
+    const original = line.replaces ? catalog.productById.get(line.replaces) : undefined
+    const p = catalog.productById.get(line.product)
+    return (
+      <ProductRow
+        productId={line.product}
+        sub={`${line.qty} × ${p?.pack}`}
+        note={
+          original
             ? t('plan.replaces', { name: original.name })
             : line.dishes.length
               ? t('plan.forDishes', { dishes: dishNames(line.dishes) })
-              : t('plan.added')}
-        </>
-      }
-      price={simple ? undefined : formatRub(line.price * line.qty)}
-    >
-      <div className="qty" role="group" aria-label={t('plan.qtyLabel', { qty: line.qty })}>
-        <button
-          type="button"
-          className="btn"
-          aria-label={`${t('plan.less')}: ${p?.name}`}
-          onClick={() => dispatch({ type: 'setQty', product: line.product, qty: line.qty - 1 })}
-        >
-          −
-        </button>
-        <output>{line.qty}</output>
-        <button
-          type="button"
-          className="btn"
-          aria-label={`${t('plan.more')}: ${p?.name}`}
-          onClick={() => dispatch({ type: 'setQty', product: line.product, qty: line.qty + 1 })}
-        >
-          +
-        </button>
-      </div>
-      <button
-        type="button"
-        className="btn btn-quiet"
-        aria-label={`${t('plan.remove')}: ${p?.name}`}
-        onClick={() => dispatch({ type: 'remove', product: line.replaces ?? line.product })}
+              : t('plan.added')
+        }
+        price={simple ? undefined : formatRub(line.price * line.qty)}
       >
-        {t('plan.remove')}
-      </button>
-    </ProductRow>
-  )
-}
+        <Stepper
+          value={line.qty}
+          min={0}
+          label={t('plan.qtyLabel', { qty: line.qty })}
+          labelLess={`${t('plan.less')}: ${p?.name}`}
+          labelMore={`${t('plan.more')}: ${p?.name}`}
+          onChange={(qty) => dispatch({ type: 'setQty', product: line.product, qty })}
+        />
+        <button
+          type="button"
+          className="btn btn-quiet btn-remove"
+          aria-label={`${t('plan.remove')}: ${p?.name}`}
+          onClick={() => dispatch({ type: 'remove', product: line.replaces ?? line.product })}
+        >
+          <IconTrash />
+          <span aria-hidden="true">{t('plan.remove')}</span>
+        </button>
+      </ProductRow>
+    )
+  },
+  // Строки сравниваем по содержимому: список пересобирается при каждом изменении.
+  (a, b) =>
+    a.simple === b.simple &&
+    a.line.product === b.line.product &&
+    a.line.qty === b.line.qty &&
+    a.line.price === b.line.price &&
+    a.line.replaces === b.line.replaces &&
+    a.line.dishes.join() === b.line.dishes.join(),
+)
 
-function AddProduct() {
-  const { dispatch } = useStore()
-  const { lines } = usePlan()
-  const inList = new Set(lines.map((l) => l.product))
-  const options = catalog.products.filter((p) => !inList.has(p.id))
-  const [choice, setChoice] = useState('')
+/** Товары по отделам: каждый отдел — станция своей цветной линии. */
+function DeptRoute({ lines, simple }: { lines: Line[]; simple: boolean }) {
+  const groups: { dept: string; lines: Line[] }[] = []
+  for (const l of lines) {
+    const dept = catalog.productById.get(l.product)?.dept ?? ''
+    const last = groups[groups.length - 1]
+    if (last && last.dept === dept) last.lines.push(l)
+    else groups.push({ dept, lines: [l] })
+  }
   return (
-    <section className="card">
-      <h2>{t('plan.addProduct')}</h2>
-      <label className="field">
-        {t('plan.addProductHint')}
-        <select
-          value={choice}
-          onChange={(e) => setChoice(e.target.value)}
-          data-testid="add-product"
+    <ol className="dept-route">
+      {groups.map((g, i) => (
+        <li
+          key={g.dept + i}
+          className="dept-stop"
+          style={{ ['--dept' as string]: `var(--dept-${g.dept})` }}
         >
-          <option value="">—</option>
-          {options.map((p) => (
-            <option key={p.id} value={p.id}>
-              {p.name}, {p.pack}
-            </option>
-          ))}
-        </select>
-      </label>
-      <button
-        type="button"
-        className="btn"
-        disabled={!choice}
-        onClick={() => {
-          dispatch({ type: 'addExtra', product: choice })
-          setChoice('')
-        }}
-      >
-        {t('plan.add')}
-      </button>
-    </section>
+          <h3 className="dept-head">
+            <span className="dept-name">{catalog.deptById.get(g.dept)?.name}</span>
+            <span className="pill">{g.lines.length}</span>
+          </h3>
+          <ul className="product-list">
+            {g.lines.map((l) => (
+              <LineRow key={l.product} line={l} simple={simple} />
+            ))}
+          </ul>
+        </li>
+      ))}
+    </ol>
   )
 }
 
@@ -222,52 +234,24 @@ export function Plan() {
   const { plan, settings } = state
   const { lines, total: sum, ready, budget, trips } = usePlan()
   const simple = settings.simpleMoney
-  const removedVisible = plan.removed.filter((id) => catalog.productById.has(id))
   const perek = ready ? perekrestokLeftover(plan.chain, sum, plan.budget ?? 0) : null
   const removals = ready && budget.status === 'over' ? suggestRemovals(lines, -budget.left) : []
   const additions =
     ready && budget.left > 0 ? suggestAdditions(catalog, plan.region, lines, budget.left, 4) : []
 
-  const speech = t('plan.speak', {
-    count: lines.length,
-    money: ready ? moneyHeadline(sum, plan.budget ?? 0, simple) : t('plan.needSetup'),
-  })
-
-  return (
-    <Screen
-      title={t('plan.title')}
-      back=""
-      speech={speech}
-      action={
-        lines.length > 0 ? (
-          ready ? (
-            <a className="btn btn-primary btn-big" href={href('shop')}>
-              {t('plan.toShop')}
-            </a>
-          ) : (
-            <p className="callout" style={{ margin: 0 }}>
-              {t('plan.needSetup')}
-            </p>
-          )
-        ) : undefined
-      }
-    >
+  const aside = (
+    <>
       <PlanSetup />
-
-      {lines.length === 0 ? (
-        <section className="card">
-          <p>{t('plan.empty')}</p>
-          <a className="btn btn-primary" href={href('catalog')}>
-            {t('plan.chooseDishes')}
-          </a>
-        </section>
-      ) : (
+      {lines.length > 0 && (
         <>
           {ready && <MoneyMeter total={sum} budget={plan.budget ?? 0} />}
 
           {removals.length > 0 && (
             <section className="callout danger" aria-live="polite">
-              <p>{t('money.overHint')}</p>
+              <p className="callout-title">
+                <IconAlert />
+                {t('money.overHint')}
+              </p>
               <ul>
                 {removals.map((l) => (
                   <li key={l.product}>
@@ -284,39 +268,139 @@ export function Plan() {
               {t('money.perek', { left: formatRub(perek) })}
             </p>
           )}
+        </>
+      )}
+    </>
+  )
 
-          {plan.chain === '5ka' && lines.length > 1 && (
-            <section className="card" aria-labelledby="trips">
-              <h2 id="trips">{t('trips.title')}</h2>
-              <p className="note">{t('trips.hint')}</p>
-              <div className="chips" role="radiogroup" aria-labelledby="trips">
-                {[1, 2, 3].map((n) => (
-                  <button
-                    key={n}
-                    type="button"
-                    role="radio"
-                    className="chip"
-                    aria-checked={plan.trips === n}
-                    onClick={() => dispatch({ type: 'setTrips', trips: n })}
-                  >
-                    {n === 1 ? t('trips.one') : t('trips.n', { n })}
-                  </button>
-                ))}
-              </div>
-            </section>
-          )}
+  // Магазин и походы — решения «до похода»: на телефоне они под списком, на компьютере — в колонке.
+  const asideTail =
+    lines.length > 0 ? (
+      <>
+        <a className="store-pick" href={href('stores')}>
+          <span className="row-icon" aria-hidden="true">
+            <IconStore />
+          </span>
+          <span>
+            <strong>{t('stores.where')}</strong>
+            <small>
+              {state.store
+                ? `${catalog.chains.chains.find((c) => c.id === state.store?.chain)?.name}, ${state.store.address}`
+                : t('stores.whereEmpty')}
+            </small>
+          </span>
+          <IconChevron />
+        </a>
+        {plan.chain === '5ka' && lines.length > 1 && (
+          <section className="card" aria-labelledby="trips">
+            <h2 id="trips">{t('trips.title')}</h2>
+            <p className="hint">{t('trips.hint')}</p>
+            <ChoiceGroup
+              labelledBy="trips"
+              className="segmented"
+              itemClassName="chip"
+              value={plan.trips}
+              options={[1, 2, 3].map((n) => ({
+                value: n,
+                label: n === 1 ? t('trips.one') : t('trips.n', { n }),
+              }))}
+              onChange={(trips) => dispatch({ type: 'setTrips', trips })}
+            />
+            {plan.trips > 1 && (
+              // Список уже разложен по походам сам. Переложить вручную — по желанию, поэтому свёрнуто.
+              <Disclosure className="trip-tree-block">
+                <Heading level={3}>
+                  <Button slot="trigger" className="btn btn-secondary disclosure-trigger">
+                    <IconMove />
+                    {t('trips.treeTitle')}
+                  </Button>
+                </Heading>
+                <DisclosurePanel>
+                  <p className="hint">{t('trips.treeHint')}</p>
+                  <Suspense fallback={null}>
+                    <TripTree />
+                  </Suspense>
+                </DisclosurePanel>
+              </Disclosure>
+            )}
+          </section>
+        )}
+      </>
+    ) : undefined
 
-          <h2>{t('plan.products')}</h2>
+  // Только что убрали — «Вернуть» сразу под рукой на несколько секунд (на случай промаха), потом плашка уходит сама.
+  const undoProduct = state.lastRemoved && catalog.productById.get(state.lastRemoved.product)
+  useEffect(() => {
+    if (!state.lastRemoved) return
+    const id = window.setTimeout(() => dispatch({ type: 'dismissUndo' }), UNDO_MS)
+    return () => window.clearTimeout(id)
+  }, [state.lastRemoved, dispatch])
+  const undoBar = undoProduct && (
+    <div className="undo-bar" role="status">
+      <span>{t('plan.removedOne', { name: undoProduct.name })}</span>
+      <button
+        type="button"
+        className="btn btn-secondary btn-undo"
+        onClick={() => dispatch({ type: 'undoRemove' })}
+      >
+        <IconUndo />
+        {t('plan.restore')}
+      </button>
+    </div>
+  )
+
+  return (
+    <Screen
+      aside={aside}
+      asideTail={asideTail}
+      asideAfter={lines.length === 0}
+      title={t('plan.title')}
+      action={
+        lines.length > 0 ? (
+          <>
+            {undoBar}
+            {ready ? (
+              <a className="btn btn-primary btn-big" href={href('shop')}>
+                <IconCart />
+                {t('plan.toShop')}
+              </a>
+            ) : (
+              <p className="callout callout-tight">{t('plan.needSetup')}</p>
+            )}
+          </>
+        ) : undefined
+      }
+    >
+      {lines.length === 0 ? (
+        <>
+          {undoBar}
+          <section className="empty-state">
+            <span className="empty-icon" aria-hidden="true">
+              <IconList />
+            </span>
+            <p>{t('plan.empty')}</p>
+            <a className="btn btn-primary" href={href('catalog')}>
+              {t('plan.chooseDishes')}
+            </a>
+          </section>
+        </>
+      ) : (
+        <>
+          <div className="section-head">
+            <h2>{t('plan.products')}</h2>
+            <span className="pill">{t('plan.items', { n: lines.length })}</span>
+          </div>
           {trips.map((trip, i) => {
             const before = trips.slice(0, i).reduce((s, tr) => s + total(tr), 0)
             const tripSum = total(trip)
             return (
               <section
                 key={i}
+                className="trip"
                 aria-label={trips.length > 1 ? t('trips.trip', { n: i + 1 }) : undefined}
               >
                 {trips.length > 1 && (
-                  <>
+                  <div className="trip-head">
                     <h3>{t('trips.trip', { n: i + 1 })}</h3>
                     {ready && !simple && (
                       <p className="note">
@@ -326,64 +410,59 @@ export function Plan() {
                         })}
                       </p>
                     )}
-                  </>
+                  </div>
                 )}
-                <ul className="product-list">
-                  {trip.map((l) => (
-                    <LineRow key={l.product} line={l} simple={simple} />
-                  ))}
-                </ul>
+                <DeptRoute lines={trip} simple={simple} />
               </section>
             )
           })}
 
           {additions.length > 0 && (
-            <section className="card" aria-labelledby="suggest">
+            <section className="card suggest-card" aria-labelledby="suggest">
               <h2 id="suggest">{t('money.suggest')}</h2>
-              <p className="note">{t('money.suggestHint')}</p>
+              <p className="hint">{t('money.suggestHint')}</p>
               <ul className="product-list">
                 {additions.map((a) => (
-                  <ProductRow
-                    key={a.product}
-                    productId={a.product}
-                    price={simple ? undefined : formatRub(a.price)}
-                  >
-                    <button
-                      type="button"
-                      className="btn"
-                      aria-label={`${t('plan.add')}: ${catalog.productById.get(a.product)?.name}`}
-                      onClick={() => dispatch({ type: 'addExtra', product: a.product })}
-                    >
-                      {t('plan.add')}
-                    </button>
-                  </ProductRow>
+                  <SuggestRow key={a.product} product={a.product} price={a.price} simple={simple} />
                 ))}
               </ul>
             </section>
           )}
 
-          {removedVisible.length > 0 && (
-            <section className="card">
-              <h2>{t('plan.removedTitle')}</h2>
-              <ul className="product-list">
-                {removedVisible.map((id) => (
-                  <ProductRow key={id} productId={id} muted>
-                    <button
-                      type="button"
-                      className="btn"
-                      onClick={() => dispatch({ type: 'restore', product: id })}
-                    >
-                      {t('plan.restore')}
-                    </button>
-                  </ProductRow>
-                ))}
-              </ul>
-            </section>
-          )}
-
-          <AddProduct />
+          <AddProducts />
         </>
       )}
     </Screen>
   )
 }
+
+/** Подсказка «что добавить». memo: меняется количество другого товара — строка не перерисовывается. */
+const SuggestRow = memo(function SuggestRow({
+  product,
+  price,
+  simple,
+}: {
+  product: string
+  price: number
+  simple: boolean
+}) {
+  const dispatch = useDispatch()
+  const p = catalog.productById.get(product)
+  return (
+    <ProductRow
+      productId={product}
+      sub={simple ? p?.pack : `${p?.pack}, ${formatRub(price)}`}
+      side={
+        <button
+          type="button"
+          className="btn btn-secondary btn-add"
+          aria-label={`${t('plan.add')}: ${p?.name}`}
+          onClick={() => dispatch({ type: 'addExtra', product })}
+        >
+          <IconPlus />
+          <span aria-hidden="true">{t('plan.add')}</span>
+        </button>
+      }
+    />
+  )
+})

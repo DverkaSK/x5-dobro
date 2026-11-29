@@ -6,6 +6,7 @@ import { href } from '../router'
 import { useStore } from '../state'
 import { ProductRow } from '../ui/ProductRow'
 import { Screen } from '../ui/Screen'
+import { IconCart } from '../ui/Icons'
 import { derivePlan } from '../usePlan'
 
 /** Открытие плана по ссылке куратора: #/p/<код>. */
@@ -14,7 +15,7 @@ export function PlanImport({ code }: { code: string }) {
   const plan = useMemo(() => decodePlan(code), [code])
   if (!plan) {
     return (
-      <Screen title={t('import.title')} back="">
+      <Screen narrow title={t('import.title')} back="" tabs={false}>
         <p className="callout danger" role="alert">
           {t('import.broken')}
         </p>
@@ -32,16 +33,20 @@ export function PlanImport({ code }: { code: string }) {
   }
   return (
     <Screen
+      narrow
+      tabs={false}
       title={t('import.title')}
       back=""
-      speech={`${t('import.title')}. ${t('import.summary', { items: lines.length, budget: formatRub(safePlan.budget ?? 0) })}`}
       action={
         <button type="button" className="btn btn-primary btn-big" onClick={() => apply('shop')}>
+          <IconCart />
           {t('import.shop')}
         </button>
       }
     >
-      <p>{t('import.summary', { items: lines.length, budget: formatRub(safePlan.budget ?? 0) })}</p>
+      <p className="lead">
+        {t('import.summary', { items: lines.length, budget: formatRub(safePlan.budget ?? 0) })}
+      </p>
       <ul className="product-list">
         {lines.map((l) => (
           <ProductRow
@@ -51,7 +56,7 @@ export function PlanImport({ code }: { code: string }) {
           />
         ))}
       </ul>
-      <button type="button" className="btn" onClick={() => apply('plan')}>
+      <button type="button" className="btn btn-secondary" onClick={() => apply('plan')}>
         {t('import.view')}
       </button>
     </Screen>

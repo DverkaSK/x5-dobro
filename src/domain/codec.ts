@@ -18,6 +18,8 @@ interface Compact {
   x?: string[]
   s?: [string, string][]
   t?: number
+  /** Товар → поход (ручная раскладка). */
+  o?: [string, number][]
 }
 
 export function encodePlan(plan: Plan): string {
@@ -35,6 +37,8 @@ export function encodePlan(plan: Plan): string {
   const subs = Object.entries(plan.subs)
   if (subs.length) c.s = subs
   if (plan.trips > 1) c.t = plan.trips
+  const tripOf = Object.entries(plan.tripOf ?? {})
+  if (plan.trips > 1 && tripOf.length) c.o = tripOf
   return compressToEncodedURIComponent(JSON.stringify(c))
 }
 
@@ -57,6 +61,7 @@ export function decodePlan(code: string): Plan | null {
     return null
   }
   if (!c || typeof c !== 'object' || c.v !== 1) return null
+  const tripOf = Object.fromEntries(pairs(c.o, isNum).filter(([, n]) => n < 4))
   return {
     v: 1,
     chain: c.c === 'p' ? '5ka' : c.c === 'k' ? 'perek' : null,
@@ -69,6 +74,7 @@ export function decodePlan(code: string): Plan | null {
     removed: Array.isArray(c.x) ? c.x.filter(isStr) : [],
     subs: Object.fromEntries(pairs(c.s, isStr)),
     trips: isNum(c.t) && c.t >= 1 && c.t <= 4 ? Math.floor(c.t) : 1,
+    ...(Object.keys(tripOf).length ? { tripOf } : {}),
   }
 }
 

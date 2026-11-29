@@ -1,13 +1,24 @@
 import { catalog, t } from '../data'
 import { budgetState, formatRub } from '../domain/budget'
 import { useStore } from '../state'
+import { IconAlert, IconCheck } from './Icons'
+import { ListenButton } from './ListenButton'
+import { spokenRub } from '../a11y/spoken'
 
 /** Главная фраза о деньгах: «Хватает. Останется 880 ₽». */
-export function moneyHeadline(total: number, budget: number, simple: boolean): string {
+export function moneyHeadline(
+  total: number,
+  budget: number,
+  simple: boolean,
+  rub: (n: number) => string = formatRub,
+): string {
   const s = budgetState(total, budget)
-  if (simple) return t(`money.simple.${s.status}`)
-  if (s.status === 'over') return t('money.over', { over: formatRub(-s.left) })
-  return t(`money.${s.status}`, { left: formatRub(s.left) })
+  if (simple)
+    return t(s.left === 0 && s.total > 0 ? 'money.simple.exact' : `money.simple.${s.status}`)
+  if (s.status === 'over') return t('money.over', { over: rub(-s.left) })
+  // Ровно в сумму: «останется мало: 0 ₽» звучит как ошибка, говорим прямо.
+  if (s.left === 0 && s.total > 0) return t('money.exact')
+  return t(`money.${s.status}`, { left: rub(s.left) })
 }
 
 /** Наглядный остаток денег: фраза, шкала, суммы. */
@@ -26,7 +37,17 @@ export function MoneyMeter({
   const width = Math.min(100, Math.round(s.share * 100))
   return (
     <section className={`money ${s.status === 'ok' ? '' : s.status}`} aria-live="polite">
-      <p className="headline">{moneyHeadline(total, budget, simple)}</p>
+      <div className="money-top">
+        <span className="money-icon" aria-hidden="true">
+          {s.status === 'ok' ? <IconCheck /> : <IconAlert />}
+        </span>
+        <p className="headline">{moneyHeadline(total, budget, simple)}</p>
+        <ListenButton
+          compact
+          text={`${moneyHeadline(total, budget, simple, spokenRub)}.`}
+          label={t('money.listen')}
+        />
+      </div>
       <div
         className="meter"
         role="meter"
@@ -45,7 +66,7 @@ export function MoneyMeter({
         </div>
       )}
       {showSource && !simple && (
-        <p className="note" style={{ margin: '0.5rem 0 0' }}>
+        <p className="note money-source">
           {t('money.prices', {
             source: catalog.pricesMeta.source,
             month: catalog.pricesMeta.month,

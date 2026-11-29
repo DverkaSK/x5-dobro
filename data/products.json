@@ -11,7 +11,7 @@
       "ris",
       "makarony"
     ],
-    "img": "grechka.svg",
+    "img": "grechka.webp",
     "rosstat": {
       "code": 2307,
       "qty": 0.9
@@ -29,7 +29,7 @@
       "grechka",
       "makarony"
     ],
-    "img": "ris.svg",
+    "img": "ris.webp",
     "rosstat": {
       "code": 2301,
       "qty": 0.9
@@ -47,7 +47,7 @@
       "vermishel",
       "grechka"
     ],
-    "img": "makarony.svg",
+    "img": "makarony.webp",
     "rosstat": {
       "code": 2403,
       "qty": 0.45
@@ -64,7 +64,7 @@
     "substitutes": [
       "makarony"
     ],
-    "img": "vermishel.svg",
+    "img": "vermishel.webp",
     "rosstat": {
       "code": 2401,
       "qty": 0.4
@@ -81,7 +81,7 @@
     "substitutes": [
       "granola"
     ],
-    "img": "ovsyanka.svg",
+    "img": "ovsyanka.webp",
     "rosstat": {
       "code": 2309,
       "qty": 0.5
@@ -98,7 +98,7 @@
     "substitutes": [
       "ovsyanka"
     ],
-    "img": "granola.svg",
+    "img": "granola.webp",
     "rosstat": {
       "code": 2206,
       "qty": 0.3
@@ -115,7 +115,7 @@
     "substitutes": [
       "konservy-ryba"
     ],
-    "img": "fasol.svg",
+    "img": "fasol.webp",
     "rosstat": {
       "code": 2306,
       "qty": 0.45
@@ -130,7 +130,7 @@
     "longLife": true,
     "protein": false,
     "substitutes": [],
-    "img": "muka.svg",
+    "img": "muka.webp",
     "rosstat": {
       "code": 2101,
       "qty": 1
@@ -147,7 +147,7 @@
     "substitutes": [
       "myod"
     ],
-    "img": "sahar.svg",
+    "img": "sahar.webp",
     "rosstat": {
       "code": 1601,
       "qty": 1
@@ -162,7 +162,7 @@
     "longLife": true,
     "protein": false,
     "substitutes": [],
-    "img": "sol.svg",
+    "img": "sol.webp",
     "rosstat": {
       "code": 2002,
       "qty": 1
@@ -177,7 +177,7 @@
     "longLife": true,
     "protein": false,
     "substitutes": [],
-    "img": "maslo-rast.svg",
+    "img": "maslo-rast.webp",
     "rosstat": {
       "code": 803,
       "qty": 1
@@ -192,7 +192,7 @@
     "longLife": true,
     "protein": false,
     "substitutes": [],
-    "img": "specii.svg",
+    "img": "specii.webp",
     "rosstat": {
       "code": 2008,
       "qty": 0.015
@@ -207,7 +207,7 @@
     "longLife": true,
     "protein": false,
     "substitutes": [],
-    "img": "razryhlitel.svg"
+    "img": "razryhlitel.webp"
   },
   {
     "id": "sukhari",
@@ -220,7 +220,7 @@
     "substitutes": [
       "muka"
     ],
-    "img": "sukhari.svg"
+    "img": "sukhari.webp"
   },
   {
     "id": "soevyy-sous",
@@ -233,7 +233,7 @@
     "substitutes": [
       "sol"
     ],
-    "img": "soevyy-sous.svg"
+    "img": "soevyy-sous.webp"
   },
   {
     "id": "gorchitsa",
@@ -244,7 +244,7 @@
     "longLife": true,
     "protein": false,
     "substitutes": [],
-    "img": "gorchitsa.svg"
+    "img": "gorchitsa.webp"
   },
   {
     "id": "hleb",
@@ -257,7 +257,7 @@
     "substitutes": [
       "hleb-tost"
     ],
-    "img": "hleb.svg",
+    "img": "hleb.webp",
     "rosstat": {
       "code": 2207,
       "qty": 0.4
@@ -274,7 +274,7 @@
     "substitutes": [
       "hleb"
     ],
-    "img": "hleb-tost.svg",
+    "img": "hleb-tost.webp",
     "rosstat": {
       "code": 2207,
       "qty": 0.5,
@@ -292,7 +292,7 @@
     "substitutes": [
       "tushenka"
     ],
-    "img": "konservy-ryba.svg",
+    "img": "konservy-ryba.webp",
     "rosstat": {
       "code": 604,
       "qty": 0.25
@@ -309,7 +309,7 @@
     "substitutes": [
       "konservy-ryba"
     ],
-    "img": "tushenka.svg",
+    "img": "tushenka.webp",
     "rosstat": {
       "code": 303,
       "qty": 0.325
@@ -326,7 +326,7 @@
     "substitutes": [
       "ovoshchi-zam"
     ],
-    "img": "goroshek.svg",
+    "img": "goroshek.webp",
     "rosstat": {
       "code": 1306,
       "qty": 0.4
@@ -343,7 +343,7 @@
     "substitutes": [
       "pomidory"
     ],
-    "img": "tomat.svg",
+    "img": "tomat.webp",
     "rosstat": {
       "code": 1304,
       "qty": 0.27
@@ -358,7 +358,7 @@
     "longLife": true,
     "protein": false,
     "substitutes": [],
-    "img": "sgushenka.svg",
+    "img": "sgushenka.webp",
     "rosstat": {
       "code": 1127,
       "qty": 0.38
@@ -373,7 +373,7 @@
     "longLife": true,
     "protein": false,
     "substitutes": [],
-    "img": "chay.svg",
+    "img": "chay.webp",
     "rosstat": {
       "code": 1905,
       "qty": 1
@@ -390,7 +390,7 @@
     "substitutes": [
       "sahar"
     ],
-    "img": "myod.svg",
+    "img": "myod.webp",
     "rosstat": {
       "code": 1802,
       "qty": 0.25
@@ -405,7 +405,7 @@
     "longLife": true,
     "protein": false,
     "substitutes": [],
-    "img": "pechenye.svg",
+    "img": "pechenye.webp",
     "rosstat": {
       "code": 1701,
       "qty": 0.3
@@ -422,7 +422,7 @@
     "substitutes": [
       "yabloki"
     ],
-    "img": "sukhofrukty.svg",
+    "img": "sukhofrukty.webp",
     "rosstat": {
       "code": 2706,
       "qty": 0.2
@@ -439,7 +439,7 @@
     "substitutes": [
       "makarony"
     ],
-    "img": "kartofel.svg",
+    "img": "kartofel.webp",
     "rosstat": {
       "code": 2501,
       "qty": 2
@@ -454,7 +454,7 @@
     "longLife": false,
     "protein": false,
     "substitutes": [],
-    "img": "luk.svg",
+    "img": "luk.webp",
     "rosstat": {
       "code": 2603,
       "qty": 1
@@ -469,7 +469,7 @@
     "longLife": false,
     "protein": false,
     "substitutes": [],
-    "img": "morkov.svg",
+    "img": "morkov.webp",
     "rosstat": {
       "code": 2605,
       "qty": 1
@@ -487,7 +487,7 @@
       "tomat",
       "ogurtsy"
     ],
-    "img": "pomidory.svg",
+    "img": "pomidory.webp",
     "rosstat": {
       "code": 2623,
       "qty": 0.5
@@ -504,7 +504,7 @@
     "substitutes": [
       "pomidory"
     ],
-    "img": "ogurtsy.svg",
+    "img": "ogurtsy.webp",
     "rosstat": {
       "code": 2621,
       "qty": 0.5
@@ -521,7 +521,7 @@
     "substitutes": [
       "ovoshchi-zam"
     ],
-    "img": "perets.svg",
+    "img": "perets.webp",
     "rosstat": {
       "code": 2632,
       "qty": 0.2
@@ -536,7 +536,7 @@
     "longLife": false,
     "protein": false,
     "substitutes": [],
-    "img": "zelen.svg",
+    "img": "zelen.webp",
     "rosstat": {
       "code": 2602,
       "qty": 0.05
@@ -553,7 +553,7 @@
     "substitutes": [
       "banany"
     ],
-    "img": "yabloki.svg",
+    "img": "yabloki.webp",
     "rosstat": {
       "code": 2701,
       "qty": 1
@@ -570,7 +570,7 @@
     "substitutes": [
       "yabloki"
     ],
-    "img": "banany.svg",
+    "img": "banany.webp",
     "rosstat": {
       "code": 2711,
       "qty": 1
@@ -585,7 +585,7 @@
     "longLife": false,
     "protein": false,
     "substitutes": [],
-    "img": "limon.svg",
+    "img": "limon.webp",
     "rosstat": {
       "code": 2705,
       "qty": 0.15
@@ -602,7 +602,7 @@
     "substitutes": [
       "kefir"
     ],
-    "img": "moloko.svg",
+    "img": "moloko.webp",
     "rosstat": {
       "code": 1111,
       "qty": 1
@@ -620,7 +620,7 @@
       "yogurt",
       "moloko"
     ],
-    "img": "kefir.svg",
+    "img": "kefir.webp",
     "rosstat": {
       "code": 1132,
       "qty": 0.9
@@ -637,7 +637,7 @@
     "substitutes": [
       "kefir"
     ],
-    "img": "yogurt.svg",
+    "img": "yogurt.webp",
     "rosstat": {
       "code": 1125,
       "qty": 0.27
@@ -654,7 +654,7 @@
     "substitutes": [
       "moloko"
     ],
-    "img": "slivki.svg",
+    "img": "slivki.webp",
     "rosstat": {
       "code": 1116,
       "qty": 0.2
@@ -671,7 +671,7 @@
     "substitutes": [
       "maslo-rast"
     ],
-    "img": "maslo-sliv.svg",
+    "img": "maslo-sliv.webp",
     "rosstat": {
       "code": 701,
       "qty": 0.18
@@ -688,7 +688,7 @@
     "substitutes": [
       "tvorog"
     ],
-    "img": "syr.svg",
+    "img": "syr.webp",
     "rosstat": {
       "code": 1204,
       "qty": 0.2
@@ -705,7 +705,7 @@
     "substitutes": [
       "syr"
     ],
-    "img": "tvorog.svg",
+    "img": "tvorog.webp",
     "rosstat": {
       "code": 1124,
       "qty": 0.2
@@ -720,7 +720,7 @@
     "longLife": false,
     "protein": true,
     "substitutes": [],
-    "img": "yaytsa.svg",
+    "img": "yaytsa.webp",
     "rosstat": {
       "code": 1501,
       "qty": 1
@@ -737,7 +737,7 @@
     "substitutes": [
       "kurinoe-file"
     ],
-    "img": "farsh.svg",
+    "img": "farsh.webp",
     "rosstat": {
       "code": 105,
       "qty": 0.5
@@ -754,7 +754,7 @@
     "substitutes": [
       "kurinoe-file"
     ],
-    "img": "kurinye-goleni.svg",
+    "img": "kurinye-goleni.webp",
     "rosstat": {
       "code": 115,
       "qty": 0.9
@@ -771,7 +771,7 @@
     "substitutes": [
       "kurinye-goleni"
     ],
-    "img": "kurinoe-file.svg",
+    "img": "kurinoe-file.webp",
     "rosstat": {
       "code": 114,
       "qty": 0.5,
@@ -789,7 +789,7 @@
     "substitutes": [
       "bekon"
     ],
-    "img": "vetchina.svg",
+    "img": "vetchina.webp",
     "rosstat": {
       "code": 201,
       "qty": 0.3
@@ -806,7 +806,7 @@
     "substitutes": [
       "vetchina"
     ],
-    "img": "bekon.svg",
+    "img": "bekon.webp",
     "rosstat": {
       "code": 208,
       "qty": 0.15
@@ -823,7 +823,7 @@
     "substitutes": [
       "konservy-ryba"
     ],
-    "img": "ryba-file.svg",
+    "img": "ryba-file.webp",
     "rosstat": {
       "code": 404,
       "qty": 0.4
@@ -840,7 +840,7 @@
     "substitutes": [
       "goroshek"
     ],
-    "img": "ovoshchi-zam.svg",
+    "img": "ovoshchi-zam.webp",
     "rosstat": {
       "code": 2631,
       "qty": 0.4
@@ -855,7 +855,7 @@
     "longLife": true,
     "protein": false,
     "substitutes": [],
-    "img": "chesnok.svg",
+    "img": "chesnok.webp",
     "rosstat": {
       "code": 2611,
       "qty": 0.05
@@ -872,7 +872,7 @@
     "substitutes": [
       "limon"
     ],
-    "img": "imbir.svg"
+    "img": "imbir.webp"
   },
   {
     "id": "grusha",
@@ -885,7 +885,7 @@
     "substitutes": [
       "yabloki"
     ],
-    "img": "grusha.svg",
+    "img": "grusha.webp",
     "rosstat": {
       "code": 2702,
       "qty": 1
@@ -903,7 +903,7 @@
       "grusha",
       "yabloki"
     ],
-    "img": "vinograd.svg",
+    "img": "vinograd.webp",
     "rosstat": {
       "code": 2704,
       "qty": 0.5
@@ -921,7 +921,7 @@
       "banany",
       "yabloki"
     ],
-    "img": "kivi.svg"
+    "img": "kivi.webp"
   },
   {
     "id": "baklazhan",
@@ -934,7 +934,7 @@
     "substitutes": [
       "kabachok"
     ],
-    "img": "baklazhan.svg"
+    "img": "baklazhan.webp"
   },
   {
     "id": "kabachok",
@@ -947,7 +947,7 @@
     "substitutes": [
       "baklazhan"
     ],
-    "img": "kabachok.svg"
+    "img": "kabachok.webp"
   },
   {
     "id": "tykva",
@@ -960,7 +960,7 @@
     "substitutes": [
       "morkov"
     ],
-    "img": "tykva.svg"
+    "img": "tykva.webp"
   },
   {
     "id": "salat-aysberg",
@@ -973,7 +973,7 @@
     "substitutes": [
       "ogurtsy"
     ],
-    "img": "salat-aysberg.svg"
+    "img": "salat-aysberg.webp"
   },
   {
     "id": "shampinony",
@@ -984,7 +984,7 @@
     "longLife": false,
     "protein": false,
     "substitutes": [],
-    "img": "shampinony.svg",
+    "img": "shampinony.webp",
     "rosstat": {
       "code": 2624,
       "qty": 0.4
@@ -1001,7 +1001,7 @@
     "substitutes": [
       "sukhofrukty"
     ],
-    "img": "orekhi.svg",
+    "img": "orekhi.webp",
     "rosstat": {
       "code": 2712,
       "qty": 0.15
@@ -1018,7 +1018,7 @@
     "substitutes": [
       "sahar"
     ],
-    "img": "sakharnaya-pudra.svg"
+    "img": "sakharnaya-pudra.webp"
   },
   {
     "id": "zhelatin",
@@ -1029,7 +1029,7 @@
     "longLife": true,
     "protein": false,
     "substitutes": [],
-    "img": "zhelatin.svg"
+    "img": "zhelatin.webp"
   },
   {
     "id": "drozhzhi",
@@ -1040,7 +1040,7 @@
     "longLife": true,
     "protein": false,
     "substitutes": [],
-    "img": "drozhzhi.svg"
+    "img": "drozhzhi.webp"
   },
   {
     "id": "maslo-oliv",
@@ -1053,7 +1053,7 @@
     "substitutes": [
       "maslo-rast"
     ],
-    "img": "maslo-oliv.svg",
+    "img": "maslo-oliv.webp",
     "rosstat": {
       "code": 802,
       "qty": 0.5
@@ -1070,7 +1070,7 @@
     "substitutes": [
       "limon"
     ],
-    "img": "balzamik.svg"
+    "img": "balzamik.webp"
   },
   {
     "id": "mayonez",
@@ -1081,7 +1081,7 @@
     "longLife": true,
     "protein": false,
     "substitutes": [],
-    "img": "mayonez.svg",
+    "img": "mayonez.webp",
     "rosstat": {
       "code": 2001,
       "qty": 0.4
@@ -1098,7 +1098,7 @@
     "substitutes": [
       "tomat"
     ],
-    "img": "ketchup.svg",
+    "img": "ketchup.webp",
     "rosstat": {
       "code": 1305,
       "qty": 0.35
@@ -1115,7 +1115,7 @@
     "substitutes": [
       "hleb"
     ],
-    "img": "sukhariki.svg"
+    "img": "sukhariki.webp"
   },
   {
     "id": "gazirovka",
@@ -1126,7 +1126,7 @@
     "longLife": true,
     "protein": false,
     "substitutes": [],
-    "img": "gazirovka.svg",
+    "img": "gazirovka.webp",
     "rosstat": {
       "code": 3307,
       "qty": 1.5
@@ -1144,7 +1144,7 @@
       "yogurt",
       "tvorog"
     ],
-    "img": "yogurt-grech.svg",
+    "img": "yogurt-grech.webp",
     "rosstat": {
       "code": 1125,
       "qty": 0.3,
@@ -1162,7 +1162,7 @@
     "substitutes": [
       "syr"
     ],
-    "img": "mozzarella.svg",
+    "img": "mozzarella.webp",
     "rosstat": {
       "code": 1204,
       "qty": 0.125,
@@ -1180,7 +1180,7 @@
     "substitutes": [
       "yaytsa"
     ],
-    "img": "perepelinye-yaytsa.svg"
+    "img": "perepelinye-yaytsa.webp"
   },
   {
     "id": "govyadina",
@@ -1194,7 +1194,7 @@
       "farsh",
       "kurinoe-file"
     ],
-    "img": "govyadina.svg",
+    "img": "govyadina.webp",
     "rosstat": {
       "code": 112,
       "qty": 0.5
@@ -1211,7 +1211,7 @@
     "substitutes": [
       "ovoshchi-zam"
     ],
-    "img": "brokkoli.svg",
+    "img": "brokkoli.webp",
     "rosstat": {
       "code": 2631,
       "qty": 0.4,

@@ -49,6 +49,24 @@ describe('озвучка', () => {
     expect((synth.speak.mock.calls[0]![0] as { text: string }).text).toBe('Гречка. Возьмите 1.')
   })
 
+  it('говорит одна кнопка: вторая перебивает первую, «Стоп» только у второй', () => {
+    const synth = mockSynth([voice('ru-RU')])
+    synth.speaking = true
+    render(
+      <>
+        <ListenButton text="Первый" label="Первый" />
+        <ListenButton text="Второй" label="Второй" />
+      </>,
+    )
+    act(() => fireEvent.click(screen.getByRole('button', { name: /Первый/ })))
+    expect(screen.getAllByRole('button', { name: /Остановить/ })).toHaveLength(1)
+    act(() => fireEvent.click(screen.getByRole('button', { name: /Второй/ })))
+    expect(screen.getAllByRole('button', { name: /Остановить/ })).toHaveLength(1)
+    expect(screen.getByRole('button', { name: /Первый/ })).toBeTruthy()
+    act(() => fireEvent.click(screen.getByRole('button', { name: /Остановить/ })))
+    expect(screen.queryByRole('button', { name: /Остановить/ })).toBeNull()
+  })
+
   it('без русского голоса кнопки нет, экран не ломается', () => {
     mockSynth([voice('en-US')])
     render(<ListenButton text="Гречка" />)

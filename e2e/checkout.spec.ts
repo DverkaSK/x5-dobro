@@ -42,10 +42,11 @@ test('«Не хватает денег»: порядок, что отложит�
 
 test('после кассы — запись в дневник', async ({ page }) => {
   await toCheckout(page)
-  await page.getByRole('button', { name: 'Покупка готова' }).click()
+  await page.getByRole('button', { name: 'Оплата прошла' }).click()
   await page
     .getByRole('radiogroup', { name: 'Собрать корзину' })
     .getByRole('radio', { name: 'Сам' })
+    .locator('xpath=ancestor::label[1]')
     .click()
   await page.getByRole('button', { name: 'Сохранить в дневник' }).click()
   await expect(page.getByRole('status')).toContainText('Записали в дневник')

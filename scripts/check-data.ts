@@ -9,8 +9,10 @@ import { validateBundle } from '../src/data/validate'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const json = (f: string): unknown => JSON.parse(readFileSync(join(ROOT, 'data', f), 'utf8'))
-const svgs = (dir: string) =>
-  existsSync(join(ROOT, dir)) ? readdirSync(join(ROOT, dir)).filter((f) => f.endsWith('.svg')) : []
+const images = (dir: string) =>
+  existsSync(join(ROOT, dir))
+    ? readdirSync(join(ROOT, dir)).filter((f) => /\.(webp|png|jpg|svg)$/.test(f))
+    : []
 
 let errors: string[]
 try {
@@ -23,8 +25,8 @@ try {
     pricesMeta: json('prices-meta.json'),
     texts: json('texts.json'),
     chains: json('chains.json'),
-    productImages: svgs('public/img/products'),
-    dishImages: svgs('public/img/dishes'),
+    productImages: images('public/img/products'),
+    dishImages: images('public/img/dishes'),
   })
 } catch (e) {
   errors = [`Не удалось прочитать файл данных: ${(e as Error).message}`]

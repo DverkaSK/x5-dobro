@@ -7,7 +7,7 @@
     "equipment": [
       "stove"
     ],
-    "img": "otvarnaya-grechka.svg",
+    "img": "otvarnaya-grechka.webp",
     "prostoSlug": "otvarnaya-grechka",
     "items": [
       {
@@ -32,7 +32,7 @@
     "equipment": [
       "stove"
     ],
-    "img": "grechka-s-tushenkoy.svg",
+    "img": "grechka-s-tushenkoy.webp",
     "items": [
       {
         "product": "grechka",
@@ -60,7 +60,7 @@
     "equipment": [
       "stove"
     ],
-    "img": "yaichnitsa-s-pomidorami-i-zelenyu.svg",
+    "img": "yaichnitsa-s-pomidorami-i-zelenyu.webp",
     "prostoSlug": "yaichnitsa-s-pomidorami-i-zelenyu",
     "items": [
       {
@@ -97,7 +97,7 @@
     "equipment": [
       "stove"
     ],
-    "img": "kartofelnoe-pyure.svg",
+    "img": "kartofelnoe-pyure.webp",
     "prostoSlug": "kartofelnoe-pyure",
     "items": [
       {
@@ -124,7 +124,7 @@
     "servings": 2,
     "difficulty": "easy",
     "equipment": [],
-    "img": "salat-iz-pomidorov-ogurtsov-i-zeleni.svg",
+    "img": "salat-iz-pomidorov-ogurtsov-i-zeleni.webp",
     "prostoSlug": "salat-iz-pomidorov-ogurtsov-i-zeleni",
     "items": [
       {
@@ -157,7 +157,7 @@
     "equipment": [
       "stove"
     ],
-    "img": "goryachie-buterbrody-s-syrom-i-vetchinoy.svg",
+    "img": "goryachie-buterbrody-s-syrom-i-vetchinoy.webp",
     "prostoSlug": "goryachie-buterbrody-s-syrom-i-vetchinoy",
     "items": [
       {
@@ -184,7 +184,7 @@
     "servings": 1,
     "difficulty": "easy",
     "equipment": [],
-    "img": "zapechyonnye-ovsyanye-hlopya-granola-s-yogurtom-i-bananom.svg",
+    "img": "zapechyonnye-ovsyanye-hlopya-granola-s-yogurtom-i-bananom.webp",
     "prostoSlug": "zapechyonnye-ovsyanye-hlopya-granola-s-yogurtom-i-bananom",
     "items": [
       {
@@ -209,7 +209,7 @@
     "equipment": [
       "stove"
     ],
-    "img": "kompot-iz-yablok-izyuma-i-kuragi.svg",
+    "img": "kompot-iz-yablok-izyuma-i-kuragi.webp",
     "prostoSlug": "kompot-iz-yablok-izyuma-i-kuragi",
     "items": [
       {
@@ -234,7 +234,7 @@
     "equipment": [
       "stove"
     ],
-    "img": "oladi.svg",
+    "img": "oladi.webp",
     "prostoSlug": "oladi",
     "items": [
       {
@@ -275,7 +275,7 @@
     "equipment": [
       "stove"
     ],
-    "img": "kurinyy-bulon-s-yaytsom.svg",
+    "img": "kurinyy-bulon-s-yaytsom.webp",
     "prostoSlug": "kurinyy-bulon-s-yaytsom",
     "items": [
       {
@@ -312,7 +312,7 @@
     "equipment": [
       "stove"
     ],
-    "img": "kurinyy-sup-s-lapshoy.svg",
+    "img": "kurinyy-sup-s-lapshoy.webp",
     "prostoSlug": "kurinyy-sup-s-lapshoy",
     "items": [
       {
@@ -361,7 +361,7 @@
     "equipment": [
       "stove"
     ],
-    "img": "makarony-na-slivkah.svg",
+    "img": "makarony-na-slivkah.webp",
     "prostoSlug": "makarony-na-slivkah",
     "items": [
       {
@@ -407,7 +407,7 @@
       "stove",
       "fridge"
     ],
-    "img": "kotlety.svg",
+    "img": "kotlety.webp",
     "prostoSlug": "kotlety",
     "items": [
       {
@@ -456,7 +456,7 @@
     "equipment": [
       "stove"
     ],
-    "img": "ris-s-ovoschami-i-soevym-sousom.svg",
+    "img": "ris-s-ovoschami-i-soevym-sousom.webp",
     "prostoSlug": "ris-s-ovoschami-i-soevym-sousom",
     "items": [
       {
@@ -493,7 +493,7 @@
     "equipment": [
       "oven"
     ],
-    "img": "rybnye-palochki.svg",
+    "img": "rybnye-palochki.webp",
     "prostoSlug": "rybnye-palochki",
     "items": [
       {
@@ -538,7 +538,7 @@
     "equipment": [
       "oven"
     ],
-    "img": "zapechyonnye-kurinye-nozhki-v-spetsiyah.svg",
+    "img": "zapechyonnye-kurinye-nozhki-v-spetsiyah.webp",
     "prostoSlug": "zapechyonnye-kurinye-nozhki-v-spetsiyah",
     "items": [
       {
@@ -579,7 +579,7 @@
     "equipment": [
       "oven"
     ],
-    "img": "sharlotka-s-yablokami.svg",
+    "img": "sharlotka-s-yablokami.webp",
     "prostoSlug": "sharlotka-s-yablokami",
     "items": [
       {
@@ -612,7 +612,7 @@
     "equipment": [
       "stove"
     ],
-    "img": "makarony-s-tushenkoy.svg",
+    "img": "makarony-s-tushenkoy.webp",
     "items": [
       {
         "product": "makarony",
@@ -640,7 +640,7 @@
     "equipment": [
       "stove"
     ],
-    "img": "chay-s-imbiryom-i-myodom.svg",
+    "img": "chay-s-imbiryom-i-myodom.webp",
     "prostoSlug": "chay-s-imbiryom-i-myodom",
     "items": [
       {
@@ -671,7 +671,7 @@
     "servings": 2,
     "difficulty": "easy",
     "equipment": [],
-    "img": "desert-iz-pechenya-yogurta-i-fruktov.svg",
+    "img": "desert-iz-pechenya-yogurta-i-fruktov.webp",
     "prostoSlug": "desert-iz-pechenya-yogurta-i-fruktov",
     "items": [
       {
@@ -702,7 +702,7 @@
     "servings": 2,
     "difficulty": "easy",
     "equipment": [],
-    "img": "fruktovyy-salat-s-yogurtom.svg",
+    "img": "fruktovyy-salat-s-yogurtom.webp",
     "prostoSlug": "fruktovyy-salat-s-yogurtom",
     "items": [
       {
@@ -745,7 +745,7 @@
     "servings": 5,
     "difficulty": "easy",
     "equipment": [],
-    "img": "limonad-iz-limona-i-myaty.svg",
+    "img": "limonad-iz-limona-i-myaty.webp",
     "prostoSlug": "limonad-iz-limona-i-myaty",
     "items": [
       {
@@ -774,7 +774,7 @@
     "equipment": [
       "stove"
     ],
-    "img": "gulyash-iz-govyadiny-s-podlivoy.svg",
+    "img": "gulyash-iz-govyadiny-s-podlivoy.webp",
     "prostoSlug": "gulyash-iz-govyadiny-s-podlivoy",
     "items": [
       {
@@ -815,7 +815,7 @@
     "equipment": [
       "oven"
     ],
-    "img": "zapechennoe-rybnoe-file-s-pomidorami-i-syrom.svg",
+    "img": "zapechennoe-rybnoe-file-s-pomidorami-i-syrom.webp",
     "prostoSlug": "zapechennoe-rybnoe-file-s-pomidorami-i-syrom",
     "items": [
       {
@@ -856,7 +856,7 @@
     "equipment": [
       "oven"
     ],
-    "img": "rybnaya-zapekanka-s-syrom-i-slivkami.svg",
+    "img": "rybnaya-zapekanka-s-syrom-i-slivkami.webp",
     "prostoSlug": "rybnaya-zapekanka-s-syrom-i-slivkami",
     "items": [
       {
@@ -905,7 +905,7 @@
     "equipment": [
       "stove"
     ],
-    "img": "salat-s-kuritsey.svg",
+    "img": "salat-s-kuritsey.webp",
     "prostoSlug": "salat-s-kuritsey",
     "items": [
       {
@@ -966,7 +966,7 @@
     "equipment": [
       "oven"
     ],
-    "img": "salat-s-zapechyonnymi-ovoschami.svg",
+    "img": "salat-s-zapechyonnymi-ovoschami.webp",
     "prostoSlug": "salat-s-zapechyonnymi-ovoschami",
     "items": [
       {
@@ -1020,7 +1020,7 @@
       "oven",
       "microwave"
     ],
-    "img": "pitstsa-s-vetchinoy-i-gribami.svg",
+    "img": "pitstsa-s-vetchinoy-i-gribami.webp",
     "prostoSlug": "pitstsa-s-vetchinoy-i-gribami",
     "items": [
       {
@@ -1074,7 +1074,7 @@
       "oven",
       "stove"
     ],
-    "img": "tykvennyy-krem-sup.svg",
+    "img": "tykvennyy-krem-sup.webp",
     "prostoSlug": "tykvennyy-krem-sup",
     "items": [
       {
@@ -1115,7 +1115,7 @@
     "equipment": [
       "multicooker"
     ],
-    "img": "plov-v-multivarke.svg",
+    "img": "plov-v-multivarke.webp",
     "prostoSlug": "plov-v-multivarke",
     "items": [
       {
@@ -1161,7 +1161,7 @@
       "stove",
       "oven"
     ],
-    "img": "pirog-s-kuritsey-i-brokkoli.svg",
+    "img": "pirog-s-kuritsey-i-brokkoli.webp",
     "prostoSlug": "pirog-s-kuritsey-i-brokkoli",
     "items": [
       {
@@ -1215,7 +1215,7 @@
       "microwave",
       "fridge"
     ],
-    "img": "sladkiy-pirog-s-myagkoy-kremovoy-nachinkoy.svg",
+    "img": "sladkiy-pirog-s-myagkoy-kremovoy-nachinkoy.webp",
     "prostoSlug": "sladkiy-pirog-s-myagkoy-kremovoy-nachinkoy",
     "items": [
       {

@@ -1,9 +1,20 @@
 import { useMemo, useState } from 'react'
+import { Button } from 'react-aria-components'
+import { Tip } from '../ui/Controls'
 import { t } from '../data'
-import { HELP_LABEL, inPeriod, report, STEP_LABEL, STEPS, toCsv } from '../domain/diary'
+import {
+  HELP_LABEL,
+  inPeriod,
+  report,
+  STEP_LABEL,
+  STEPS,
+  toCsv,
+  type DiaryEntry,
+} from '../domain/diary'
 import { useStore } from '../state'
 import { Screen } from '../ui/Screen'
-import { IconPrint } from '../ui/Icons'
+import { DateField } from '../ui/DateField'
+import { IconBook, IconDownload, IconPrint, IconUndo, IconX } from '../ui/Icons'
 
 const pct = (x: number) => `${Math.round(x * 100)} %`
 const ruDate = (iso: string) => iso.split('-').reverse().join('.')
@@ -19,6 +30,7 @@ export function Diary() {
   const [[from, to], setPeriod] = useState(monthBounds)
   // Имя только для печати: не сохраняется ни в хранилище, ни в ссылке.
   const [name, setName] = useState('')
+  const [removed, setRemoved] = useState<{ index: number; entry: DiaryEntry } | null>(null)
   const entries = useMemo(() => inPeriod(state.diary, from, to), [state.diary, from, to])
   const r = report(entries)
 
@@ -36,28 +48,32 @@ export function Diary() {
 
   return (
     <Screen title={t('diary.title')} back="" curator>
-      <p className="no-print">{t('diary.intro')}</p>
+      <p className="lead no-print">{t('diary.intro')}</p>
 
       {state.diary.length === 0 ? (
-        <p className="callout">{t('diary.empty')}</p>
+        <section className="empty-state">
+          <span className="empty-icon" aria-hidden="true">
+            <IconBook />
+          </span>
+          <p>{t('diary.empty')}</p>
+        </section>
       ) : (
         <>
           <section className="card no-print" aria-labelledby="period">
             <h2 id="period">{t('report.period')}</h2>
-            <div className="btn-row">
-              <label className="field">
-                {t('report.from')}
-                <input type="date" value={from} onChange={(e) => setPeriod([e.target.value, to])} />
-              </label>
-              <label className="field">
-                {t('report.to')}
-                <input type="date" value={to} onChange={(e) => setPeriod([from, e.target.value])} />
-              </label>
+            <div className="period-grid">
+              <DateField
+                label={t('report.from')}
+                value={from}
+                onChange={(v) => setPeriod([v, to])}
+              />
+              <DateField label={t('report.to')} value={to} onChange={(v) => setPeriod([from, v])} />
             </div>
             <label className="field">
               {t('report.name')}
               <input
                 type="text"
+                name="report-name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 autoComplete="off"
@@ -68,32 +84,44 @@ export function Diary() {
           <section aria-labelledby="report" data-testid="report">
             <h2 id="report">{t('report.heading')}</h2>
             {name && <p>{t('report.for', { name })}</p>}
-            <p>{t('report.dates', { from: ruDate(from), to: ruDate(to) })}</p>
-            <p>
-              <strong>{t('report.trips', { n: r.trips })}</strong>
-              <br />
-              <strong>{t('report.selfShare', { share: pct(r.selfShare) })}</strong>
-            </p>
+            <p className="hint">{t('report.dates', { from: ruDate(from), to: ruDate(to) })}</p>
+            <div className="stat-tiles">
+              <p className="stat-tile">
+                <span className="value" aria-hidden="true">
+                  {r.trips}
+                </span>
+                <span className="label" aria-hidden="true">
+                  {t('report.tripsLabel')}
+                </span>
+                <span className="visually-hidden">{t('report.trips', { n: r.trips })}</span>
+              </p>
+              <p className="stat-tile">
+                <span className="value" aria-hidden="true">
+                  {pct(r.selfShare)}
+                </span>
+                <span className="label" aria-hidden="true">
+                  {t('report.selfLabel')}
+                </span>
+                <span className="visually-hidden">
+                  {t('report.selfShare', { share: pct(r.selfShare) })}
+                </span>
+              </p>
+            </div>
 
             {r.byWeek.length > 0 && (
               <>
                 <h3>{t('report.byWeek')}</h3>
-                <ul className="product-list">
+                <ul className="week-list card">
                   {r.byWeek.map((w) => (
-                    <li key={w.week} className="card" style={{ padding: '0.6rem 0.8rem' }}>
-                      <div>
+                    <li key={w.week} className="week-row">
+                      <span>
                         {t('report.week', { date: ruDate(w.week) })},{' '}
                         {t('report.weekTrips', { n: w.trips })}
-                      </div>
-                      <div
-                        className="meter"
-                        aria-label={pct(w.selfShare)}
-                        role="img"
-                        style={{ marginTop: '0.3rem' }}
-                      >
+                      </span>
+                      <strong>{pct(w.selfShare)}</strong>
+                      <div className="meter" aria-label={pct(w.selfShare)} role="img">
                         <span style={{ width: pct(w.selfShare).replace(' ', '') }} />
                       </div>
-                      <div className="note">{pct(w.selfShare)}</div>
                     </li>
                   ))}
                 </ul>
@@ -101,35 +129,32 @@ export function Diary() {
             )}
 
             <h3>{t('report.byStep')}</h3>
-            <table style={{ borderCollapse: 'collapse', width: '100%', marginBottom: '1rem' }}>
-              <thead>
-                <tr>
-                  <th scope="col" style={{ textAlign: 'left' }} />
-                  {(['self', 'hint', 'help'] as const).map((h) => (
-                    <th key={h} scope="col" style={{ textAlign: 'right', padding: '0.3rem' }}>
-                      {HELP_LABEL[h]}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {STEPS.map((s) => (
-                  <tr key={s} style={{ borderTop: '1px solid var(--line)' }}>
-                    <th
-                      scope="row"
-                      style={{ textAlign: 'left', padding: '0.3rem', fontWeight: 600 }}
-                    >
-                      {STEP_LABEL[s]}
+            <div className="table-wrap">
+              <table className="report-table">
+                <thead>
+                  <tr>
+                    <th scope="col">
+                      <span className="visually-hidden">{t('report.byStep')}</span>
                     </th>
                     {(['self', 'hint', 'help'] as const).map((h) => (
-                      <td key={h} style={{ textAlign: 'right', padding: '0.3rem' }}>
-                        {r.byStep[s][h]}
-                      </td>
+                      <th key={h} scope="col">
+                        {HELP_LABEL[h]}
+                      </th>
                     ))}
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {STEPS.map((s) => (
+                    <tr key={s}>
+                      <th scope="row">{STEP_LABEL[s]}</th>
+                      {(['self', 'hint', 'help'] as const).map((h) => (
+                        <td key={h}>{r.byStep[s][h]}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
             <p className="note">{t('report.note')}</p>
           </section>
 
@@ -139,28 +164,55 @@ export function Diary() {
               {t('report.print')}
             </button>
             <button type="button" className="btn" onClick={download}>
+              <IconDownload />
               {t('report.csv')}
             </button>
           </div>
 
-          <ul className="product-list no-print" style={{ marginTop: '1.5rem' }}>
+          <div role="status" className="undo-row no-print">
+            {removed && (
+              <>
+                <span>{t('diary.removed')}</span>
+                <button
+                  type="button"
+                  className="btn btn-secondary"
+                  onClick={() => {
+                    dispatch({ type: 'insertDiary', ...removed })
+                    setRemoved(null)
+                  }}
+                >
+                  <IconUndo />
+                  {t('diary.undo')}
+                </button>
+              </>
+            )}
+          </div>
+
+          <ul className="entry-list no-print">
             {state.diary.map((e, i) => (
-              <li key={`${e.date}-${i}`} className="card">
-                <strong>{ruDate(e.date)}</strong>
-                <ul>
+              <li key={`${e.date}-${i}`} className="entry">
+                <div className="entry-head">
+                  <strong>{ruDate(e.date)}</strong>
+                  <Tip text={t('diary.remove')}>
+                    <Button
+                      className="btn btn-quiet btn-icon btn-remove"
+                      aria-label={t('diary.removeEntry', { date: ruDate(e.date) })}
+                      onPress={() => {
+                        setRemoved({ index: i, entry: e })
+                        dispatch({ type: 'removeDiary', index: i })
+                      }}
+                    >
+                      <IconX />
+                    </Button>
+                  </Tip>
+                </div>
+                <ul className="entry-steps">
                   {STEPS.filter((s) => e.steps[s]).map((s) => (
-                    <li key={s}>
+                    <li key={s} className={`h-${e.steps[s]}`}>
                       {STEP_LABEL[s]}: {HELP_LABEL[e.steps[s]!]}
                     </li>
                   ))}
                 </ul>
-                <button
-                  type="button"
-                  className="btn btn-quiet"
-                  onClick={() => dispatch({ type: 'removeDiary', index: i })}
-                >
-                  {t('diary.remove')}
-                </button>
               </li>
             ))}
           </ul>

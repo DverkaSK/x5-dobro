@@ -8,6 +8,8 @@ import dishesJson from '../../data/dishes.json'
 import regionsJson from '../../data/regions.json'
 import pricesMetaJson from '../../data/prices-meta.json'
 import textsJson from '../../data/texts.json'
+import photoCreditsJson from '../../data/photo-credits.json'
+import productCreditsJson from '../../data/product-credits.json'
 import chainsJson from '../../data/chains.json'
 import pricesCsv from '../../data/prices.csv?raw'
 import type { Chains, Department, Dish, PricesMeta, Product, Region } from './schema'
@@ -83,5 +85,19 @@ export const imgUrl = {
   product: (p: Product) => `./img/products/${p.img}`,
   dish: (d: Dish) => `./img/dishes/${d.img}`,
 }
+
+export interface PhotoCredit {
+  title?: string
+  author: string
+  license: string
+  licenseUrl?: string
+  source?: string
+}
+
+/** Авторы и лицензии фото блюд (data/photo-credits.json). Ключ — id блюда. */
+export const photoCredits = photoCreditsJson as Record<string, PhotoCredit>
+
+/** Авторы и лицензии фото продуктов (data/product-credits.json). Ключ — id товара. */
+export const productCredits = productCreditsJson as Record<string, PhotoCredit>
 
 export const prostoUrl = (slug: string) => `https://prosto.food.ru/recipes/${slug}/`

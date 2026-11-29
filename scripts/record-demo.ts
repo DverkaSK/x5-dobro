@@ -15,6 +15,18 @@ const VIEW = { width: 390, height: 844 }
 
 mkdirSync(OUT, { recursive: true })
 const pause = (p: Page, ms = 900) => p.waitForTimeout(ms)
+/** Город для кадра «Где купить»: npx tsx scripts/record-demo.ts адрес город */
+const CITY = process.argv[3] ?? 'Москва Профсоюзная'
+
+/** Поиск магазина и выбор первого, где сертификат принимают. */
+async function pickStore(p: Page) {
+  const search = p.getByRole('searchbox', { name: 'Город и улица' })
+  await search.fill(CITY)
+  await search.press('Enter')
+  await pause(p, 2500)
+  await p.locator('.store-row', { hasText: 'Сертификат принимают' }).first().click()
+  await pause(p, 1500)
+}
 
 async function shot(p: Page, name: string, full = false) {
   await pause(p, 400)
@@ -47,12 +59,37 @@ const browser = await chromium.launch()
   await shot(p, '07-kassa')
   await p.getByRole('button', { name: 'Показать кассиру' }).click()
   await shot(p, '08-kartochka-kassira')
+  await p.goto(BASE + '#/stores')
+  await pickStore(p)
+  await p.evaluate(() => window.scrollTo(0, 0))
+  await shot(p, '11-gde-kupit')
   await p.goto(BASE + '#/demo/curator')
   await p.waitForURL(/#\/curator/)
   await shot(p, '09-kurator', true)
   await p.goto(BASE + '#/demo/report')
   await p.waitForURL(/#\/diary/)
   await shot(p, '10-otchet-dnevnika', true)
+  await ctx.close()
+}
+
+// Компьютер: боковая панель, вторая колонка, карта рядом со списком.
+{
+  const ctx = await browser.newContext({
+    viewport: { width: 1440, height: 900 },
+    deviceScaleFactor: 1,
+    locale: 'ru-RU',
+  })
+  const p = await ctx.newPage()
+  await p.goto(BASE + '#/demo')
+  await p.waitForURL(/#\/plan/)
+  await p.goto(BASE + '#/')
+  await shot(p, '12-kompyuter-glavnaya')
+  await p.goto(BASE + '#/plan')
+  await shot(p, '13-kompyuter-spisok')
+  await p.goto(BASE + '#/stores')
+  await pickStore(p)
+  await p.evaluate(() => window.scrollTo(0, 0))
+  await shot(p, '14-kompyuter-gde-kupit')
   await ctx.close()
 }
 
@@ -67,7 +104,7 @@ const browser = await chromium.launch()
   const p = await ctx.newPage()
   await p.goto(BASE + '#/')
   await pause(p, 1500)
-  await p.getByRole('link', { name: /Что приготовить/ }).click()
+  await p.getByRole('link', { name: 'Выбрать блюда' }).click()
   await pause(p)
   await p.getByRole('link', { name: /Гречка с тушёнкой/ }).click()
   await pause(p, 1500)
@@ -79,13 +116,14 @@ const browser = await chromium.launch()
   await pause(p)
   await p.getByRole('link', { name: 'Перейти к списку' }).click()
   await pause(p)
-  await p.getByRole('radio', { name: 'Пятёрочка' }).click()
+  await p.getByRole('radio', { name: 'Пятёрочка' }).locator('xpath=ancestor::label[1]').click()
   await pause(p, 600)
-  await p.getByRole('radio', { name: '2 000 ₽' }).click()
+  await p.getByRole('radio', { name: '2 000 ₽' }).locator('xpath=ancestor::label[1]').click()
   await pause(p, 2000)
   await p.getByRole('link', { name: 'Я в магазине' }).click()
   await pause(p)
-  await p.getByRole('button', { name: 'Да, магазин подходит' }).click()
+  await pickStore(p)
+  await p.getByRole('button', { name: 'Иду в этот магазин' }).click()
   await pause(p, 1500)
   for (let i = 0; i < 2; i++) {
     await p.getByRole('button', { name: 'Взял' }).click()
@@ -109,10 +147,14 @@ const browser = await chromium.launch()
   await p.getByRole('button', { name: 'Закрыть' }).click()
   await p.getByRole('button', { name: 'Сертификат не приняли' }).click()
   await pause(p, 1500)
-  await p.getByRole('button', { name: 'Покупка готова' }).click()
+  await p.getByRole('button', { name: 'Оплата прошла' }).click()
   await pause(p)
   for (const step of ['Выбрать блюдо', 'Собрать корзину', 'Оплатить на кассе']) {
-    await p.getByRole('radiogroup', { name: step }).getByRole('radio', { name: 'Сам' }).click()
+    await p
+      .getByRole('radiogroup', { name: step })
+      .getByRole('radio', { name: 'Сам' })
+      .locator('xpath=ancestor::label[1]')
+      .click()
     await pause(p, 400)
   }
   await p.getByRole('button', { name: 'Сохранить в дневник' }).click()

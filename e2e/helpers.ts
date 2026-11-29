@@ -18,13 +18,13 @@ export async function preparePlan(
   await page.goto('#/plan')
   const change = page.getByRole('button', { name: 'Изменить' })
   if (await change.isVisible()) await change.click()
-  await page.getByRole('radio', { name: chain }).click()
-  await page.getByRole('radio', { name: budget }).click()
+  await page.getByRole('radio', { name: chain }).locator('xpath=ancestor::label[1]').click()
+  await page.getByRole('radio', { name: budget }).locator('xpath=ancestor::label[1]').click()
 }
 
 export async function startShop(page: Page) {
   await page.goto('#/shop')
-  const ok = page.getByRole('button', { name: 'Да, магазин подходит' })
+  const ok = page.getByRole('button', { name: 'Я уже в магазине' })
   await ok.or(page.locator('#item-name')).first().waitFor()
   if (await ok.isVisible()) await ok.click()
 }

@@ -21,6 +21,8 @@ export interface Plan {
   subs: Record<string, string>
   /** На сколько походов делить (только «Пятёрочка»). */
   trips: number
+  /** Человек сам переложил товар в поход: id → номер похода с нуля. Необязательно — старые планы без него. */
+  tripOf?: Record<string, number>
 }
 
 export interface Line {

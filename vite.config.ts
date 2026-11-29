@@ -7,12 +7,17 @@ import { VitePWA } from 'vite-plugin-pwa'
 // Маршруты — через hash (#/...), поэтому серверу не нужны правила для SPA.
 export default defineConfig({
   base: './',
+  build: {
+    // Основной файл ≈190 КБ в gzip: React и React Aria (доступные контролы). Он кешируется
+    // для работы без сети; карта, куратор, отчёт и печать вынесены в отдельные файлы.
+    chunkSizeWarningLimit: 800,
+  },
   plugins: [
     react(),
     VitePWA({
       registerType: 'prompt',
       injectRegister: false,
-      includeAssets: ['favicon.svg', 'img/**/*.svg'],
+      includeAssets: ['favicon.svg', 'img/**/*.{svg,webp}'],
       manifest: {
         name: 'Ясная покупка',
         short_name: 'Ясная покупка',
@@ -21,18 +26,33 @@ export default defineConfig({
         start_url: './',
         scope: './',
         display: 'standalone',
-        background_color: '#f2f5f3',
-        theme_color: '#1f6f43',
+        background_color: '#eef1f5',
+        theme_color: '#eef1f5',
         icons: [
           { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },
-          { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          {
+            src: 'icon-maskable-512.png',
+            sizes: '512x512',
+            type: 'image/png',
+            purpose: 'maskable',
+          },
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,webp,woff2}'],
+        // Картинки Telegram-бота приложению офлайн не нужны.
+        globIgnores: ['tg/**'],
         navigateFallback: 'index.html',
         cleanupOutdatedCaches: true,
+        // Магазины (около 1 МБ) не грузим заранее: только когда человек открыл «Где купить».
+        runtimeCaching: [
+          {
+            urlPattern: ({ url }) => url.pathname.endsWith('/data/stores.json'),
+            handler: 'StaleWhileRevalidate',
+            options: { cacheName: 'stores' },
+          },
+        ],
       },
     }),
   ],

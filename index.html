@@ -3,8 +3,40 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#1f6f43" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#eef1f5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1318" media="(prefers-color-scheme: dark)" />
+    <script>
+      // Открыли в Telegram (Mini App) — подключаем скрипт Telegram. В обычном браузере его нет: чужих запросов нет.
+      ;(function () {
+        var inTg = /tgWebApp(Data|Version|Platform)=/.test(location.hash)
+        try {
+          inTg = inTg || !!sessionStorage.getItem('__telegram__initParams')
+        } catch (e) {}
+        if (inTg)
+          document.write('<script src="https://telegram.org/js/telegram-web-app.js?59"><\/script>')
+      })()
+    </script>
+    <script>
+      // Тема до первой отрисовки, чтобы экран не мигал светлым. Выбор — в настройках, по умолчанию как в телефоне.
+      ;(function () {
+        var theme = 'system'
+        try {
+          theme =
+            JSON.parse(localStorage.getItem('yasnaya-pokupka:settings') || '{}').theme || 'system'
+        } catch (e) {}
+        var tgApp = window.Telegram && window.Telegram.WebApp
+        if (theme !== 'light' && theme !== 'dark')
+          theme =
+            tgApp && tgApp.platform !== 'unknown'
+              ? tgApp.colorScheme
+              : matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light'
+        document.documentElement.dataset.theme = theme
+      })()
+    </script>
     <meta
       name="description"
       content="Ясная покупка: выберите блюдо, получите список покупок под продуктовый сертификат и пройдите магазин шаг за шагом."
