@@ -90,7 +90,7 @@ export default {
       // /start и любое другое сообщение — приветствие с баннером.
       const sent = await send(env, 'sendPhoto', {
         chat_id,
-        photo: `${APP_URL}tg/banner.png`,
+        photo: `${APP_URL}tg/welcome.png`,
         caption: BOT_TEXTS.welcome,
         parse_mode: 'HTML',
         reply_markup: keyboard,

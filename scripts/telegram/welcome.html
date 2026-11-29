@@ -1,0 +1,173 @@
+<!doctype html>
+<!--
+  Картинка приветствия после «Запустить» (над текстом с кнопками).
+  Баннер «Что умеет этот бот?» (banner.html) показывает весь маршрут, а приветствие — первый шаг:
+  «Что приготовим?» и блюда, с которых можно начать. Жёлтый — цвет кассы и главного действия в мире «Маршрут».
+  Рисуется скриптом scripts/telegram/render-assets.ts в 1280×720.
+-->
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: Golos;
+        font-weight: 400;
+        src: url('../../node_modules/@fontsource/golos-text/files/golos-text-cyrillic-400-normal.woff2');
+      }
+      @font-face {
+        font-family: Golos;
+        font-weight: 700;
+        src: url('../../node_modules/@fontsource/golos-text/files/golos-text-cyrillic-700-normal.woff2');
+      }
+      html,
+      body {
+        margin: 0;
+      }
+      .welcome {
+        position: relative;
+        width: 640px;
+        height: 360px;
+        overflow: hidden;
+        background: #ffd84d;
+        color: #161a22;
+        font-family: Golos, sans-serif;
+      }
+      /* Синяя линия маршрута входит слева — продолжение баннера «Что умеет этот бот?». */
+      .line {
+        position: absolute;
+        left: 40px;
+        top: 0;
+        width: 6px;
+        height: 62px;
+        border-radius: 0 0 3px 3px;
+        background: #1f4fd6;
+      }
+      .step {
+        position: absolute;
+        left: 28px;
+        top: 52px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 18px;
+        font-weight: 700;
+        color: #1f4fd6;
+      }
+      .step .dot {
+        box-sizing: border-box;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: #ffd84d;
+        border: 6px solid #1f4fd6;
+      }
+      h1 {
+        position: absolute;
+        left: 40px;
+        top: 100px;
+        width: 250px;
+        margin: 0;
+        font-size: 38px;
+        line-height: 1.06;
+        letter-spacing: -0.02em;
+        font-weight: 700;
+      }
+      .sub {
+        position: absolute;
+        left: 40px;
+        top: 206px;
+        width: 236px;
+        margin: 0;
+        font-size: 17px;
+        line-height: 1.35;
+        color: #3a3520;
+      }
+      /* Блюда на белых тарелках. */
+      .dish {
+        position: absolute;
+        margin: 0;
+        text-align: center;
+      }
+      .plate {
+        position: relative;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: 0 10px 0 rgb(22 26 34 / 0.08);
+      }
+      .plate img {
+        position: absolute;
+        inset: 4%;
+        width: 92%;
+        height: 92%;
+        object-fit: contain;
+      }
+      .dish figcaption {
+        display: inline-block;
+        margin-top: -14px;
+        position: relative;
+        padding: 5px 12px;
+        border-radius: 10px;
+        background: #1f4fd6;
+        color: #fff;
+        font-size: 16px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .dish figcaption {
+        position: absolute;
+        left: 50%;
+        bottom: -14px;
+        transform: translateX(-50%);
+      }
+      .big {
+        left: 286px;
+        top: 26px;
+      }
+      .big .plate {
+        width: 196px;
+        height: 196px;
+      }
+      .top {
+        left: 500px;
+        top: 26px;
+      }
+      .top .plate {
+        width: 116px;
+        height: 116px;
+      }
+      .low {
+        left: 494px;
+        top: 192px;
+      }
+      .low .plate {
+        width: 128px;
+        height: 128px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="welcome" id="welcome">
+      <span class="line"></span>
+      <div class="step"><span class="dot"></span>Шаг 1</div>
+      <h1>Что приготовим?</h1>
+      <p class="sub">Выберите блюдо. Список и&nbsp;сумму приложение посчитает само.</p>
+
+      <figure class="dish big">
+        <div class="plate">
+          <img src="../../public/img/dishes/grechka-s-tushenkoy.webp" alt="" />
+        </div>
+        <figcaption>Гречка с тушёнкой</figcaption>
+      </figure>
+      <figure class="dish low">
+        <div class="plate"><img src="../../public/img/dishes/oladi.webp" alt="" /></div>
+        <figcaption>Оладьи</figcaption>
+      </figure>
+      <figure class="dish top">
+        <div class="plate">
+          <img src="../../public/img/dishes/kurinyy-sup-s-lapshoy.webp" alt="" />
+        </div>
+        <figcaption>Суп с лапшой</figcaption>
+      </figure>
+    </div>
+  </body>
+</html>

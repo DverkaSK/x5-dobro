@@ -1,7 +1,8 @@
 /**
  * Картинки для Telegram-бота:
  *   public/tg/banner-640.png  — 640×360, для BotFather (/setdescriptionpic): окно «Что умеет этот бот?»;
- *   public/tg/banner.png      — 1280×720, приветствие после /start (бот отправляет по ссылке с сайта);
+ *   public/tg/welcome.png     — 1280×720, приветствие после /start (бот отправляет по ссылке с сайта):
+ *                               другая картинка — первый шаг «Что приготовим?», чтобы не повторять баннер;
  *   public/tg/avatar.png      — 640×640, аватарка бота (/setuserpic). Telegram обрезает её кругом,
  *                               поэтому знак уменьшен и стоит по центру синего квадрата.
  * Запуск: npx tsx scripts/telegram/render-assets.ts
@@ -20,9 +21,9 @@ await page.evaluate(() => document.fonts.ready)
 await page.locator('#banner').screenshot({ path: out('banner-640.png') })
 
 const hi = await browser.newPage({ viewport: { width: 640, height: 360 }, deviceScaleFactor: 2 })
-await hi.goto(pathToFileURL(resolve('scripts/telegram/banner.html')).href)
+await hi.goto(pathToFileURL(resolve('scripts/telegram/welcome.html')).href)
 await hi.evaluate(() => document.fonts.ready)
-await hi.locator('#banner').screenshot({ path: out('banner.png') })
+await hi.locator('#welcome').screenshot({ path: out('welcome.png') })
 
 // Аватарка: синий квадрат во весь кадр, корзинка в безопасном круге.
 const logo = readFileSync('public/favicon.svg', 'utf8')
@@ -38,4 +39,4 @@ await avatar.setContent(
 await avatar.screenshot({ path: out('avatar.png') })
 
 await browser.close()
-console.log('Готово: public/tg/banner-640.png, banner.png, avatar.png')
+console.log('Готово: public/tg/banner-640.png, welcome.png, avatar.png')
