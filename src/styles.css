@@ -2919,6 +2919,10 @@ ol.prose-block li + li {
 :root[data-font='xlarge'] .quick-tiles {
   grid-template-columns: minmax(0, 1fr);
 }
+/* У плиток куратора есть пояснение с длинными словами: в ряд — только если обе помещаются целиком. */
+.quick-tiles.curator-tiles {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr));
+}
 
 /* Боковая панель — только на широком экране. */
 .siderail {
