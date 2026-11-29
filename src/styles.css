@@ -652,7 +652,8 @@ h1[tabindex='-1']:focus {
   margin: 0.5rem 0 0;
 }
 .segmented .chip {
-  flex: 1 1 6rem;
+  /* Не уже подписи: если в ряд не помещаются — переносятся, текст не вылезает за рамку. */
+  flex: 1 0 auto;
   white-space: nowrap;
   padding-inline: 0.75rem;
 }
@@ -2191,6 +2192,9 @@ h1[tabindex='-1']:focus {
   margin: 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* Строки появляются, только когда кнопки собраны в один блок (см. ниже): между ними — без зазора. */
+  row-gap: 0;
+  container-type: inline-size;
 }
 .help-scale .chip {
   font-size: var(--fs-s);
@@ -2199,17 +2203,41 @@ h1[tabindex='-1']:focus {
 .help-scale .chip::before {
   display: none;
 }
+/* «Сам / С подсказкой / С помощью»: в ряд, пока «С подсказкой» помещается в треть одной строкой.
+   Иначе — один блок из трёх строк с разделителями, а не три отдельные кнопки друг под другом.
+   em здесь — размер шрифта самой группы, поэтому порог растёт вместе с крупным шрифтом. */
+@container (max-width: 22em) {
+  .help-scale .chip {
+    grid-column: 1 / -1;
+    border-radius: 0;
+    margin-top: -1.5px;
+  }
+  .help-scale .chip:first-child {
+    margin-top: 0;
+    border-radius: 1rem 1rem 0 0;
+  }
+  .help-scale .chip:last-child {
+    border-radius: 0 0 1rem 1rem;
+  }
+  .help-scale .chip[data-selected] {
+    position: relative;
+    z-index: 1;
+  }
+}
 .help-scale .help-self[data-selected] {
   background: var(--ok);
   border-color: var(--ok-text);
+  color: var(--on-solid);
 }
 .help-scale .help-hint[data-selected] {
   background: var(--warn);
   border-color: var(--warn-text);
+  color: var(--on-solid);
 }
 .help-scale .help-help[data-selected] {
   background: var(--curator);
   border-color: var(--curator-text);
+  color: var(--on-solid);
 }
 .stat-tiles {
   display: grid;
@@ -2716,6 +2744,7 @@ ol.prose-block li + li {
   padding: 0;
   margin: 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.5rem;
 }
 .demo-links {
@@ -4705,7 +4734,15 @@ ol.prose-block li + li {
 @media (max-width: 380px) {
   :root[data-font='xlarge'] .btn-row .btn {
     flex: 1 1 100%;
+  }
+  /* Кнопки с меньшими полями: «Скопировать ссылку», «Яичница с помидорами» помещаются целыми словами. */
+  :root[data-font='xlarge'] .btn {
     padding-inline: 0.75rem;
     gap: 0.4rem;
   }
+}
+/* Карточка для кассира на листе печати: крупно, но длинные слова («сертификатом») — целиком на телефоне. */
+.print-cashier {
+  font-size: min(1.5rem, 8.5vw);
+  font-weight: 700;
 }

@@ -77,7 +77,7 @@ export function Print() {
       <section className="print-sheet">
         <h2>{t('print.cashier')}</h2>
         <div className="card" style={{ border: '3px solid var(--ink)' }}>
-          <p style={{ fontSize: '1.5rem', fontWeight: 700 }}>{t('checkout.card')}</p>
+          <p className="print-cashier">{t('checkout.card')}</p>
           <p>{partial ? t('checkout.card.partial') : t('checkout.card.whole')}</p>
         </div>
         <h2>{t('print.steps')}</h2>
