@@ -118,20 +118,26 @@ export function Curator() {
             </div>
           </section>
 
-          <div className="tile-pair">
-            <a className="tile tile-curator" href={href('print')}>
-              <span className="tile-icon" aria-hidden="true">
-                <IconPrint />
-              </span>
-              <span className="tile-title">{t('curator.print')}</span>
-            </a>
-            <a className="tile tile-curator" href={href('diary')}>
-              <span className="tile-icon" aria-hidden="true">
-                <IconBook />
-              </span>
-              <span className="tile-title">{t('curator.diary')}</span>
-            </a>
-          </div>
+          <ul className="quick-tiles curator-tiles">
+            <li>
+              <a className="quick-tile tile-curator" href={href('print')}>
+                <span className="qt-icon" aria-hidden="true">
+                  <IconPrint />
+                </span>
+                <strong>{t('curator.print')}</strong>
+                <small>{t('curator.print.hint')}</small>
+              </a>
+            </li>
+            <li>
+              <a className="quick-tile tile-diary" href={href('diary')}>
+                <span className="qt-icon" aria-hidden="true">
+                  <IconBook />
+                </span>
+                <strong>{t('curator.diary')}</strong>
+                <small>{t('curator.diary.hint')}</small>
+              </a>
+            </li>
+          </ul>
         </>
       )}
     </Screen>
