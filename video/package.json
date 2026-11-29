@@ -30,9 +30,11 @@
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc",
-    "render": "remotion render YasnayaPokupka out/yasnaya-pokupka.mp4",
+    "render": "remotion render YasnayaPokupka out/raw.mp4 && python scripts/master.py",
+    "thumbnail": "remotion still Thumbnail ../docs/media/preview.jpg --scale=0.6666667 --image-format=jpeg --jpeg-quality=92",
     "shots": "cd .. && npx tsx video/scripts/capture.mts",
-    "voice": "python scripts/voice.py"
+    "voice": "cd .. && python video/scripts/voice.py",
+    "music": "cd .. && python video/scripts/music.py"
   },
   "allowScripts": {
     "esbuild": false

@@ -16,6 +16,7 @@ import {
   useVideoConfig,
 } from "remotion";
 import boxesJson from "../public/shots/boxes.json";
+import music from "./music.json";
 import timing from "./timing.json";
 
 export const C = {
@@ -55,9 +56,25 @@ export type Box = { x: number; y: number; w: number; h: number };
 export const boxes = boxesJson as Record<string, Box>;
 
 export const scenes = timing.scenes;
-/** Длина сцены в кадрах: голос + паузы. */
-export const sceneFrames = (n: number) =>
+const voiced = (n: number) =>
   Math.ceil(scenes[n - 1]!.seconds * FPS) + VOICE_DELAY + TAIL;
+/** Финал держится, пока не доиграет концовка музыки (src/music.json — scripts/music.py). */
+const END_HOLD = Math.max(
+  0,
+  Math.ceil(music.seconds * FPS) -
+    (scenes.reduce((sum, _, i) => sum + voiced(i + 1), 0) -
+      TRANSITION * (scenes.length - 1)),
+);
+/** Длина сцены в кадрах: голос + паузы (у финала — ещё и концовка музыки). */
+export const sceneFrames = (n: number) =>
+  voiced(n) + (n === scenes.length ? END_HOLD : 0);
+
+/** Кадр начала сцены n в ролике целиком (сцены перекрываются на время перехода). */
+export const sceneStart = (n: number) => {
+  let f = 0;
+  for (let i = 1; i < n; i++) f += sceneFrames(i) - TRANSITION;
+  return f;
+};
 
 /** Кадр начала фразы № i в сцене n (по паузам в записи голоса). */
 export const beat = (n: number, i: number) =>
@@ -86,24 +103,54 @@ export function useIn(
 export function Voice({ n }: { n: number }) {
   return (
     <Sequence from={VOICE_DELAY} name={`Голос ${n}`} layout="none">
-      <Audio src={staticFile(`voice/${String(n).padStart(2, "0")}.mp3`)} />
+      <Audio src={staticFile(`voice/${String(n).padStart(2, "0")}.wav`)} />
     </Sequence>
   );
 }
 
+/**
+ * Звук в кадре at. Звуки — готовые, из библиотек Kenney (CC0) и Mixkit: список и ссылки — public/sfx/SOURCES.md.
+ * Громкость задаётся относительно голоса: все файлы выровнены по пику −1 dBFS.
+ */
 export function Sfx({
   at,
   src,
-  volume = 0.5,
+  volume = 0.3,
 }: {
   at: number;
   src: string;
   volume?: number;
 }) {
   return (
-    <Sequence from={Math.max(0, at)} name={src} layout="none">
-      <Audio src={staticFile(`sfx/${src}.mp3`)} volume={volume} />
+    <Sequence from={Math.max(0, at)} name={`♪ ${src}`} layout="none">
+      <Audio src={staticFile(`sfx/${src}.wav`)} volume={volume} />
     </Sequence>
+  );
+}
+
+/** Звук, повторённый с шагом every кадров: счётчик денег, шаги. */
+export function SfxRun({
+  from,
+  to,
+  every,
+  src,
+  volume,
+}: {
+  from: number;
+  to: number;
+  every: number;
+  src: string | string[];
+  volume?: number;
+}) {
+  const list = Array.isArray(src) ? src : [src];
+  const at: number[] = [];
+  for (let f = from; f <= to; f += every) at.push(f);
+  return (
+    <>
+      {at.map((f, i) => (
+        <Sfx key={f} at={f} src={list[i % list.length]!} volume={volume} />
+      ))}
+    </>
   );
 }
 
@@ -334,7 +381,7 @@ export function Tap({
           opacity: come * gone,
         }}
       />
-      <Sfx at={at} src="tap" volume={0.35} />
+      <Sfx at={at} src="tap" volume={0.45} />
     </>
   );
 }
@@ -482,25 +529,31 @@ export function Pop({
   children,
   style,
   from = 60,
+  sound = "pop",
 }: {
   at: number;
   children: ReactNode;
   style?: CSSProperties;
   from?: number;
+  sound?: string | null;
 }) {
   const frame = useCurrentFrame();
   const p = useIn(at, { damping: 13, stiffness: 190 });
-  if (frame < at) return null;
   return (
-    <div
-      style={{
-        ...style,
-        translate: `0 ${(1 - p) * from}px`,
-        scale: String(0.85 + 0.15 * p),
-      }}
-    >
-      {children}
-    </div>
+    <>
+      {frame >= at ? (
+        <div
+          style={{
+            ...style,
+            translate: `0 ${(1 - p) * from}px`,
+            scale: String(0.85 + 0.15 * p),
+          }}
+        >
+          {children}
+        </div>
+      ) : null}
+      {sound ? <Sfx at={at} src={sound} volume={0.32} /> : null}
+    </>
   );
 }
 
@@ -523,9 +576,12 @@ export function Cutout({
 }) {
   const frame = useCurrentFrame();
   const p = useIn(at, { damping: 12, stiffness: 150 });
-  if (frame < at) return null;
+  const sound = <Sfx at={at} src="pop2" volume={0.16} />;
+  if (frame < at) return sound;
   const float = Math.sin((frame - at) / 18) * 8 * drift;
   return (
+    <>
+    {sound}
     <Img
       src={staticFile(`img/${src}.webp`)}
       style={{
@@ -541,5 +597,6 @@ export function Cutout({
         filter: "drop-shadow(0 18px 24px rgb(0 0 0 / 0.25))",
       }}
     />
+    </>
   );
 }

@@ -1,15 +1,19 @@
 /**
  * Кадры приложения для ролика: телефон 390×844, чёткость ×2.
- * По умолчанию снимает опубликованный сайт; другой адрес — переменная APP.
+ * По умолчанию снимает свежую сборку (сначала `npm run build`), открытую как будто на https://dverka.sk/ —
+ * этот адрес и попадает в ссылку и QR-код куратора. Другой живой адрес — переменная APP.
  * Запуск из корня проекта: npx tsx video/scripts/capture.mts
  * Пишет в video/public/shots/*.png. Длинные экраны снимаются целиком (для прокрутки в кадре).
  */
 import { chromium, type Page } from "@playwright/test";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 
-// Опубликованный сайт: в QR-коде и ссылке куратора — настоящий адрес.
-const BASE = process.env.APP ?? "https://dverkask.github.io/x5-dobro/";
+const DOMAIN = "https://dverka.sk/";
+const BASE = process.env.APP ?? DOMAIN;
+const DIST = resolve("dist");
+if (!process.env.APP && !existsSync(resolve(DIST, "index.html")))
+  throw new Error("Нет сборки: сначала npm run build");
 const OUT = resolve("video/public/shots");
 mkdirSync(OUT, { recursive: true });
 
@@ -28,7 +32,16 @@ async function phone(
     colorScheme: opts.dark ? "dark" : "light",
     reducedMotion: "reduce",
     locale: "ru-RU",
+    serviceWorkers: "block",
   });
+  if (!process.env.APP)
+    await ctx.route(`${DOMAIN}**`, (route) => {
+      const path = decodeURIComponent(new URL(route.request().url()).pathname);
+      const file = resolve(DIST, "." + (path === "/" ? "/index.html" : path));
+      return existsSync(file)
+        ? route.fulfill({ path: file })
+        : route.fulfill({ status: 404 });
+    });
   const page = await ctx.newPage();
   await page.addInitScript((font) => {
     localStorage.setItem("yasnaya-pokupka:settings", JSON.stringify({ font }));

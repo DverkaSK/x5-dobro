@@ -5,3 +5,9 @@ dist
 
 # Ignore the output video from Git but not videos you import into src/.
 out
+
+# Исходник музыки скачивает scripts/music.py
+music-src
+
+# Сырые записи голоса Fish Audio: обработанные лежат в public/voice
+voice-src

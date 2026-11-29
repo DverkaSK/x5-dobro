@@ -1,6 +1,7 @@
 /**
  * Сцены ролика — по сценарию video/scenario.md. Номер сцены = номер строки сценария и файла голоса.
- * Смены картинки привязаны к началам фраз в записи голоса (beat), поэтому совпадают со словами.
+ * Смены картинки привязаны к опорным словам в записи голоса (beat), поэтому совпадают со словами.
+ * Звук: всё, что появляется или нажимается, звучит (Pop, Cutout, Tap — сами; остальное — Sfx здесь).
  */
 import type { ReactNode } from "react";
 import { Img, interpolate, staticFile, useCurrentFrame } from "remotion";
@@ -11,6 +12,8 @@ import {
   Phone,
   Pop,
   Route,
+  Sfx,
+  SfxRun,
   StepTitle,
   Tap,
   Voice,
@@ -32,6 +35,9 @@ export function S1Questions() {
   return (
     <Bg color={C.blue}>
       <Voice n={1} />
+      <Sfx at={0} src="air" volume={0.3} />
+      <SfxRun from={6} to={24} every={2} src="tick" volume={0.14} />
+      <Sfx at={26} src="coins" volume={0.22} />
       <div
         style={{
           position: "absolute",
@@ -125,6 +131,15 @@ export function S2Who() {
   return (
     <Bg color={C.yellow}>
       <Voice n={2} />
+      {/* Шаги по пунктиру от дома до магазина. */}
+      <SfxRun
+        from={10}
+        to={58}
+        every={12}
+        src={["step1", "step2", "step3", "step4"]}
+        volume={0.55}
+      />
+      <Sfx at={60} src="pop" volume={0.3} />
       <div style={{ position: "absolute", left: 150, top: 220, width: 1600 }}>
         <div style={{ overflow: "hidden", paddingBottom: 10 }}>
           <div style={{ ...text(150, 800), translate: `0 ${(1 - a) * 180}px` }}>
@@ -193,6 +208,7 @@ export function S3Title() {
   return (
     <Bg color={C.white}>
       <Voice n={3} />
+      <Sfx at={0} src="chime" volume={0.3} />
       <div
         style={{
           position: "absolute",
@@ -243,7 +259,12 @@ function BigRoute({ at }: { at: number }) {
       />
       {names.map((n, i) => {
         const on = at + i * 12;
-        return <Station key={n} name={n} x={i * step} on={on} end={i === 3} />;
+        return (
+          <div key={n}>
+            <Station name={n} x={i * step} on={on} end={i === 3} />
+            <Sfx at={on} src={`note${i + 1}`} volume={0.34} />
+          </div>
+        );
       })}
     </div>
   );
@@ -339,6 +360,8 @@ export function S5Plan() {
   return (
     <Bg color={C.yellow}>
       <Voice n={5} />
+      <SfxRun from={count} to={count + 26} every={2} src="tick" volume={0.14} />
+      <Sfx at={count + 26} src="coins" volume={0.28} />
       <StepTitle n={2} title="Список" sub="Сумма видна сразу" color={C.ink} />
       <Route current={1} color={C.ink} />
       <Phone
@@ -401,6 +424,8 @@ export function S6Shop() {
       >
         <Tap box={boxes["shop.took"]!} at={took1} />
         <Tap box={boxes["shop.took"]!} at={took2} />
+        <Sfx at={took1 + 3} src="check" volume={0.2} />
+        <Sfx at={took2 + 3} src="check" volume={0.2} />
         <Tap box={{ ...boxes["shop.took"]!, x: 18 }} at={notFound} dx={0.4} />
       </Phone>
       <Chip at={notFound + 14} x={140} y={760}>
@@ -444,11 +469,13 @@ function Chip({
 /* 7. Касса: шаги и карточка для кассира на весь экран. */
 export function S7Checkout() {
   const frame = useCurrentFrame();
-  const show = beat(7, 0) + 50;
+  const show = beat(7, 1) - 4; // нажатие — на слове «карточка»
   const card = useIn(show + 8, { damping: 16, stiffness: 120 });
   return (
     <Bg color={C.ink}>
       <Voice n={7} />
+      <Sfx at={12} src="beep" volume={0.1} />
+      <Sfx at={show + 6} src="paper" volume={0.6} />
       <StepTitle n={4} title="Касса" sub="Подсказки по шагам" color={C.white} />
       <Route current={3} color={C.white} />
       <Phone shots={[{ src: "checkout", at: 0 }]}>
@@ -501,6 +528,8 @@ export function S8Access() {
   return (
     <Bg color={C.paper}>
       <Voice n={8} />
+      <Sfx at={labels[1]!.at - 10} src="whoosh3" volume={0.12} />
+      <Sfx at={labels[2]!.at - 10} src="whoosh3" volume={0.12} />
       <Phone
         shots={[{ src: "shop-1", at: 0 }]}
         x={430}
@@ -593,6 +622,15 @@ export function S9Curator() {
   return (
     <Bg color={C.white}>
       <Voice n={9} />
+      <Sfx at={diary - 2} src="whoosh2" volume={0.16} />
+      {weeks.map((w, i) => (
+        <Sfx
+          key={w.w}
+          at={diary + 10 + i * 6}
+          src={`note${i + 1}`}
+          volume={0.18}
+        />
+      ))}
       <Phone
         shots={[{ src: "curator-full", at: 0, scroll }]}
         x={interpolate(showDiary, [0, 1], [1300, 520])}
@@ -685,7 +723,7 @@ export function S10Where() {
   const chips = [
     { t: "В браузере и в Telegram", at: beat(10, 0) + 4 },
     { t: "Без регистрации", at: beat(10, 1) },
-    { t: "Даже без интернета", at: beat(10, 1) + 22 },
+    { t: "Даже без интернета", at: beat(10, 2) },
   ];
   return (
     <Bg color="#17212B">
@@ -721,6 +759,7 @@ export function S11End() {
   return (
     <Bg color={C.blue}>
       <Voice n={11} />
+      <Sfx at={0} src="chime" volume={0.24} />
       <div
         style={{
           position: "absolute",
@@ -762,33 +801,37 @@ export function S11End() {
         >
           Сам куплю продукты по сертификату
         </div>
+        {/* Только бот: белая плашка, знак Telegram в его фирменном цвете и адрес. */}
         <div
           style={{
             display: "flex",
-            gap: 40,
+            alignItems: "center",
+            gap: 22,
             marginTop: 90,
+            padding: "18px 40px 18px 22px",
+            borderRadius: 999,
+            background: C.white,
+            boxShadow: "0 24px 48px rgb(0 0 40 / 0.25)",
             opacity: links,
             translate: `0 ${(1 - links) * 30}px`,
           }}
         >
-          {[
-            "dverkask.github.io/x5-dobro",
-            "Telegram: @yasnaya_pokupka_bot",
-          ].map((l) => (
-            <div
-              key={l}
-              style={{
-                padding: "16px 30px",
-                borderRadius: 20,
-                background: "rgb(255 255 255 / 0.14)",
-                ...text(40, 700, C.white),
-              }}
-            >
-              {l}
-            </div>
-          ))}
+          <TelegramMark size={64} />
+          <span style={text(52, 800)}>@yasnaya_pokupka_bot</span>
         </div>
       </div>
     </Bg>
+  );
+}
+
+/** Знак Telegram (Simple Icons, CC0): круг фирменного цвета, самолётик — «вырезан» и берёт цвет плашки. */
+function TelegramMark({ size }: { size: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden>
+      <path
+        fill="#2AABEE"
+        d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"
+      />
+    </svg>
   );
 }
