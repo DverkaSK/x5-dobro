@@ -65,10 +65,14 @@ const browser = await chromium.launch()
   await shot(p, '11-gde-kupit')
   await p.goto(BASE + '#/demo/curator')
   await p.waitForURL(/#\/curator/)
-  await shot(p, '09-kurator', true)
+  await shot(p, '09-kurator')
   await p.goto(BASE + '#/demo/report')
   await p.waitForURL(/#\/diary/)
-  await shot(p, '10-otchet-dnevnika', true)
+  // В отчёте главное — рост по неделям: экран прокручен к нему, высота как у остальных кадров.
+  await p
+    .getByText('По неделям', { exact: true })
+    .evaluate((e) => window.scrollTo(0, e.getBoundingClientRect().top + window.scrollY - 150))
+  await shot(p, '10-otchet-dnevnika')
   await ctx.close()
 }
 

@@ -3,7 +3,9 @@
 **Сам куплю продукты по сертификату.** Приложение ведёт человека от блюда до кассы — простыми словами,
 в картинках и с озвучкой.
 
-[![Ролик «Ясная покупка» — минута о том, как это работает](docs/media/preview.jpg)](docs/media/yasnaya-pokupka.mp4)
+<p align="center">
+  <a href="docs/media/yasnaya-pokupka.mp4"><img src="docs/media/preview.jpg" width="720" alt="Ролик «Ясная покупка» — минута о том, как это работает"></a>
+</p>
 
 Для подопечных фонда «Выручаем», пожилых людей и тех, кто учит русский. Проект для конкурса X5 Tech
 «Вайбкодинг добрых дел», неофициальный: сделан в помощь фонду.
@@ -19,7 +21,7 @@
 
 ### 1. Блюдо
 
-<p>
+<p align="center">
   <img src="docs/media/01-glavnaya.png" width="240" alt="Главная: путь до кассы из четырёх станций">
   <img src="docs/media/02-katalog.png" width="240" alt="Каталог блюд в картинках и фильтр «чего нет дома»">
   <img src="docs/media/03-bludo.png" width="240" alt="Гречка с тушёнкой: фото блюда и кнопка «Добавить в список»">
@@ -30,7 +32,7 @@
 
 ### 2. Список под сертификат
 
-<p>
+<p align="center">
   <img src="docs/media/04-spisok-pod-sertifikat.png" width="240" alt="Мой список: «Хватает. Останется 1 257 ₽»">
   <img src="docs/media/11-gde-kupit.png" width="240" alt="Где купить: магазины на карте, зелёный кружок — сертификат принимают">
 </p>
@@ -41,7 +43,7 @@
 
 ### 3. В магазине
 
-<p>
+<p align="center">
   <img src="docs/media/05-v-magazine.png" width="240" alt="В магазине: один товар на экране, кнопки «Взял» и «Не нашёл»">
 </p>
 
@@ -50,7 +52,7 @@
 
 ### 4. Касса
 
-<p>
+<p align="center">
   <img src="docs/media/07-kassa.png" width="240" alt="Касса: шаги оплаты, каждый можно послушать">
   <img src="docs/media/08-kartochka-kassira.png" width="240" alt="Карточка для кассира: «Я оплачиваю продуктовым сертификатом»">
 </p>
@@ -60,9 +62,9 @@
 
 ## Куратор и дневник
 
-<p>
+<p align="center">
   <img src="docs/media/09-kurator.png" width="240" alt="Режим куратора: выбрать блюда, проверить список, передать">
-  <img src="docs/media/10-otchet-dnevnika.png" width="240" alt="Дневник самостоятельности: что получается делать самому">
+  <img src="docs/media/10-otchet-dnevnika.png" width="240" alt="Отчёт дневника: доля шагов, сделанных самому, растёт по неделям">
 </p>
 
 Куратор готовит покупку заранее и передаёт её ссылкой, QR-кодом или на бумаге. Регистрации нет, личные данные никуда не уходят.
@@ -71,7 +73,7 @@
 
 ## Для всех
 
-<p>
+<p align="center">
   <img src="docs/media/15-krupnyy-shrift.png" width="240" alt="Очень крупный шрифт в магазине">
   <img src="docs/media/16-telegram.png" width="240" alt="Приложение в Telegram в тёмной теме">
 </p>
@@ -84,7 +86,7 @@
 
 ## На компьютере
 
-<p>
+<p align="center">
   <img src="docs/media/12-kompyuter-glavnaya.png" width="420" alt="Главная на компьютере">
   <img src="docs/media/13-kompyuter-spisok.png" width="420" alt="Список на компьютере: деньги и сертификат во второй колонке">
   <img src="docs/media/14-kompyuter-gde-kupit.png" width="420" alt="Где купить на компьютере: карта рядом со списком магазинов">

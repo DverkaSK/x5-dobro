@@ -147,12 +147,7 @@ export function Video({ music }: VideoProps) {
         ])}
       </TransitionSeries>
       {whooshes.map((at, i) => (
-        <Sfx
-          key={at}
-          at={at - 2}
-          src={`whoosh${(i % 6) + 1}`}
-          volume={0.22}
-        />
+        <Sfx key={at} at={at - 2} src={`whoosh${(i % 6) + 1}`} volume={0.22} />
       ))}
       {music ? (
         <Audio

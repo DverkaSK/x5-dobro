@@ -581,22 +581,22 @@ export function Cutout({
   const float = Math.sin((frame - at) / 18) * 8 * drift;
   return (
     <>
-    {sound}
-    <Img
-      src={staticFile(`img/${src}.webp`)}
-      style={{
-        position: "absolute",
-        left: x - size / 2,
-        top: y - size / 2,
-        width: size,
-        height: size,
-        objectFit: "contain",
-        scale: String(p),
-        rotate: `${rotate * p + Math.sin((frame - at) / 30) * 3}deg`,
-        translate: `0 ${float}px`,
-        filter: "drop-shadow(0 18px 24px rgb(0 0 0 / 0.25))",
-      }}
-    />
+      {sound}
+      <Img
+        src={staticFile(`img/${src}.webp`)}
+        style={{
+          position: "absolute",
+          left: x - size / 2,
+          top: y - size / 2,
+          width: size,
+          height: size,
+          objectFit: "contain",
+          scale: String(p),
+          rotate: `${rotate * p + Math.sin((frame - at) / 30) * 3}deg`,
+          translate: `0 ${float}px`,
+          filter: "drop-shadow(0 18px 24px rgb(0 0 0 / 0.25))",
+        }}
+      />
     </>
   );
 }
