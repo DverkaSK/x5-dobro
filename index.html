@@ -8,17 +8,6 @@
     <meta name="theme-color" content="#eef1f5" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0f1318" media="(prefers-color-scheme: dark)" />
     <script>
-      // Открыли в Telegram (Mini App) — подключаем скрипт Telegram. В обычном браузере его нет: чужих запросов нет.
-      ;(function () {
-        var inTg = /tgWebApp(Data|Version|Platform)=/.test(location.hash)
-        try {
-          inTg = inTg || !!sessionStorage.getItem('__telegram__initParams')
-        } catch (e) {}
-        if (inTg)
-          document.write('<script src="https://telegram.org/js/telegram-web-app.js?59"><\/script>')
-      })()
-    </script>
-    <script>
       // Тема до первой отрисовки, чтобы экран не мигал светлым. Выбор — в настройках, по умолчанию как в телефоне.
       ;(function () {
         var theme = 'system'
@@ -26,14 +15,28 @@
           theme =
             JSON.parse(localStorage.getItem('yasnaya-pokupka:settings') || '{}').theme || 'system'
         } catch (e) {}
-        var tgApp = window.Telegram && window.Telegram.WebApp
-        if (theme !== 'light' && theme !== 'dark')
-          theme =
-            tgApp && tgApp.platform !== 'unknown'
-              ? tgApp.colorScheme
-              : matchMedia('(prefers-color-scheme: dark)').matches
-                ? 'dark'
-                : 'light'
+        // В Telegram — тема Telegram: цвет фона приходит в адресе (#tgWebAppThemeParams=…).
+        var tgBg = null
+        try {
+          var m = /tgWebAppThemeParams=([^&]*)/.exec(location.hash)
+          tgBg = m
+            ? JSON.parse(decodeURIComponent(m[1])).bg_color
+            : (JSON.parse(sessionStorage.getItem('yasnaya-pokupka:tg') || 'null') || {}).bg
+        } catch (e) {}
+        var dark = function (hex) {
+          var c = /^#?(\w\w)(\w\w)(\w\w)$/.exec(hex || '')
+          if (!c) return null
+          var r = parseInt(c[1], 16),
+            g = parseInt(c[2], 16),
+            b = parseInt(c[3], 16)
+          return Math.sqrt(0.299 * r * r + 0.587 * g * g + 0.114 * b * b) < 120
+        }
+        if (theme !== 'light' && theme !== 'dark') {
+          var d = dark(tgBg)
+          theme = (d === null ? matchMedia('(prefers-color-scheme: dark)').matches : d)
+            ? 'dark'
+            : 'light'
+        }
         document.documentElement.dataset.theme = theme
       })()
     </script>

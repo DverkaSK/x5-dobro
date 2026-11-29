@@ -652,19 +652,16 @@ h1[tabindex='-1']:focus {
   white-space: nowrap;
   padding-inline: 0.75rem;
 }
+/* Фильтры переносятся на новую строку: обрезанная у края кнопка выглядит сломанной. */
 .scroll-chips {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.5rem;
-  overflow-x: auto;
-  scrollbar-width: none;
-  margin: 0 calc(var(--gutter) * -1);
-  padding: 0.15rem var(--gutter) 0.35rem;
-}
-.scroll-chips::-webkit-scrollbar {
-  display: none;
+  padding: 0.15rem 0 0.35rem;
 }
 .scroll-chips .chip {
   flex: none;
+  white-space: nowrap;
 }
 
 /* ---------- Листы, списки, подсказки ---------- */
@@ -765,6 +762,7 @@ h1[tabindex='-1']:focus {
   text-align: center;
   gap: 0.75rem;
   padding: 2.5rem 1rem;
+  margin: 0 0 1.25rem;
   background: var(--sheet);
   border-radius: var(--r-sheet);
 }
@@ -1411,6 +1409,15 @@ h1[tabindex='-1']:focus {
   font-size: var(--fs-s);
   min-height: 2.75rem;
   padding-inline: 0.8rem;
+}
+/* Узкий экран: кнопка «Изменить» под текстом, иначе длинный регион («Нижегородская область») рвётся по буквам. */
+@media (max-width: 380px) {
+  .cert-card {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .cert-card .btn-on-dark {
+    grid-column: 1 / -1;
+  }
 }
 .setup-card h3 {
   font-size: var(--fs-m);

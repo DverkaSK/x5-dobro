@@ -1,94 +1,115 @@
 import { expect, test, type Page } from '@playwright/test'
 
-/** Заглушка Telegram.WebApp: записывает вызовы, чтобы проверить, что приложение с ними делает. */
-async function asTelegram(page: Page, startParam?: string, scheme: 'light' | 'dark' = 'dark') {
-  await page.addInitScript(
-    ({ startParam, scheme }) => {
-      const calls: string[] = []
-      const handlers: Record<string, () => void> = {}
-      ;(window as unknown as { __tg: string[] }).__tg = calls
-      const rec = (name: string) => (arg?: unknown) => {
-        calls.push(arg === undefined ? name : `${name}:${String(arg)}`)
-      }
-      ;(window as unknown as { Telegram: unknown }).Telegram = {
-        WebApp: {
-          platform: 'android',
-          version: '8.0',
-          colorScheme: scheme,
-          initDataUnsafe: { start_param: startParam },
-          isVersionAtLeast: () => true,
-          ready: rec('ready'),
-          expand: rec('expand'),
-          disableVerticalSwipes: rec('disableVerticalSwipes'),
-          setHeaderColor: rec('header'),
-          setBackgroundColor: rec('background'),
-          setBottomBarColor: rec('bottomBar'),
-          openLink: rec('openLink'),
-          openTelegramLink: rec('openTelegramLink'),
-          onEvent: (e: string, cb: () => void) => (handlers[e] = cb),
-          offEvent: () => {},
-          BackButton: {
-            show: rec('back.show'),
-            hide: rec('back.hide'),
-            onClick: (cb: () => void) =>
-              ((window as unknown as { __back: () => void }).__back = cb),
-            offClick: () => {},
-          },
-          HapticFeedback: {
-            impactOccurred: rec('haptic'),
-            notificationOccurred: rec('notify'),
-            selectionChanged: rec('select'),
-          },
-        },
-      }
-    },
-    { startParam, scheme },
-  )
+/**
+ * Запуск как из Telegram: параметры в адресе (#tgWebAppPlatform=…), команды — через TelegramWebviewProxy,
+ * как в приложениях Telegram. Заглушка записывает команды, чтобы проверить, что приложение с ними делает.
+ */
+async function openInTelegram(
+  page: Page,
+  {
+    path = './',
+    startParam,
+    bg = '#17212b',
+  }: { path?: string; startParam?: string; bg?: string } = {},
+) {
+  await page.addInitScript(() => {
+    const calls: string[] = []
+    ;(window as unknown as { __tg: string[] }).__tg = calls
+    ;(window as unknown as { TelegramWebviewProxy: unknown }).TelegramWebviewProxy = {
+      postEvent: (type: string, data: string) =>
+        calls.push(data === '{}' ? type : `${type}:${data}`),
+    }
+  })
+  const data = new URLSearchParams({
+    auth_date: '1',
+    hash: 'x',
+    ...(startParam ? { start_param: startParam } : {}),
+  })
+  const hash = new URLSearchParams({
+    tgWebAppData: data.toString(),
+    tgWebAppVersion: '8.0',
+    tgWebAppPlatform: 'tdesktop',
+    tgWebAppThemeParams: JSON.stringify({ bg_color: bg, text_color: '#ffffff' }),
+  })
+  await page.goto(`${path}#${hash}`)
 }
 
-const calls = (page: Page) => page.evaluate(() => (window as unknown as { __tg: string[] }).__tg)
+type TgWin = { Telegram: { WebView: { receiveEvent(t: string, d?: unknown): void } } }
 
-test('в Telegram: ready и expand, тема и цвета Telegram, своя «Назад» скрыта', async ({ page }) => {
-  await asTelegram(page, undefined, 'dark')
-  await page.goto('./')
+const calls = (page: Page) => page.evaluate(() => (window as unknown as { __tg: string[] }).__tg)
+const press = (page: Page, event: string) =>
+  page.evaluate((e) => (window as unknown as TgWin).Telegram.WebView.receiveEvent(e), event)
+
+test('в Telegram: главная (а не «Такой страницы нет»), тема и цвета Telegram, своя «Назад» скрыта', async ({
+  page,
+}) => {
+  await openInTelegram(page)
+  await expect(page).toHaveURL(/#\/$/)
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Ясная покупка')
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
   await expect(page.locator('html')).toHaveClass(/in-telegram/)
   const c = await calls(page)
-  expect(c).toEqual(expect.arrayContaining(['ready', 'expand', 'disableVerticalSwipes']))
-  expect(c).toContain('header:#0f1318')
+  expect(c).toEqual(expect.arrayContaining(['web_app_ready', 'web_app_expand']))
+  expect(c).toContain('web_app_setup_swipe_behavior:{"allow_vertical_swipe":false}')
+  expect(c).toContain('web_app_set_header_color:{"color":"#0f1318"}')
 
-  await page.goto('./#/settings')
+  await page.evaluate(() => (window.location.hash = '#/settings'))
   await expect(page.locator('.topbar .btn-back')).toBeHidden()
-  await expect.poll(() => calls(page)).toContain('back.show')
-  await page.evaluate(() => (window as unknown as { __back: () => void }).__back())
+  await expect.poll(() => calls(page)).toContain('web_app_setup_back_button:{"is_visible":true}')
+  await press(page, 'back_button_pressed')
   await expect(page).toHaveURL(/#\/$/)
 })
 
-test('ссылка t.me/…?startapp=curator открывает режим куратора', async ({ page }) => {
-  await asTelegram(page, 'curator', 'light')
-  await page.goto('./')
+test('после перезагрузки внутри Telegram режим Telegram сохраняется', async ({ page }) => {
+  await openInTelegram(page)
+  await page.reload()
+  await expect(page.locator('html')).toHaveClass(/in-telegram/)
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+})
+
+test('ссылка t.me/…?startapp=curator открывает режим куратора; светлая тема Telegram', async ({
+  page,
+}) => {
+  await openInTelegram(page, { startParam: 'curator', bg: '#ffffff' })
   await expect(page).toHaveURL(/#\/curator$/)
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
 })
 
+test('смена темы в Telegram меняет тему приложения', async ({ page }) => {
+  await openInTelegram(page, { bg: '#ffffff' })
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
+  await page.evaluate(() =>
+    (window as unknown as TgWin).Telegram.WebView.receiveEvent('theme_changed', {
+      theme_params: { bg_color: '#000000' },
+    }),
+  )
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+})
+
 test('куратор отправляет список в Telegram; «Взял» — с вибрацией', async ({ page }) => {
-  await asTelegram(page)
-  await page.goto('./#/demo/curator')
+  await openInTelegram(page)
+  await page.evaluate(() => (window.location.hash = '#/demo/curator'))
   await page.getByRole('button', { name: 'Отправить в Telegram' }).click()
-  const share = (await calls(page)).find((x) => x.startsWith('openTelegramLink:'))
-  expect(share).toContain('https://t.me/share/url?url=')
+  const share = (await calls(page)).find((x) => x.startsWith('web_app_open_tg_link:'))
+  expect(share).toContain('/share/url?url=')
   expect(decodeURIComponent(share!)).toContain('t.me/yasnaya_pokupka_bot?startapp=p_')
 
-  await page.goto('./#/shop')
+  await page.evaluate(() => (window.location.hash = '#/shop'))
   await page.getByRole('button', { name: 'Взял' }).click()
-  await expect.poll(() => calls(page)).toContain('haptic:light')
+  await expect
+    .poll(() => calls(page))
+    .toContain('web_app_trigger_haptic_feedback:{"type":"impact","impact_style":"light"}')
 })
 
 test('кнопка «Как это работает» в сообщении бота (?screen=tour) открывает тур', async ({
   page,
 }) => {
-  await asTelegram(page)
-  await page.goto('./?screen=tour')
+  await openInTelegram(page, { path: './?screen=tour' })
   await expect(page.locator('.tour-card')).toBeVisible()
   expect(page.url()).not.toContain('screen=')
+})
+
+test('в обычном браузере режима Telegram нет', async ({ page }) => {
+  await page.goto('./')
+  await expect(page.locator('html')).not.toHaveClass(/in-telegram/)
 })
