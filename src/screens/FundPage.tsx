@@ -73,7 +73,7 @@ export function FundPage() {
 
       <section aria-labelledby="how">
         <h2 id="how">{t('fund.how.title')}</h2>
-        <ol className="steps">
+        <ol className="steps fund-steps">
           {list('fund.how', 5).map((s) => (
             <li key={s}>{s}</li>
           ))}
@@ -108,7 +108,7 @@ export function FundPage() {
 
       <section aria-labelledby="pilot">
         <h2 id="pilot">{t('fund.pilot.title')}</h2>
-        <ol className="steps">
+        <ol className="steps fund-steps">
           {list('fund.pilot', 5).map((s) => (
             <li key={s}>{s}</li>
           ))}

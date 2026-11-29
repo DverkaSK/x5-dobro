@@ -553,8 +553,12 @@ h1[tabindex='-1']:focus {
   font-size: var(--fs-m);
   padding-inline: 1.1rem 1.3rem;
 }
+.money-top {
+  flex-wrap: wrap;
+}
+/* Фраза о деньгах не уже 7 букв-ширин: если тесно, «Послушать» уходит строкой ниже, слова не рвутся. */
 .money-top .headline {
-  flex: 1;
+  flex: 1 1 7em;
   min-width: 0;
 }
 /* Узкий экран с крупным шрифтом: «Послушать» — отдельной строкой под фразой, иначе фраза не помещается. */
@@ -1368,8 +1372,9 @@ h1[tabindex='-1']:focus {
 /* ---------- Сертификат и деньги ---------- */
 
 .cert-card {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
+  /* Кнопка «Изменить» уходит под текст, когда рядом ей тесно: слова не рвутся ни при какой ширине. */
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem;
   background: var(--sheet);
@@ -1390,8 +1395,10 @@ h1[tabindex='-1']:focus {
   height: 1.4rem;
 }
 .cert-text {
+  flex: 1000 1 11rem; /* растёт почти один: кнопка рядом — своей ширины, под текстом — во всю строку */
   margin: 0;
   min-width: 0;
+  overflow-wrap: normal;
 }
 .cert-label,
 .cert-region {
@@ -1405,19 +1412,12 @@ h1[tabindex='-1']:focus {
   line-height: 1.2;
 }
 .cert-card .btn-on-dark {
+  flex: 1 0 auto;
+  max-width: 100%;
   border-color: var(--rule-strong);
   font-size: var(--fs-s);
   min-height: 2.75rem;
   padding-inline: 0.8rem;
-}
-/* Узкий экран: кнопка «Изменить» под текстом, иначе длинный регион («Нижегородская область») рвётся по буквам. */
-@media (max-width: 380px) {
-  .cert-card {
-    grid-template-columns: auto minmax(0, 1fr);
-  }
-  .cert-card .btn-on-dark {
-    grid-column: 1 / -1;
-  }
 }
 .setup-card h3 {
   font-size: var(--fs-m);
@@ -2798,12 +2798,6 @@ ol.prose-block li + li {
   font-size: 0.8rem;
   padding: 0.5rem 0.75rem;
 }
-:root[data-font='xlarge'] .cert-card {
-  grid-template-columns: minmax(0, 1fr);
-}
-:root[data-font='xlarge'] .cert-card .btn-on-dark {
-  grid-column: 1 / -1;
-}
 :root[data-font='xlarge'] .product-row {
   grid-template-columns: 3.5rem minmax(0, 1fr);
 }
@@ -3586,6 +3580,31 @@ ol.prose-block li + li {
   grid-row: 2;
   grid-column: 3;
 }
+/* Крупный шрифт в узкой колонке — так же: название целым словом («макароны»). */
+@container (max-width: 24rem) {
+  :root[data-font='large'] .dept-order-item {
+    grid-template-columns: auto minmax(0, 1fr) var(--tap);
+    grid-template-rows: auto var(--tap);
+    row-gap: 0.25rem;
+    padding-block: 0.5rem;
+  }
+  :root[data-font='large'] .dept-order-item .dept-grip {
+    grid-row: 1;
+  }
+  :root[data-font='large'] .dept-order-item .dept-order-name {
+    grid-column: 2 / -1;
+    grid-row: 1;
+  }
+  :root[data-font='large'] .dept-order-item .dept-up {
+    grid-row: 2;
+    grid-column: 2;
+    justify-self: end;
+  }
+  :root[data-font='large'] .dept-order-item .dept-down {
+    grid-row: 2;
+    grid-column: 3;
+  }
+}
 
 /* Магазин и походы под списком на телефоне. */
 .screen-tail {
@@ -3864,6 +3883,38 @@ ol.prose-block li + li {
   .product-row .thumb img {
     width: 2.3rem;
     height: 2.3rem;
+  }
+}
+/* Узкий список: цена — под названием, а не отдельной колонкой; иначе «Разрыхлитель» не помещается целым. */
+@container (max-width: 21rem) {
+  .product-row {
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+  }
+  .product-row > .price {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
+@container (max-width: 26rem) {
+  :root[data-font='large'] .product-row {
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+    gap: 0.25rem 0.6rem;
+    padding-inline: 0.75rem;
+  }
+  :root[data-font='large'] .product-row .thumb {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  :root[data-font='large'] .product-row .thumb img {
+    width: 2.3rem;
+    height: 2.3rem;
+  }
+  :root[data-font='large'] .product-row > .price {
+    grid-column: 2;
+    justify-self: start;
+  }
+  :root[data-font='large'] .product-row > .controls {
+    grid-column: 1 / -1;
   }
 }
 
@@ -4188,7 +4239,7 @@ ol.prose-block li + li {
 /* Цифры — как табло на станции: число крупно, подпись под ним. */
 .fund-numbers {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(12.5rem, 100%), 1fr));
   gap: 1px;
   max-width: 44rem;
   margin: 0 0 2rem;
@@ -4266,7 +4317,7 @@ ol.prose-block li + li {
 }
 .fund-gets li {
   display: grid;
-  grid-template-columns: 2rem 1fr;
+  grid-template-columns: 2rem minmax(0, 1fr);
   gap: 0.75rem;
   padding: 0.9rem 1rem;
   background: var(--sheet);
@@ -4555,4 +4606,64 @@ ol.prose-block li + li {
 /* «Назад» — системная кнопка в шапке Telegram, своя на экране не нужна. */
 .in-telegram .topbar .btn-back {
   display: none;
+}
+
+/* ---------- Длинные слова целиком на узком экране ----------
+   Слова не переносим и не рвём. Где крупный текст встречает длинное слово
+   («психоневрологического», «самостоятельности»), размер шрифта не больше доли ширины экрана:
+   на телефоне чуть мельче, на широком экране — как задано. */
+.fund-quote blockquote p {
+  font-size: min(var(--fs-l), 6.2vw);
+}
+:root[data-font='large'] :is(.fund-gets, .prose-block, .steps) li,
+:root[data-font='xlarge'] :is(.fund-gets, .prose-block, .steps) li {
+  font-size: min(var(--fs-m), 6.4vw);
+}
+:root[data-font='xlarge'] h2 {
+  font-size: min(var(--fs-l), 8.2vw);
+}
+:root[data-font='xlarge'] .dept-order-name {
+  font-size: min(1em, 7vw);
+}
+
+/* Крупный шрифт на самом узком телефоне: блюда в одну колонку — названия и картинки не вылезают за край. */
+@media (max-width: 359px) {
+  :root[data-font='large'] .dish-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* Страница фонда на крупном шрифте: значки-галочки убираем, тексту — вся ширина; цитата — по ширине экрана. */
+@media (max-width: 430px) {
+  :root[data-font='large'] .fund-gets li,
+  :root[data-font='xlarge'] .fund-gets li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :root[data-font='large'] .fund-gets-icon,
+  :root[data-font='xlarge'] .fund-gets-icon {
+    display: none;
+  }
+  :root[data-font='large'] .fund-quote blockquote p,
+  :root[data-font='xlarge'] .fund-quote blockquote p {
+    font-size: min(var(--fs-m), 5.6vw);
+  }
+  :root[data-font='large'] .fund-limits li,
+  :root[data-font='xlarge'] .fund-limits li {
+    font-size: min(var(--fs-m), 5.8vw);
+  }
+}
+@media (max-width: 430px) {
+  :root[data-font='large'] .fund-steps > li,
+  :root[data-font='xlarge'] .fund-steps > li {
+    font-size: min(var(--fs-m), 5.6vw);
+  }
+}
+/* Крупный шрифт: название товара по ширине экрана — «Разрыхлитель» целым словом на 320 px. */
+:root[data-font='large'] .product-row .name {
+  font-size: min(1em, 6vw);
+}
+/* Очень крупный шрифт на телефоне: значок статуса над фразой о деньгах лишний — статус сказан словами. */
+@media (max-width: 480px) {
+  :root[data-font='xlarge'] .money-top .money-icon {
+    display: none;
+  }
 }
