@@ -35,12 +35,21 @@ const keyboard = {
   ],
 }
 
-async function send(env: Env, method: string, body: Record<string, unknown>) {
-  await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/${method}`, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify(body),
-  })
+/** Запрос к Telegram. Ошибку пишем в журнал воркера (npx wrangler tail), токен в журнал не попадает. */
+async function send(env: Env, method: string, body: Record<string, unknown>): Promise<boolean> {
+  try {
+    const res = await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/${method}`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(body),
+    })
+    const json = (await res.json()) as { ok: boolean; description?: string }
+    if (!json.ok) console.error(`${method}: ${json.description}`)
+    return json.ok
+  } catch (e) {
+    console.error(`${method}: ${String(e)}`)
+    return false
+  }
 }
 
 export default {
@@ -79,13 +88,21 @@ export default {
       })
     } else {
       // /start и любое другое сообщение — приветствие с баннером.
-      await send(env, 'sendPhoto', {
+      const sent = await send(env, 'sendPhoto', {
         chat_id,
         photo: `${APP_URL}tg/banner.png`,
         caption: BOT_TEXTS.welcome,
         parse_mode: 'HTML',
         reply_markup: keyboard,
       })
+      // Картинка не отправилась (сайт недоступен) — человек всё равно получает приветствие и кнопки.
+      if (!sent)
+        await send(env, 'sendMessage', {
+          chat_id,
+          text: BOT_TEXTS.welcome,
+          parse_mode: 'HTML',
+          reply_markup: keyboard,
+        })
     }
     return new Response('ok')
   },

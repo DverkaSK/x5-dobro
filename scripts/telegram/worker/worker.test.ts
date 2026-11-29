@@ -11,13 +11,16 @@ const update = (text: string, type = 'private') =>
 
 afterEach(() => vi.unstubAllGlobals())
 
-function mockTelegram() {
+function mockTelegram(fail: string[] = []) {
   const sent: { method: string; body: Record<string, unknown> }[] = []
   vi.stubGlobal(
     'fetch',
     vi.fn(async (url: string, init: RequestInit) => {
       sent.push({ method: url.split('/').pop()!, body: JSON.parse(String(init.body)) })
-      return new Response('{"ok":true}')
+      const method = url.split('/').pop()!
+      return new Response(
+        JSON.stringify({ ok: !fail.includes(method), description: 'Bad Request' }),
+      )
     }),
   )
   return sent
@@ -50,5 +53,14 @@ describe('бот: ответы на «Запустить», /curator, /help', ()
     await worker.fetch(new Request('https://bot.example/', { method: 'POST', body: '{}' }), env)
     await worker.fetch(update('/start', 'group'), env)
     expect(sent).toHaveLength(0)
+  })
+
+  it('картинка не отправилась — приветствие с кнопками приходит текстом', async () => {
+    const sent = mockTelegram(['sendPhoto'])
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+    await worker.fetch(update('/start'), env)
+    expect(sent.map((s) => s.method)).toEqual(['sendPhoto', 'sendMessage'])
+    expect(String(sent[1]!.body.text)).toContain('Здравствуйте')
+    expect(JSON.stringify(sent[1]!.body.reply_markup)).toContain('web_app')
   })
 })
