@@ -2000,7 +2000,7 @@ h1[tabindex='-1']:focus {
   counter-increment: st;
   position: relative;
   display: grid;
-  grid-template-columns: 3.25rem 1fr auto;
+  grid-template-columns: 3.25rem minmax(0, 1fr) auto;
   align-items: start;
   column-gap: 0.5rem;
   padding: 0.6rem 0.75rem 0.8rem 0;
@@ -2044,8 +2044,9 @@ h1[tabindex='-1']:focus {
 }
 .step-btn {
   margin-top: 0.6rem;
-  /* Кнопка ниже текста шага: занимает и колонку значка «Послушать», чтобы подпись не переносилась. */
-  width: calc(100% + var(--tap) + 0.5rem);
+  /* Кнопка ниже текста шага: по ширине подписи, может занять и колонку значка «Послушать», но не шире строки. */
+  width: max-content;
+  max-width: calc(100% + var(--tap) + 0.5rem);
 }
 /* Узкий экран или крупный шрифт: значок «Послушать» — под текстом шага, текст на всю ширину. */
 @media (max-width: 380px) {
@@ -4522,6 +4523,20 @@ ol.prose-block li + li {
   }
   :root[data-font='xlarge'] .product-row > .controls {
     justify-self: stretch;
+  }
+  /* Кнопки «−» и «+» делят ширину строки: на 320 px они не уходят за край (всё равно не меньше 44 px). */
+  :root[data-font='xlarge'] .product-row .stepper {
+    display: flex;
+    width: 100%;
+  }
+  :root[data-font='xlarge'] .product-row .stepper .btn {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 2.75rem;
+  }
+  /* Цена тоже в общей колонке: иначе правило «цена — во второй колонке» создаёт лишнюю колонку. */
+  :root[data-font='xlarge'] .product-row > .price {
+    grid-column: 1 / -1;
   }
 }
 @media (max-width: 380px) {

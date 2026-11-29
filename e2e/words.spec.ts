@@ -66,7 +66,15 @@ for (const [width, font] of SIZES) {
         for (const e of document.querySelectorAll('main *')) {
           if (e.closest('svg') && e.tagName !== 'svg') continue
           const r = e.getBoundingClientRect()
-          if (!r.width || r.right <= W + 1) continue
+          if (!r.width) continue
+          // Край карточки: ближайший предок с фоном. Вылезать за него тоже нельзя.
+          let card: Element | null = e.parentElement
+          while (card && card !== document.body) {
+            if (getComputedStyle(card).backgroundColor !== 'rgba(0, 0, 0, 0)') break
+            card = card.parentElement
+          }
+          const edge = card && card !== document.body ? card.getBoundingClientRect().right : W
+          if (r.right <= Math.min(W, edge) + 1) continue
           const scroller = (() => {
             for (let a = e.parentElement; a; a = a.parentElement) {
               const ox = getComputedStyle(a).overflowX
