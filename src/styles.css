@@ -2311,13 +2311,15 @@ section > h2:not(:first-child) {
 .report-table th,
 .report-table td {
   padding: 0.55rem 0.5rem;
-  text-align: right;
+  /* Числа и шапка по центру столбца: «с подсказкой» переносится ровной стопкой, а не лесенкой. */
+  text-align: center;
 }
 .report-table th[scope='row'],
 .report-table thead th:first-child {
   text-align: left;
 }
 .report-table thead th {
+  vertical-align: bottom;
   font-size: var(--fs-xs);
   color: var(--ink-2);
   font-weight: 700;
