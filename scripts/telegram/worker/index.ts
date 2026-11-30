@@ -90,7 +90,8 @@ export default {
       // /start и любое другое сообщение — приветствие с баннером.
       const sent = await send(env, 'sendPhoto', {
         chat_id,
-        photo: `${APP_URL}tg/welcome.png`,
+        // ?v= — Telegram кэширует картинку по адресу: после перерисовки welcome.png поднять версию.
+        photo: `${APP_URL}tg/welcome.png?v=2`,
         caption: BOT_TEXTS.welcome,
         parse_mode: 'HTML',
         reply_markup: keyboard,
