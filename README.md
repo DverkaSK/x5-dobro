@@ -4,12 +4,13 @@
 в картинках и с озвучкой.
 
 <p align="center">
-  <a href="docs/media/yasnaya-pokupka.mp4"><img src="docs/media/preview.jpg" width="720" alt="Ролик «Ясная покупка» — минута о том, как это работает"></a>
+  <a href="https://youtu.be/OgSHDbz8VTs"><img src="docs/media/preview.jpg" width="720" alt="Ролик «Ясная покупка» — минута о том, как это работает"></a>
 </p>
 
 Для подопечных фонда «Выручаем», пожилых людей и тех, кто учит русский. Проект для конкурса X5 Tech
 «Вайбкодинг добрых дел», неофициальный: сделан в помощь фонду.
 
+- **Ролик на минуту:** https://youtu.be/OgSHDbz8VTs
 - **Открыть приложение:** https://dverkask.github.io/x5-dobro/
 - **В Telegram:** [@yasnaya_pokupka_bot](https://t.me/yasnaya_pokupka_bot)
 - **Посмотреть за 2 минуты (тур по шагам):** https://dverkask.github.io/x5-dobro/#/demo/tour

@@ -45,4 +45,4 @@
    появлении названия, родная концовка — на финале. Под голосом музыка приглушается (`MUSIC` в `src/Video.tsx`).
 4. **Звуки** — готовые, Kenney (CC0) и Mixkit: `video/public/sfx/`, источники — `SOURCES.md` там же.
 5. `cd video && npx remotion studio` — просмотр; `npm run render` — рендер и сведение (`scripts/master.py`:
-   −14 LUFS, пики −1 dBTP) в `video/out/yasnaya-pokupka.mp4` и копия в `docs/media/`.
+   −14 LUFS, пики −1 dBTP) в `video/out/yasnaya-pokupka.mp4`; готовый ролик выложен на YouTube.

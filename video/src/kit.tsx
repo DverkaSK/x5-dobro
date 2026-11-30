@@ -416,18 +416,21 @@ export function Route({
         height: 90,
       }}
     >
-      <div
-        style={{
-          position: "absolute",
-          left: 15,
-          top: 13,
-          height: 6,
-          width: step * 3 * p,
-          borderRadius: 3,
-          background: color,
-          opacity: 0.9,
-        }}
-      />
+      {/* Линия — отрезками между кольцами: сквозь пустые кольца она не просвечивает. */}
+      {[0, 1, 2].map((i) => (
+        <div
+          key={i}
+          style={{
+            position: "absolute",
+            left: i * step + 32,
+            top: 13,
+            height: 6,
+            width: (step - 32) * Math.min(1, Math.max(0, p * 3 - i)),
+            background: color,
+            opacity: 0.9,
+          }}
+        />
+      ))}
       {STATIONS.map((name, i) => {
         const done = i < current;
         const now = i === current;
@@ -435,7 +438,16 @@ export function Route({
         return (
           <div
             key={name}
-            style={{ position: "absolute", left: i * step, top: 0, width: 120 }}
+            style={{
+              position: "absolute",
+              left: i * step + 16,
+              top: 0,
+              width: 140,
+              marginLeft: -70,
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+            }}
           >
             <div
               style={{
@@ -453,7 +465,7 @@ export function Route({
               style={{
                 ...text(26, now ? 800 : 600, color),
                 marginTop: 12,
-                marginLeft: -4,
+                whiteSpace: "nowrap",
                 opacity: now ? 1 : 0.7,
               }}
             >

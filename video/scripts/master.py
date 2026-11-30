@@ -2,12 +2,11 @@
 Сведение после рендера: громкость ролика — −14 LUFS, пики — не выше −1 dBTP (норма YouTube и браузерных плееров).
 Видео не перекодируется, только звук.
 
-  python video/scripts/master.py   — out/raw.mp4 → out/yasnaya-pokupka.mp4 и docs/media/yasnaya-pokupka.mp4
+  python video/scripts/master.py   — out/raw.mp4 → out/yasnaya-pokupka.mp4 (готовый ролик — на YouTube)
 """
 
 import json
 import re
-import shutil
 import sys
 import subprocess
 from pathlib import Path
@@ -35,7 +34,6 @@ def main() -> None:
         ],
         check=True,
     )
-    shutil.copy(OUT, ROOT.parent / "docs" / "media" / OUT.name)
     print(f"Было {m['input_i']} LUFS, пик {m['input_tp']} dBTP, стало -14 LUFS. Готово: {OUT}")
 
 

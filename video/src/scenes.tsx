@@ -286,13 +286,23 @@ function Station({
   const lit = frame >= on;
   const size = end ? 76 : 64;
   return (
-    <div style={{ position: "absolute", left: x, top: 0, width: 300 }}>
+    <div
+      style={{
+        position: "absolute",
+        left: x + 32,
+        top: 0,
+        width: 400,
+        marginLeft: -200,
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+      }}
+    >
       <div
         style={{
           width: size,
           height: size,
           marginTop: end ? -6 : 0,
-          marginLeft: end ? -6 : 0,
           boxSizing: "border-box",
           borderRadius: "50%",
           border: `12px solid ${C.blue}`,
@@ -303,10 +313,9 @@ function Station({
       <div
         style={{
           ...text(48, 800, end && lit ? C.ink : C.blue),
-          marginTop: 22,
-          display: "inline-block",
+          marginTop: end ? 16 : 22,
+          whiteSpace: "nowrap",
           padding: end ? "4px 16px" : 0,
-          marginLeft: end ? -16 : 0,
           borderRadius: 14,
           background: end && lit ? C.yellow : "transparent",
           opacity: lit ? 1 : 0.35,
